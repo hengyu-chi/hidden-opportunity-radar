@@ -26,7 +26,7 @@ HIGH_RISK = [(r"seed phrase|private key|助記詞|私鑰", "要求錢包私鑰�
              (r"(?:先|需)(?:匯款|付款|儲值).{0,8}(?:才能|即可)領|upfront (?:fee|payment|deposit)", "需先付款才能取得"),
              (r"租借帳戶|提供(?:存摺|提款卡)|刷流水|代收款", "可能涉及洗錢或人頭帳戶"),
              (r"\b(?:nsfw|porn|adult only)\b|成人影片", "成人內容")]
-MEDIUM_RISK = [(r"credit card required|需綁定信用卡", "需要綁定信用卡"),
+MEDIUM_RISK = [(r"(?<!no )credit card required|需綁定信用卡", "需要綁定信用卡"),
                (r"推薦碼|邀請碼|推薦連結|referral (?:code|link)", "含推薦碼，分享者可能獲利"),
                (r"connects? (?:to )?your bank|bank accounts?|銀行帳(?:戶|號)", "涉及銀行帳戶資料"),
                (r"\b(?:airdrop|token sale|presale|memecoin|nft)\b|空投", "涉及加密資產"),
@@ -105,8 +105,10 @@ def score(o, frequency, t):
         p = 28 if usd >= 50 else 24 if usd >= 20 else 18 if usd >= 10 else 12 if usd >= 4 else 7
         if basis == "discount":
             p = round(p * 0.4)
+        elif o["kind"].startswith("game_"):
+            p = round(p * 0.6)  # 限時免費遊戲很常見，避免排擠其他類型
         why = "%s，價值約 US$%.2f" % ({"discount": "常態性折扣，價值打四折計算", "saving": "原文標示的優惠金額",
-                                     "credits": "官方標示的額度"}.get(basis, "依公開原價"), usd)
+                                     "credits": "官方標示的額度"}.get(basis, "遊戲原價，價值打六折計算" if o["kind"].startswith("game_") else "依公開原價"), usd)
     else:
         p, why = {"dev_free": (16, "長期免費方案，沒有明確金額"), "free": (12, "免費贈送，沒有標示金額"),
                   "half": (10, "約半價優惠，沒有標示金額"),

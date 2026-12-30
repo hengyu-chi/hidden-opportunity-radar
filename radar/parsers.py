@@ -202,26 +202,31 @@ def devto(body, src):
     return out
 
 
+LISTED = re.compile(r"\s*[*-] \[([^\]]{1,120})\]\((https?://[^)\s]{1,300})\)\s*[-–—:]?\s*(.*)")
+
+
 def free_for_dev(body, src):
-    out, seen = [], set()
-    for title, url, pub, content in feed_entries(body):
-        text = clean(content) or title
-        m = re.search(r"\bAdd(?:ed|s|ing)?\s+(?!files|missing|a |an |the |new |link|support)([A-Z0-9][\w.&+-]*(?: [A-Z0-9][\w.&+-]*){0,3})(?:\s+(?:to|in|under)\s+(?:the\s+)?([\w &/,-]{3,60}))?", text)
-        if not m or re.search(r"\b(remove|revert|typo)", text, re.I):
-            continue
-        name = m.group(1).rstrip(".")
-        if name.lower() in seen or name.lower() in ("readme", "readme.md"):
-            continue
-        seen.add(name.lower())
-        section = re.sub(r"\s*(tools?|services?)?\s*(list|section)?\s*(in )?(readme.*)?$", "", m.group(2) or "", flags=re.I)
+    """解析 free-for.dev 清單全文。哪些是新項目由主流程比對（來源設定的 new_only）。"""
+    out, section = [], ""
+    for line in body.decode("utf-8", "ignore").splitlines():
+        if line.startswith("## "):
+            section = clean(line[3:], 60)
+        m = LISTED.match(line)
+        desc = clean(m.group(3)) if m else ""
+        if len(desc) < 25:
+            continue  # 目錄，或沒有說明用途的項目
+        name = clean(m.group(1), 80)
+        offer = next((x for x in re.split(r"(?<=[.!])\s+", desc) if re.search(r"\bfree\b", x, re.I)), "")
         out.append({
-            "title": "%s：開發者免費方案" % name, "url": url, "kind": "dev_free",
-            "summary": "%s 剛被加入 free-for.dev 清單%s。該清單只收錄對開發者長期提供免費方案的服務。" % (name, "（%s）" % section if section else ""),
-            "benefit": "可使用該服務的免費方案，額度請見清單說明",
-            "how_to": "開啟連結查看這次新增的內容與官方網址，再到官網註冊免費方案",
-            "published": pub, "deadline": None, "value": value(None, "dev_free", "免費方案，額度依官網"),
-            "cost": FREE, "effort": "low", "platform": name, "text": text,
-            "evidence": "free-for.dev 維護者的提交紀錄"})
+            "title": "%s：開發者免費方案" % name, "url": clean_url(m.group(2)), "kind": "dev_free",
+            "summary": clean("%s服務。%s" % ("「%s」類" % section if section else "開發者", desc), 260),
+            "benefit": "免費方案：%s" % clean(offer, 140) if offer else "可使用該服務的免費方案，額度請見官網",
+            "how_to": "前往官網確認免費額度與是否需要綁卡，再註冊使用",
+            "published": None, "deadline": None, "value": value(None, "dev_free", "免費方案，額度依官網"),
+            "cost": FREE, "effort": "low", "platform": name, "text": name + " " + desc,
+            "evidence": "free-for.dev 清單新收錄，附用途說明"})
+    if not out:
+        raise ParseError("SCHEMA_CHANGED")
     return out
 
 
@@ -306,6 +311,10 @@ def superteam(body, src):
     return out
 
 
+# 板規要求的制式問答（作者與業者的關係），不是優惠內容。
+PTT_FORM = re.compile(r"Q\s*[:：]\s*文章作者與業者[^\n]*(?:\n\s*A\s*[:：][^\n]*)?")
+
+
 def ptt(body, src):
     out = []
     for title, url, pub, content in feed_entries(body):
@@ -314,6 +323,7 @@ def ptt(body, src):
             continue  # 略過回覆、討論、問題與新聞轉貼
         name = m.group(2)
         raw = re.split(r"\n--\s*\n|※ 發信站", TAG.sub("", content[:MAX_TEXT]))[0]
+        raw = PTT_FORM.sub("", raw)
         text = clean(re.sub(r"https?://\S+", " ", raw))
         hay = name + " " + text
         amounts = [int(n.replace(",", "")) for n in re.findall(

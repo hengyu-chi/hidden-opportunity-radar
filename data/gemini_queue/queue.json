@@ -2,6 +2,54 @@
  "items": [
   {
    "category": "D",
+   "deadline": null,
+   "id": "16fd7b3225e5",
+   "opportunity_score": 67,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://www.amonit.dev",
+   "title": "amonit.dev：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": null,
+   "id": "60a6dfde4cbc",
+   "opportunity_score": 67,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://www.lemongraph.dev/",
+   "title": "Lemongraph：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": null,
+   "id": "60d9987e0895",
+   "opportunity_score": 67,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://prontaro.com",
+   "title": "Prontaro：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": null,
+   "id": "9c0a797e13af",
+   "opportunity_score": 67,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://routeforge.eu/",
+   "title": "routeforge.eu：開發者免費方案"
+  },
+  {
+   "category": "D",
    "deadline": "2027-01-11T23:59:59+08:00",
    "id": "7bf233dadd6c",
    "opportunity_score": 57,
@@ -35,54 +83,6 @@
    ],
    "source_url": "https://superteam.fun/earn/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
    "title": "MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share"
-  },
-  {
-   "category": "D",
-   "deadline": null,
-   "id": "532f09c3872b",
-   "opportunity_score": 64,
-   "questions": [
-    "台灣使用者能否參加？",
-    "官方頁面是否證實這項機會？"
-   ],
-   "source_url": "https://github.com/ripienaar/free-for-dev/commit/26db7dcd2860fc859f49400fe35b5e9f54fd4da7",
-   "title": "Zipline CI：開發者免費方案"
-  },
-  {
-   "category": "D",
-   "deadline": null,
-   "id": "540f6b39f004",
-   "opportunity_score": 64,
-   "questions": [
-    "台灣使用者能否參加？",
-    "官方頁面是否證實這項機會？"
-   ],
-   "source_url": "https://github.com/ripienaar/free-for-dev/commit/8fb488327788946a77e1e5f9601a21e0912055b1",
-   "title": "ValidBounce：開發者免費方案"
-  },
-  {
-   "category": "D",
-   "deadline": null,
-   "id": "823674371cac",
-   "opportunity_score": 64,
-   "questions": [
-    "台灣使用者能否參加？",
-    "官方頁面是否證實這項機會？"
-   ],
-   "source_url": "https://github.com/ripienaar/free-for-dev/commit/254a907e5525c63b095e1f4735835d91e2ae6788",
-   "title": "Vetter：開發者免費方案"
-  },
-  {
-   "category": "D",
-   "deadline": null,
-   "id": "9912d4c2fc98",
-   "opportunity_score": 64,
-   "questions": [
-    "台灣使用者能否參加？",
-    "官方頁面是否證實這項機會？"
-   ],
-   "source_url": "https://github.com/ripienaar/free-for-dev/commit/e911200f8f21b33395bdbeea5257dce3b780e52d",
-   "title": "Aceituno：開發者免費方案"
   },
   {
    "category": "D",

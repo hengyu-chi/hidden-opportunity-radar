@@ -64,7 +64,7 @@ git config core.hooksPath .githooks
 
 ### 5. 啟用每日排程
 
-到 **Actions → daily-radar → Run workflow** 手動執行一次；同一天已執行過時請勾選 `force`。之後每天台灣時間 09:00 自動執行，GitHub 忙碌時可能延遲。
+到 **Actions → daily-radar → Run workflow** 手動執行一次；同一天已執行過時請勾選 `force`。之後每天台灣時間 08:47 自動執行（避開 GitHub 最忙的整點），GitHub 忙碌時可能延遲。
 
 ### 6. 確認安全與計費設定
 
@@ -131,6 +131,15 @@ python3 -m radar gemini import private/result.json
 4. 要在 Dashboard 查看時，到「個人資料」頁匯入 `private/dashboard-import.json`。
 
 每批最多 5 筆，每月最多 4 批、20 筆，超過會拒絕匯出。沒有附來源網址的結果會被拒絕匯入。
+
+## 授權與資料來源
+
+- **程式：** 目前沒有附開源授權，著作權由作者保留。可以瀏覽，但重製、修改或再散布前請先取得同意。
+- **`data/` 的內容：** 機會的名稱、摘要與連結來自第三方網站，權利屬於各原作者或網站，不在本專案的授權範圍。這裡只保存簡短摘要，每筆都標示來源名稱並附原始連結。
+- **來源清單：** 見 [config/sources.json](config/sources.json)。
+- **權利人要求移除：** 請在這個 Repository 開 Issue，並附上機會名稱或連結。
+
+本專案與各來源網站沒有合作或代言關係。
 
 ## 更多說明
 

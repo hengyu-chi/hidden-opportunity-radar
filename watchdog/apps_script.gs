@@ -10,7 +10,7 @@ const MAX_AGE_HOURS = 26; // 排程間隔 24 小時 + 寬限 2 小時
 
 function install() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
-  // 09:00 執行 + 2 小時寬限，因此在 11 點多檢查。
+  // 08:47 執行 + 2 小時以上寬限，因此在 11 點多檢查。
   ScriptApp.newTrigger("check").timeBased().atHour(11).nearMinute(30).everyDays(1).inTimezone("Asia/Taipei").create();
   check();
 }

@@ -25,5 +25,17 @@
   "max_runtime_per_job_minutes": 2,
   "monthly_runtime_budget_minutes": 40,
   "soft_runtime_seconds": 75
+ },
+ "translation": {
+  "enabled": false,
+  "max_chars_per_request": 12000,
+  "max_items_per_request": 30,
+  "max_monthly_cost": 0,
+  "max_requests_per_day": 1,
+  "max_requests_per_month": 31,
+  "max_retries": 0,
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini_api_free_tier",
+  "timeout_seconds": 15
  }
 }

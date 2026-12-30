@@ -4,6 +4,7 @@ import os
 import time
 import unittest
 from tests import base
+from tests.test_rules import make
 from radar import budget as bud, fetch as fetch_mod, notify, pipeline, util
 
 SRV = base.Server()
@@ -49,6 +50,8 @@ class Pipeline(unittest.TestCase):
         self.assertEqual((len(active()), len(SRV.posts), usage()["runs"]), (3, 1, 2))
 
     def test_recommendations_not_repeated_next_day(self):
+        p = base.TMP / "config/settings.json"
+        util.write_json(p, dict(util.read_json(p), max_games=5))  # 只驗證同來源上限與不重複
         pipeline.run()
         first = json.dumps(SRV.posts[0], ensure_ascii=False)
         self.assertIn("今日推薦 2 個機會", first)  # 同來源最多 2 筆
@@ -58,6 +61,24 @@ class Pipeline(unittest.TestCase):
         os.environ["RADAR_NOW"] = "2027-01-01T09:00:00+08:00"
         pipeline.run()
         self.assertIn("今天沒有值得推薦的機會", SRV.posts[2]["text"])
+
+    def test_new_only_list_source(self):
+        def md(names):
+            return (200, ("## CI\n" + "".join("  * [%s](https://%s.example) - Hosted build runners. Free plan includes 100 minutes.\n" % (n, n) for n in names)).encode(), {})
+        base.set_sources([dict(base.SOURCES["free_for_dev"], url=SRV.url + "/list")])
+        for day, names, want in [("2026-12-30", ["a1", "b2"], []), ("2027-01-01", ["a1", "b2", "c3"], ["c3"]), ("2027-01-03", ["a1", "b2", "c3"] + ["z%d" % i for i in range(60)], ["c3"]),
+                                 ("2027-01-05", ["a1", "b2", "c3", "d4"] + ["z%d" % i for i in range(60)], ["c3", "d4"])]:
+            os.environ["RADAR_NOW"] = day + "T09:00:00+08:00"
+            SRV.routes["/list"] = md(names)
+            self.assertEqual(pipeline.run(), 0)
+            self.assertEqual(sorted(o["title"].split("：")[0] for o in active()), want, day)
+
+    def test_games_do_not_crowd_out_others(self):
+        s = util.read_json(base.TMP / "config/settings.json")
+        self.assertEqual(s["max_games"], 1)
+        rows = [make(url="https://example.com/%d" % i, title="G%d" % i, kind=k) for i, k in enumerate(["game_free", "game_loot", "dev_free"])]
+        picks = notify.pick(rows, s, util.now())
+        self.assertEqual(sorted(o["kind"].split("_")[0] for o in picks), ["dev", "game"])
 
     def test_etag_and_hash_skip(self):
         def etag(h):

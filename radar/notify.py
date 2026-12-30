@@ -63,13 +63,17 @@ def recommendable(o, settings, t):
 
 
 def pick(items, settings, t):
-    """依分數挑選推薦，同一來源最多 max_per_source 筆，避免被單一類型洗版。"""
-    out, per_source = [], {}
+    """依分數挑選推薦，同一來源最多 max_per_source 筆、遊戲合計最多 max_games 筆，避免洗版。"""
+    out, per_source, games = [], {}, 0
     for o in sorted((o for o in items if recommendable(o, settings, t)),
                     key=lambda o: (-o["opportunity_score"], o["deadline"] or "9", o["id"])):
         n = per_source.get(o["source_id"], 0)
+        game = o["kind"].startswith("game_")
+        if game and games >= settings["max_games"]:
+            continue
         if n < settings["max_per_source"] and len(out) < settings["max_recommendations"]:
             out.append(o)
+            games += game
             per_source[o["source_id"]] = n + 1
     return out
 

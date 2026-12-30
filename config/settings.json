@@ -3,6 +3,7 @@
   "min_score_to_notify": 60,
   "max_recommendations": 5,
   "max_per_source": 2,
+  "max_games": 1,
   "notify_window_days": 7,
   "archive_after_expired_days": 14,
   "error_cooldown_hours": 24,

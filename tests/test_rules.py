@@ -98,11 +98,26 @@ class Parsers(unittest.TestCase):
         for private in ("secretuser", "1.2.3.4", "a@b.com", "0912-345-678"):
             self.assertNotIn(private, blob)
 
-    def test_free_for_dev_ignores_removals(self):
-        def e(t):
-            return "<entry><title>%s</title><link href='https://github.com/x/commit/%d'/><updated>2026-12-29T00:00:00Z</updated><content type='html'>%s</content></entry>" % (t, abs(hash(t)), t)
-        feed = "<feed xmlns='http://www.w3.org/2005/Atom'>" + e("Add Zipline to CI and CD") + e("docs: remove mockfly") + e("Clarify limits") + "</feed>"
-        self.assertEqual([o["title"] for o in self.run_parser("free_for_dev", feed)], ["Zipline：開發者免費方案"])
+    def test_ptt_form_is_removed(self):
+        entry = ("<feed xmlns='http://www.w3.org/2005/Atom'><entry><title>[情報] 咖啡</title><link href='https://www.ptt.cc/bbs/x/2.html'/><published>2026-12-29T10:00:00+08:00</published>"
+                 "<content type='html'>&lt;pre&gt;%s&#10;買大杯飲料送點心&lt;/pre&gt;</content></entry></feed>")
+        for form in ("Q:文章作者與業者(提供優惠之廠商)之關係? (ex:發文是否收受報酬)&#10;A:否", "Q：文章作者與業者之關係?&#10;A: 沒有"):
+            self.assertEqual(self.run_parser("ptt_lifeismoney", entry % form)[0]["summary"], "買大杯飲料送點心")
+
+    def test_free_for_dev_describes_service(self):
+        md = ("## Table\n  * [Email](#email)\n## Email\n  * [ValidMail](https://validmail.example/?utm_source=x) - Email verification API. Free tier: 100 credits monthly, no credit card required.\n"
+              "  * [Short](https://short.example) - Mail\n")
+        out = self.run_parser("free_for_dev", md)
+        self.assertEqual([(o["title"], o["url"]) for o in out], [("ValidMail：開發者免費方案", "https://validmail.example/")])
+        self.assertEqual(out[0]["summary"], "「Email」類服務。Email verification API. Free tier: 100 credits monthly, no credit card required.")
+        self.assertIn("100 credits monthly", out[0]["benefit"])
+        self.assertEqual(analyze.build(out[0], base.SOURCES["free_for_dev"], T)["risk_level"], "low")  # 「不需要信用卡」不是風險
+        with self.assertRaises(parsers.ParseError):
+            self.run_parser("free_for_dev", "<html>changed</html>")
+
+    def test_free_games_score_lower(self):
+        game, other = make(kind="game_free"), make(kind="dev_free")
+        self.assertEqual((game["score_breakdown"]["value"][0], other["score_breakdown"]["value"][0]), (14, 24))
 
     def test_launch_requires_offer(self):
         def it(t, d):

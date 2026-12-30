@@ -3,7 +3,7 @@
   {
    "access_basis": "官方文件公開的免費 API，免金鑰，須附上 GamerPower 連結",
    "category": "A",
-   "daily_cap": 8,
+   "daily_cap": 4,
    "enabled": true,
    "full_snapshot": true,
    "homepage": "https://www.gamerpower.com",
@@ -37,7 +37,7 @@
   {
    "access_basis": "官方文件公開的免費 API，免金鑰，連結須經其轉址",
    "category": "C",
-   "daily_cap": 3,
+   "daily_cap": 2,
    "enabled": true,
    "full_snapshot": false,
    "homepage": "https://www.cheapshark.com",
@@ -120,7 +120,7 @@
    "url": "https://dev.to/api/articles?username=devteam&per_page=30"
   },
   {
-   "access_basis": "GitHub 官方 Atom feed",
+   "access_basis": "公開 Repository 的清單原文，由 GitHub 官方 raw 端點提供；該網域沒有 robots.txt 限制",
    "category": "D",
    "daily_cap": 4,
    "enabled": true,
@@ -128,13 +128,14 @@
    "homepage": "https://free-for.dev",
    "interval_hours": 44,
    "name": "free-for.dev 新增項目",
+   "new_only": true,
    "parser": "free_for_dev",
    "priority": 2,
    "source_id": "free_for_dev",
-   "source_type": "rss",
+   "source_type": "public_list",
    "stale_days": 60,
    "trust": "curated",
-   "url": "https://github.com/ripienaar/free-for-dev/commits/master.atom"
+   "url": "https://raw.githubusercontent.com/ripienaar/free-for-dev/master/README.md"
   },
   {
    "access_basis": "公開懸賞列表使用的 JSON；robots.txt 允許；非正式文件化 API，可能變動",

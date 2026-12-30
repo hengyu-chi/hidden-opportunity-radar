@@ -9,6 +9,7 @@ from .parsers import PARSERS, ParseError
 
 
 MAX_TITLE = 200
+MAX_NEW_LISTED = 50  # 清單型來源一次多出這麼多項目，視為格式改變而不是真的新增
 
 
 def log(msg):
@@ -48,6 +49,8 @@ def collect(src, st, d, deadline):
         r["requests"], r["changed"] = res["requests"], res["body"] is not None
         if res["body"] is not None:
             r["items"] = PARSERS[src["parser"]](res["body"], src)
+            if src.get("new_only"):
+                r["items"], r["seen"] = only_new(r["items"], st)
         meta = {k: res[k] for k in ("etag", "last_modified", "content_hash")}
         # 這兩個標頭由外部網站提供；異常時不保存，下次改為完整抓取。
         r["meta"] = {k: None if v and (len(v) > 300 or security.unsafe(v)) else v for k, v in meta.items()}
@@ -58,6 +61,18 @@ def collect(src, st, d, deadline):
     except Exception as e:  # 來源格式改變不應該中斷整個流程
         r["error"] = "PARSE_" + type(e).__name__.upper()
     return r
+
+
+def only_new(items, st):
+    """清單型來源：只留下上次沒出現過的項目。第一次執行只建立基準，不把整份清單當成新機會。"""
+    ids = {util.make_id(i["url"])[:8]: i for i in items}
+    seen = st.get("seen")
+    new = [] if seen is None else [i for k, i in ids.items() if k not in set(seen)]
+    if len(new) > MAX_NEW_LISTED:
+        new = []
+    for i in new:
+        i["published"] = util.parse_time(st.get("last_success_at"))  # 上次檢查之後才加入，以較早的時間估計
+    return new, sorted(ids)
 
 
 def update_state(state, r, t):
@@ -71,6 +86,8 @@ def update_state(state, r, t):
     else:
         st.update(r["meta"], last_success_at=util.iso(t), consecutive_failures=0)
         st["reliability_score"] = min(100, round(st["reliability_score"] + (100 - st["reliability_score"]) * 0.15 + 0.5))
+        if r.get("seen"):
+            st["seen"] = r["seen"]
         if r["changed"]:
             st["last_item_count"] = len(r["items"])
 
