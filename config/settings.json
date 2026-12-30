@@ -1,0 +1,13 @@
+{
+  "min_score_to_store": 50,
+  "min_score_to_notify": 60,
+  "max_recommendations": 5,
+  "max_per_source": 2,
+  "notify_window_days": 7,
+  "archive_after_expired_days": 14,
+  "error_cooldown_hours": 24,
+  "watchdog_check_time": "11:30",
+  "watchdog_max_age_hours": 26,
+  "gemini_queue_size": 10,
+  "usd_to_twd": 32
+}

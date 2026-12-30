@@ -1,0 +1,41 @@
+{
+  "github_actions": {
+    "monthly_runtime_budget_minutes": 40,
+    "max_runs_per_month": 31,
+    "max_runs_per_day": 1,
+    "max_runtime_per_job_minutes": 2,
+    "soft_runtime_seconds": 75,
+    "failure_cooldown_minutes": 60
+  },
+  "discovery": {
+    "max_sources_per_run": 10,
+    "max_requests_per_source": 1,
+    "request_timeout_seconds": 10,
+    "max_retries": 1,
+    "max_candidates_per_day": 30
+  },
+  "gemini": {
+    "enabled": false,
+    "mode": "manual",
+    "max_items_per_batch": 5,
+    "max_batches_per_month": 4,
+    "max_items_per_month": 20,
+    "api_calls": 0
+  },
+  "translation": {
+    "enabled": false,
+    "provider": "gemini_api_free_tier",
+    "model": "gemini-3.5-flash-lite",
+    "max_requests_per_day": 1,
+    "max_requests_per_month": 31,
+    "max_items_per_request": 30,
+    "max_chars_per_request": 12000,
+    "timeout_seconds": 15,
+    "max_retries": 0,
+    "max_monthly_cost": 0
+  },
+  "external_paid_services": {
+    "allowed": false,
+    "max_monthly_cost": 0
+  }
+}

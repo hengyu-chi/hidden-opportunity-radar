@@ -1,0 +1,29 @@
+{
+ "discovery": {
+  "max_candidates_per_day": 30,
+  "max_requests_per_source": 1,
+  "max_retries": 1,
+  "max_sources_per_run": 10,
+  "request_timeout_seconds": 10
+ },
+ "external_paid_services": {
+  "allowed": false,
+  "max_monthly_cost": 0
+ },
+ "gemini": {
+  "api_calls": 0,
+  "enabled": false,
+  "max_batches_per_month": 4,
+  "max_items_per_batch": 5,
+  "max_items_per_month": 20,
+  "mode": "manual"
+ },
+ "github_actions": {
+  "failure_cooldown_minutes": 60,
+  "max_runs_per_day": 1,
+  "max_runs_per_month": 31,
+  "max_runtime_per_job_minutes": 2,
+  "monthly_runtime_budget_minutes": 40,
+  "soft_runtime_seconds": 75
+ }
+}

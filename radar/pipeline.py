@@ -1,0 +1,253 @@
+"""每日主流程：抓取 → 解析 → 分析 → 去重 → 評分 → 儲存 → 通知。"""
+import os
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from . import analyze, budget as bud, dedupe, gemini, notify, security, store, translate, util, watchdog
+from .fetch import FetchError, fetch
+from .parsers import PARSERS, ParseError
+
+
+MAX_TITLE = 200
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def load_sources():
+    return util.read_json(util.ROOT / "config/sources.json")["sources"]
+
+
+def state_path():
+    return util.ROOT / "data/sources/state.json"
+
+
+def status_path():
+    return util.ROOT / "data/status.json"
+
+
+def due_sources(sources, state, limit, t, force=False):
+    """挑出該更新的來源：先看優先度，再看最久沒成功的；連續失敗 3 次以上暫停 3 天。"""
+    out = []
+    for s in sources:
+        st = state.get(s["source_id"], {})
+        last = util.parse_time(st.get("last_attempt_at"))
+        hours = (t - last).total_seconds() / 3600 if last else 1e9
+        need = 68 if st.get("consecutive_failures", 0) >= 3 else 20 if st.get("consecutive_failures") else s["interval_hours"]
+        if s["enabled"] and (force or hours >= need):
+            out.append((-hours / s["interval_hours"] if last else -1e6 + s["priority"], s["priority"], s["source_id"], s))
+    return [x[3] for x in sorted(out, key=lambda x: x[:3])[:limit]]
+
+
+def collect(src, st, d, deadline):
+    """單一來源的抓取與解析；任何錯誤都只影響自己。"""
+    r = {"source": src, "items": [], "error": None, "requests": 1, "changed": False, "meta": None}
+    try:
+        res = fetch(src["url"], st, d["request_timeout_seconds"], d["max_retries"], deadline=deadline)
+        r["requests"], r["changed"] = res["requests"], res["body"] is not None
+        if res["body"] is not None:
+            r["items"] = PARSERS[src["parser"]](res["body"], src)
+        meta = {k: res[k] for k in ("etag", "last_modified", "content_hash")}
+        # 這兩個標頭由外部網站提供；異常時不保存，下次改為完整抓取。
+        r["meta"] = {k: None if v and (len(v) > 300 or security.unsafe(v)) else v for k, v in meta.items()}
+    except FetchError as e:
+        r["error"], r["requests"] = e.code, getattr(e, "requests", 1)
+    except ParseError as e:
+        r["error"] = str(e)
+    except Exception as e:  # 來源格式改變不應該中斷整個流程
+        r["error"] = "PARSE_" + type(e).__name__.upper()
+    return r
+
+
+def update_state(state, r, t):
+    st = state.setdefault(r["source"]["source_id"], {"reliability_score": 80, "last_success_at": None,
+                                                     "last_error": None, "consecutive_failures": 0})
+    st["last_attempt_at"] = util.iso(t)
+    if r["error"]:
+        st["last_error"] = {"code": r["error"], "at": util.iso(t)}
+        st["consecutive_failures"] += 1
+        st["reliability_score"] = round(st["reliability_score"] * 0.8)
+    else:
+        st.update(r["meta"], last_success_at=util.iso(t), consecutive_failures=0)
+        st["reliability_score"] = min(100, round(st["reliability_score"] + (100 - st["reliability_score"]) * 0.15 + 0.5))
+        if r["changed"]:
+            st["last_item_count"] = len(r["items"])
+
+
+def process(results, items, history, sources, settings, d, t):
+    """把候選資料併入 items。回傳 (新機會, 更新清單, 統計)。"""
+    stats = Counter()
+    recent = Counter((o["source_id"], o["kind"]) for o in items + history
+                     if (t - util.parse_time(o["discovered_at"])).days <= 30)
+    candidates, updated = [], []
+    pool = items + history
+    known = {util.canonical_url(s["url"]) for o in pool for s in o["sources"]}
+    for r in results:
+        src = r["source"]
+        batch = Counter(c["kind"] for c in r["items"] if util.canonical_url(c["url"]) not in known)
+        for c in r["items"]:
+            stats["candidates"] += 1
+            if not util.canonical_url(c["url"]) or not c["title"]:
+                stats["invalid"] += 1
+                continue
+            if c["deadline"] and c["deadline"] < t:
+                stats["expired"] += 1
+                continue
+            c["title"], c["text"] = c["title"][:MAX_TITLE], c["text"][:util.MAX_TEXT]
+            o = analyze.build(c, src, t)
+            if security.unsafe(o):
+                stats["unsafe"] += 1
+                continue
+            freq = recent[(src["source_id"], c["kind"])] + batch[c["kind"]]
+            old = dedupe.find(o, pool, t)
+            if old:
+                stats["duplicate"] += 1
+                if old["status"] != "Expired":
+                    added, changes = dedupe.merge(old, o, t)
+                    if added or changes:
+                        analyze.finalize(old, freq, t)
+                    if changes and old["notified_at"]:
+                        updated.append((old, changes))
+                continue
+            candidates.append(analyze.finalize(o, freq, t))
+    # 同一批內跨來源合併，再依分數與各來源上限挑選。
+    merged = []
+    for o in candidates:
+        twin = dedupe.find(o, merged, t)
+        if twin:
+            dedupe.merge(twin, o, t)
+            analyze.finalize(twin, 1, t)
+            stats["duplicate"] += 1
+        else:
+            merged.append(o)
+    merged.sort(key=lambda o: (-o["opportunity_score"], o["id"]))
+    new, per_source = [], Counter()
+    for o in merged:
+        sid = o["source_id"]
+        if o["eligibility"] == analyze.RESTRICTED or o["risk_level"] == "high":
+            stats["excluded"] += 1
+        elif o["opportunity_score"] < settings["min_score_to_store"]:
+            stats["low_score"] += 1
+        elif len(new) >= d["max_candidates_per_day"] or per_source[sid] >= sources[sid]["daily_cap"]:
+            stats["over_cap"] += 1
+        else:
+            new.append(o)
+            per_source[sid] += 1
+    items += new
+    stats["new"] = len(new)
+    return new, updated, stats
+
+
+def run(force=False, dry_run=False):
+    """回傳結束代碼：0 正常或依預算略過，3 失敗且已處理通知。dry_run 不寫檔也不發送。"""
+    t, start = util.now(), time.monotonic()
+    run_id = os.environ.get("GITHUB_RUN_ID") or t.strftime("%Y%m%d-%H%M%S")
+    settings = util.read_json(util.ROOT / "config/settings.json")
+    status = util.read_json(status_path()) or {}
+
+    def report(code):
+        """錯誤通知：先記錄狀態再發送，套用去重。"""
+        if notify.track_error(status, code, t, settings["error_cooldown_hours"]):
+            log("Slack：" + notify.send(notify.alert(code, t, run_id, status["active_error"]["count"])))
+        util.write_json(status_path(), status)
+
+    try:
+        budget = bud.load_budget()
+    except bud.BudgetExceeded as e:
+        log("停止：%s" % e)
+        report("CONFIG_INVALID")
+        return 3
+    usage = bud.load_usage(t)
+    try:
+        with bud.RunLock():
+            bud.check(budget, usage, t, force)
+            return _run(t, start, run_id, settings, status, budget, usage, report, dry_run, force)
+    except bud.BudgetExceeded as e:
+        log("依預算略過：%s（%s）" % (e, e.code))
+        if e.code.startswith("MONTHLY_") and not dry_run:
+            report(e.code)
+        return 0
+    except Exception as e:
+        log("錯誤：INTERNAL_ERROR %s" % type(e).__name__)
+        import traceback
+        for f in traceback.extract_tb(e.__traceback__)[-4:]:
+            log("  %s:%d %s" % (os.path.basename(f.filename), f.lineno, f.name))
+        if not dry_run:
+            bud.record(bud.load_usage(t), t, time.monotonic() - start, "error", 0, 0, ["INTERNAL_ERROR"])
+            report("INTERNAL_ERROR")
+        return 3
+
+
+def _run(t, start, run_id, settings, status, budget, usage, report, dry_run, force):
+    d = budget["discovery"]
+    all_sources = load_sources()
+    sources = {s["source_id"]: s for s in all_sources}
+    state = util.read_json(state_path()) or {}
+    due = due_sources(all_sources, state, d["max_sources_per_run"], t, force)
+    deadline = start + budget["github_actions"]["soft_runtime_seconds"] - 30  # 保留處理與通知的時間
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        results = list(ex.map(lambda s: collect(s, state.get(s["source_id"], {}), d, deadline), due))
+    for r in results:
+        log("%-18s %s" % (r["source"]["source_id"], r["error"] or ("%d 筆" % len(r["items"]) if r["changed"] else "內容沒有變更")))
+        update_state(state, r, t)
+    failed = [r["source"]["source_id"] for r in results if r["error"]]
+    requests = sum(r["requests"] for r in results)
+    errors = ["%s:%s" % (r["source"]["source_id"], r["error"]) for r in results if r["error"]]
+
+    if due and len(failed) == len(due):
+        if not dry_run:
+            util.write_json(state_path(), state)
+            bud.record(usage, t, time.monotonic() - start, "error", requests, 0, errors)
+            report("ALL_SOURCES_FAILED")
+        return 3
+
+    items, history = store.load_active(), store.load_history()
+    snapshots = {r["source"]["source_id"]: {util.canonical_url(i["url"]) for i in r["items"]}
+                 for r in results if r["source"]["full_snapshot"] and r["changed"] and not r["error"] and r["items"]}
+    expired = store.expire(items, sources, snapshots, t)
+    new, updated, stats = process(results, items, history, sources, settings, d, t)
+    picks = notify.pick(items, settings, t)
+    log("候選 %(candidates)d｜新增 %(new)d｜重複 %(duplicate)d｜已過期 %(expired)d｜低分 %(low_score)d｜排除 %(excluded)d｜超過上限 %(over_cap)d｜疑似敏感內容 %(unsafe)d" % stats + "｜轉為過期 %d" % expired)
+
+    # 翻譯在評分與挑選之後，只影響顯示文字；時間不夠時略過，保留通知與存檔的時間。
+    if dry_run:
+        translated = "DRY_RUN"
+    elif time.monotonic() - start > 30:
+        translated = "SKIPPED_NO_TIME"
+    else:
+        translated = translate.run(items, picks, budget, usage, t, lambda: util.write_json(bud.usage_path(t), usage))
+    log("翻譯：" + translated)
+
+    summary = notify.daily_summary(new, picks, updated, failed, len(due), t, run_id, time.monotonic() - start, translated)
+    if dry_run:
+        return {"summary": summary, "new": new, "results": results, "stats": stats}
+
+    sent = 0
+    today = t.strftime("%Y-%m-%d")
+    if status.get("last_summary_date") == today:
+        log("Slack：今天已發送過摘要，不重複發送")
+    else:
+        code = notify.send(summary)
+        log("Slack：" + code)
+        if code == "SENT":
+            sent += 1
+            status["last_summary_date"] = today
+            for o in picks:
+                o["notified_at"] = util.iso(t)
+    code = (status.pop("active_error", None) or {}).get("code")
+    if not code and watchdog.was_alerted(status, settings, t):
+        code = "NOT_EXECUTED"
+    if code:
+        sent += notify.send(notify.recovered(code, t, run_id)) == "SENT"
+
+    keep = store.save(items, settings["archive_after_expired_days"], t)
+    gemini.build_queue(keep, settings["gemini_queue_size"], t)
+    util.write_json(state_path(), state)
+    # 供 Dashboard 讀取的設定副本；內容沒變就不會產生差異。
+    util.write_json(util.ROOT / "data/sources/sources.json", {"sources": all_sources})
+    util.write_json(util.ROOT / "data/resource_usage/budget.json", budget)
+    status.update(last_success_at=util.iso(t), last_run_id=run_id, last_new=len(new), last_failed_sources=failed)
+    util.write_json(status_path(), status)
+    bud.record(usage, t, time.monotonic() - start, "ok", requests, sent, errors)
+    return 0

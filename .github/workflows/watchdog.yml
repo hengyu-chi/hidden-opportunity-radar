@@ -1,0 +1,34 @@
+name: watchdog
+
+# 獨立檢查每日任務是否成功執行。只讀取資料，不提交任何變更。
+on:
+  schedule:
+    - cron: "30 3 * * *" # 台灣時間 11:30（09:00 排程 + 2 小時寬限）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest # 標準免費 Runner；禁止改用 larger runner
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 確認 Repository 是 Public（否則會消耗免費分鐘數）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = "public"
+
+      - name: 檢查最後成功時間
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -m radar watchdog

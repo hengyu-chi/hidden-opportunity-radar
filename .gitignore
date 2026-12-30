@@ -1,0 +1,39 @@
+# 個人資料：只存在本機，絕不提交
+/private/
+*radar-private*.json
+result.json
+*dashboard-import*.json
+
+# 秘密
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+.netrc
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*token*.json
+*service-account*.json
+*service_account*.json
+*cookies*
+oauth_creds*
+*client_secret*.json
+*credential*.json
+.gemini/
+.antigravity/
+
+# 執行暫存
+.radar.lock
+.tmp-*
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.venv/
+venv/
+.claude/

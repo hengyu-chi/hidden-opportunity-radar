@@ -1,0 +1,69 @@
+name: daily-radar
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # 台灣時間 09:00
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "略過每日一次與冷卻限制（每月上限仍有效）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest # 標準免費 Runner；禁止改用 larger runner
+    timeout-minutes: 2
+    permissions:
+      contents: write # 只用來提交 data/
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: 確認 Repository 是 Public（否則會消耗免費分鐘數）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = "public"
+
+      - name: 執行每日探索
+        id: radar
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # 選填；只供免費翻譯
+          FORCE: ${{ inputs.force }}
+        run: |
+          code=0
+          if [ "$FORCE" = "true" ]; then set -- --force; else set --; fi
+          timeout 80 python3 -m radar run "$@" || code=$?
+          # 結束代碼 3 代表程式已自行處理錯誤通知
+          if [ "$code" = 3 ]; then echo "alerted=true" >> "$GITHUB_OUTPUT"; fi
+          exit "$code"
+
+      - name: 安全檢查並保存資料
+        if: ${{ !cancelled() && steps.radar.outcome != 'skipped' }}
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -m radar check --staged
+          git commit -q -m "data: $(TZ=Asia/Taipei date +%F) 每日更新"
+          for n in 1 2 3; do
+            git push -q && exit 0
+            git pull -q --rebase
+          done
+          exit 1
+
+      - name: 流程失敗通知
+        if: ${{ failure() && steps.radar.outputs.alerted != 'true' }}
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python3 -m radar alert WORKFLOW_FAILED

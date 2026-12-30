@@ -1,0 +1,124 @@
+{
+ "items": [
+  {
+   "category": "D",
+   "deadline": "2027-01-11T23:59:59+08:00",
+   "id": "7bf233dadd6c",
+   "opportunity_score": 57,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://cognizant-agenticweb.devpost.com/",
+   "title": "Open Agentic Web Challenge"
+  },
+  {
+   "category": "D",
+   "deadline": "2027-01-12T23:59:59+08:00",
+   "id": "fb6be0ee0277",
+   "opportunity_score": 57,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://cloud9.devpost.com/",
+   "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026"
+  },
+  {
+   "category": "E",
+   "deadline": "2027-01-12T05:59:59+08:00",
+   "id": "10e62d99f564",
+   "opportunity_score": 56,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://superteam.fun/earn/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
+   "title": "MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share"
+  },
+  {
+   "category": "D",
+   "deadline": null,
+   "id": "532f09c3872b",
+   "opportunity_score": 64,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://github.com/ripienaar/free-for-dev/commit/26db7dcd2860fc859f49400fe35b5e9f54fd4da7",
+   "title": "Zipline CI：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": null,
+   "id": "540f6b39f004",
+   "opportunity_score": 64,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://github.com/ripienaar/free-for-dev/commit/8fb488327788946a77e1e5f9601a21e0912055b1",
+   "title": "ValidBounce：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": null,
+   "id": "823674371cac",
+   "opportunity_score": 64,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://github.com/ripienaar/free-for-dev/commit/254a907e5525c63b095e1f4735835d91e2ae6788",
+   "title": "Vetter：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": null,
+   "id": "9912d4c2fc98",
+   "opportunity_score": 64,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://github.com/ripienaar/free-for-dev/commit/e911200f8f21b33395bdbeea5257dce3b780e52d",
+   "title": "Aceituno：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": "2027-03-11T23:59:59+08:00",
+   "id": "0c145b7f5eee",
+   "opportunity_score": 53,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://nebiusaibuilderhackathon.devpost.com/",
+   "title": "Nebius AI Builder Hackathon"
+  },
+  {
+   "category": "D",
+   "deadline": "2027-01-25T23:59:59+08:00",
+   "id": "40dc9066b27d",
+   "opportunity_score": 53,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://twilio.devpost.com/",
+   "title": "Twilio Voice AI Hackathon"
+  },
+  {
+   "category": "D",
+   "deadline": "2027-02-01T23:59:59+08:00",
+   "id": "dc8d19f0f835",
+   "opportunity_score": 53,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://pico-space-program.devpost.com/",
+   "title": "Build with AI - PICO Space Program"
+  }
+ ]
+}
