@@ -53,6 +53,17 @@ class Watchdog(unittest.TestCase):
         pipeline.run()
         self.assertEqual(self.levels()[3:], ["🔵 INFO"])  # 恢復通知只發一次
 
+    def test_previous_delay_does_not_hide_a_miss(self):
+        cfg = util.read_json(base.TMP / "config/settings.json")
+        for done in ("00:30", "08:47", "09:31", "10:30", "11:45", "23:50"):  # 前一天不論多晚完成，今天沒執行都要提醒
+            s = {"last_success_at": "2027-01-04T%s:00+08:00" % done, "last_run_id": "1"}
+            self.assertEqual(watchdog.evaluate(s, cfg, util.parse_time("2027-01-05T11:30:00+08:00"))[0], "LATE", done)
+            self.assertEqual(watchdog.evaluate(s, cfg, util.parse_time("2027-01-05T08:00:00+08:00"))[0], "OK", done)  # 還沒到檢查時間
+            self.assertTrue(watchdog.was_alerted(s, cfg, util.parse_time("2027-01-05T12:00:00+08:00")), done)
+            self.assertFalse(watchdog.was_alerted(s, cfg, util.parse_time("2027-01-05T08:47:00+08:00")), done)
+        s["last_success_at"] = "2027-01-05T11:29:00+08:00"
+        self.assertEqual(watchdog.evaluate(s, cfg, util.parse_time("2027-01-05T11:30:00+08:00"))[0], "OK")
+
     def test_late_start_before_check_has_no_recovery(self):
         pipeline.run()
         self.at("2026-12-31T11:20")

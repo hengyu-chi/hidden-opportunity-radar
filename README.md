@@ -73,7 +73,7 @@ git config core.hooksPath .githooks
 
 ### 7. 未執行偵測
 
-每天台灣時間 11:30，`watchdog` 排程會檢查每日任務是否成功；超過 26 小時沒成功就發 Slack。它沿用 `SLACK_WEBHOOK_URL`，不需要額外設定。
+每天台灣時間 11:30，`watchdog` 排程會檢查今天的每日任務是否已成功；還沒成功就發 Slack。它沿用 `SLACK_WEBHOOK_URL`，不需要額外設定。
 
 GitHub 整體故障，或所有排程都被停用時，這個檢查也不會執行。想連這種情況都收到提醒，可以另外安裝 Email 版（選用）：
 

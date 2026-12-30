@@ -6,14 +6,21 @@ import datetime as dt
 from . import notify, util
 
 
-def _late(last, at, hours):
-    return last is None or at - last > dt.timedelta(hours=hours)
+def _due_day(t, settings):
+    """最近一次檢查時間所屬的日期；還沒到今天的檢查時間時，以昨天為準。"""
+    h, m = map(int, settings["watchdog_check_time"].split(":"))
+    return (t - dt.timedelta(hours=h, minutes=m)).date()
+
+
+def _late(last, day):
+    """以日期判斷，不用經過的小時數；否則前一天延遲完成時，隔天沒執行會漏掉。"""
+    return last is None or last.date() < day
 
 
 def evaluate(status, settings, t):
     """回傳 (結果代碼, 最後成功時間)。只有 LATE 需要通知。"""
     last = util.parse_time(status.get("last_success_at"))
-    if not _late(last, t, settings["watchdog_max_age_hours"]):
+    if not _late(last, _due_day(t, settings)):
         return "OK", last
     err = status.get("active_error")
     if err:
@@ -29,16 +36,12 @@ def evaluate(status, settings, t):
 def was_alerted(status, settings, t):
     """每日任務成功時判斷先前是否發過未執行通知，用來決定要不要發恢復通知。
 
-    檢查排程不保存狀態，因此改為推算：上次成功之後，是否有某個 11:30 已超過寬限時間。
+    檢查排程不保存狀態，因此改為推算：上次成功之後，最近一次 11:30 時，當天是否還沒有成功執行。
     """
     last = util.parse_time(status.get("last_success_at"))
     if last is None or not str(status.get("last_run_id", "")).isdigit():
         return False  # 從未在 GitHub 上執行過（例如本機建立的初始資料）
-    h, m = map(int, settings["watchdog_check_time"].split(":"))
-    check = t.replace(hour=h, minute=m, second=0, microsecond=0)
-    if check > t:
-        check -= dt.timedelta(days=1)
-    return check > last and _late(last, check, settings["watchdog_max_age_hours"])
+    return _late(last, _due_day(t, settings))
 
 
 def run():
