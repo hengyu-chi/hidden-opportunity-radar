@@ -62,6 +62,20 @@ class Pipeline(unittest.TestCase):
         pipeline.run()
         self.assertIn("今天沒有值得推薦的機會", SRV.posts[2]["text"])
 
+    def test_backup_run_after_primary(self):
+        def at(when):
+            os.environ["RADAR_NOW"] = when + ":00+08:00"
+            return pipeline.run()
+        self.assertEqual((at("2026-12-30T08:47"), at("2026-12-30T10:17")), (0, 0))  # 主要已成功：備援略過
+        self.assertEqual((usage()["runs"], len(SRV.posts)), (1, 1))
+        good = SRV.routes["/ok"]
+        SRV.routes["/ok"] = (404, b"", {})
+        self.assertEqual(at("2026-12-31T09:02"), 3)
+        SRV.routes["/ok"] = good
+        self.assertEqual(at("2026-12-31T10:17"), 0)  # 主要失敗：備援重試並恢復
+        self.assertEqual([p["text"].split("｜")[0] for p in SRV.posts[1:]], ["🔴 ERROR", "🔵 INFO", "🟢 SUCCESS"])
+        self.assertEqual(usage()["runs"], 3)
+
     def test_new_only_list_source(self):
         def md(names):
             return (200, ("## CI\n" + "".join("  * [%s](https://%s.example) - Hosted build runners. Free plan includes 100 minutes.\n" % (n, n) for n in names)).encode(), {})

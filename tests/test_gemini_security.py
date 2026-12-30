@@ -95,7 +95,7 @@ class Security(unittest.TestCase):
             self.assertEqual(set(re.findall(r"timeout-minutes: (\d+)", s)), {"2"})
             self.assertTrue(all(re.search(r"@[0-9a-f]{40}$", u) for u in re.findall(r"uses: (\S+)", s)))
         daily = (base.REAL / ".github/workflows/daily.yml").read_text(encoding="utf-8")
-        self.assertIn('cron: "47 0 * * *"', daily)
+        self.assertIn('cron: "17 2 * * *"', daily)
         self.assertEqual(set(re.findall(r"secrets\.(\w+)", daily)), {"SLACK_WEBHOOK_URL", "GEMINI_API_KEY"})
         dog = (base.REAL / ".github/workflows/watchdog.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "30 3 * * *"', dog)

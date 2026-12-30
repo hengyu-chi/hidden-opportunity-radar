@@ -3,7 +3,7 @@ name: watchdog
 # 獨立檢查每日任務是否成功執行。只讀取資料，不提交任何變更。
 on:
   schedule:
-    - cron: "30 3 * * *" # 台灣時間 11:30（08:47 排程 + 2 小時以上寬限）
+    - cron: "30 3 * * *" # 台灣時間 11:30（08:47 由 GAS 觸發，10:17 備援）
   workflow_dispatch:
 
 permissions:

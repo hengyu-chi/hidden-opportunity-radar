@@ -20,7 +20,7 @@ radar/       主程式
   pipeline.py  每日主流程
 data/        公開資料（由每日流程更新）
 site/        Dashboard
-watchdog/    未執行偵測的 Email 版（Google Apps Script，選用）
+watchdog/    準時觸發與 Email 提醒（Google Apps Script，選用）
 tests/       測試
 private/     個人資料（不進版控）
 ```
@@ -92,7 +92,10 @@ private/     個人資料（不進版控）
 - 環境變數名稱：`SLACK_WEBHOOK_URL`
 - 逾時 10 秒，總時間上限約 30 秒；發送失敗不影響任務結果
 - 執行上限：程式 80 秒，Job 2 分鐘
-- 未執行偵測：GitHub 的 `watchdog` 排程，寬限 2 小時；另有選用的 Email 版
+- 每日任務：Apps Script 約 08:47 觸發，GitHub 10:17 備援；兩者相隔超過 60 分鐘的失敗冷卻，因此備援可以重試
+- 避免重複執行：每日成功一次的限制、`concurrency` 排隊與每月上限；Apps Script 不使用 `force`
+- Apps Script 只保管一個限定此 Repository、只有 Actions 寫入權限的 Token，不保管 Slack Webhook；觸發失敗以 Email 通知
+- 未執行偵測：GitHub 的 `watchdog` 排程在 11:30 檢查；Apps Script 另外寄 Email（選用）
 - 當天已回報過錯誤，或本月預算用完而停止時，未執行偵測不會重複通知
 - 未執行偵測只有讀取權限、不保存狀態；是否發送恢復通知，由每日任務依上次成功時間推算
 - 未執行通知送不出去時，檢查流程會標示失敗，GitHub 會依帳號的通知設定寄信
@@ -103,7 +106,7 @@ private/     個人資料（不進版控）
 |---|---|---|
 | 任務重試 3 次，間隔 10／30／90 秒 | 重試 1 次，間隔 2 秒 | 需求限制重試 1 次，且 Job 只有 2 分鐘 |
 | 失敗後冷卻 | 程式失敗後 60 分鐘內不自動重跑 | 避免連續消耗預算 |
-| 未執行偵測使用不同平台 | 與每日任務同在 GitHub | Webhook 只能放在 GitHub Secrets；GitHub 整體故障時無法提醒，可用 Email 版補足 |
+| 未執行偵測使用不同平台 | 與每日任務同在 GitHub | Webhook 只能放在 GitHub Secrets；GitHub 整體故障時無法提醒，可用 Apps Script 的 Email 補足 |
 
 資料無法推送時，當天可能收到 `WORKFLOW_FAILED` 和未執行兩則通知；`WORKFLOW_FAILED` 也可能重複，因為去重狀態也無法保存；依規範寧可重複，不漏報。
 

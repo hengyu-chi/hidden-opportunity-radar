@@ -14,6 +14,7 @@
 | Public data | 機會、來源狀態、待分析佇列、資源用量 | `data/` | 是 |
 | Private personal data | 追蹤狀態、備註、Gemini 分析紀錄 | 自己瀏覽器的 localStorage、本機 `private/` | 否，已被 `.gitignore` 排除 |
 | Secrets | Slack Webhook、Gemini API Key（選填） | 只在 GitHub Secrets | 否 |
+| Secrets | 觸發用的 GitHub Token（選填） | 只在自己的 Google Apps Script 指令碼屬性 | 否 |
 
 個人資料要跨裝置使用時，在 Dashboard 的「個人資料」頁匯出，再到另一台匯入。
 提醒：同一帳號的所有 `*.github.io` 網頁共用同一個瀏覽器儲存空間，因此備註不要寫密碼或帳號。
@@ -64,24 +65,42 @@ git config core.hooksPath .githooks
 
 ### 5. 啟用每日排程
 
-到 **Actions → daily-radar → Run workflow** 手動執行一次；同一天已執行過時請勾選 `force`。之後每天台灣時間 08:47 自動執行（避開 GitHub 最忙的整點），GitHub 忙碌時可能延遲。
+到 **Actions → daily-radar → Run workflow** 手動執行一次；同一天已執行過時請勾選 `force`。之後每天自動執行：
+
+- **約 08:47：** 由 Google Apps Script 觸發（選用，見步驟 7）。
+- **10:17：** GitHub 排程備援。當天已成功就略過，漏跑或失敗才補跑；GitHub 忙碌時可能延遲。
+
+沒有安裝 Apps Script 時，每天由 10:17 的排程執行。失敗後補跑會多用 1 次每月額度（上限 31 次）。
 
 ### 6. 確認安全與計費設定
 
 - **Settings → Advanced Security**：確認 **Secret scanning** 與 **Push protection** 已開啟（Public Repository 免費）。
 - 帳戶 **Settings → Billing and licensing → Budgets and alerts**：把 Actions 的預算設為 US$0，並啟用「達到上限就停止使用」。程式內的預算無法取代這項設定。
 
-### 7. 未執行偵測
+### 7. 準時觸發與未執行偵測
 
 每天台灣時間 11:30，`watchdog` 排程會檢查今天的每日任務是否已成功；還沒成功就發 Slack。它沿用 `SLACK_WEBHOOK_URL`，不需要額外設定。
 
-GitHub 整體故障，或所有排程都被停用時，這個檢查也不會執行。想連這種情況都收到提醒，可以另外安裝 Email 版（選用）：
+**選用：Google Apps Script。** 約 08:47 觸發每日任務（誤差約 15 分鐘），約 11:30 再獨立檢查一次。無法觸發或當天沒成功時，寄 Email 到你自己的 Google 信箱；GitHub 整體故障時也能提醒。
 
-1. 到 <https://script.google.com> 建立專案，貼上 `watchdog/apps_script.gs`。
-2. 把 `STATUS_URL` 裡的帳號改成自己的。
-3. 執行一次 `install` 並授權。
+先在 GitHub 建立 Token（**Settings → Developer settings → Personal access tokens → Fine-grained tokens**）：
 
-Email 版只讀取公開的 `data/status.json`，寄信給你自己的 Google 信箱，不需要 Slack Webhook。
+| 設定 | 值 |
+|---|---|
+| Expiration | 建議 90 天，不要選永久 |
+| Repository access | **Only select repositories**，只選這一個 |
+| Permissions | 只開 **Actions：Read and write**（Metadata 會自動加上） |
+
+不要使用 classic token，也不要開啟 Contents、Secrets 或 Workflows 權限。接著安裝：
+
+1. 用個人 Google 帳號到 <https://script.google.com> 建立專案，貼上 `watchdog/apps_script.gs`，確認 `REPO` 是自己的 Repository。
+2. 到 **專案設定 → 指令碼屬性**，新增 `GH_DISPATCH_TOKEN`，值貼上 Token。不要寫進程式碼或貼到其他地方。
+3. 執行一次 `install` 並授權。這一步只檢查設定並建立觸發器，不會啟動每日任務。
+
+- **不要共用這個 Apps Script 專案**，能編輯的人就可能讀到 Token。
+- **更換 Token：** 建立新的，更新指令碼屬性，再撤銷舊的。
+- **懷疑外洩：** 立刻在 GitHub 撤銷。這個 Token 能觸發、取消或停用流程並刪除執行紀錄，但沒有授予修改程式碼或管理 Secrets 的權限。
+- **停用：** 刪除 Apps Script 的觸發器並撤銷 Token，GitHub 的備援排程仍會執行。
 
 ### 8. 啟用免費翻譯（選填）
 
