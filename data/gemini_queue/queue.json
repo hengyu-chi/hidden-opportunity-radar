@@ -3,6 +3,18 @@
   {
    "category": "D",
    "deadline": null,
+   "id": "10384073af52",
+   "opportunity_score": 67,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://gainflow.ai/",
+   "title": "Gainflow：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": null,
    "id": "16fd7b3225e5",
    "opportunity_score": 67,
    "questions": [
@@ -11,6 +23,18 @@
    ],
    "source_url": "https://www.amonit.dev",
    "title": "amonit.dev：開發者免費方案"
+  },
+  {
+   "category": "D",
+   "deadline": null,
+   "id": "545e3e4ea061",
+   "opportunity_score": 67,
+   "questions": [
+    "台灣使用者能否參加？",
+    "官方頁面是否證實這項機會？"
+   ],
+   "source_url": "https://jobven.com",
+   "title": "Jobven：開發者免費方案"
   },
   {
    "category": "D",
@@ -95,30 +119,6 @@
    ],
    "source_url": "https://nebiusaibuilderhackathon.devpost.com/",
    "title": "Nebius AI Builder Hackathon"
-  },
-  {
-   "category": "D",
-   "deadline": "2027-01-25T23:59:59+08:00",
-   "id": "40dc9066b27d",
-   "opportunity_score": 53,
-   "questions": [
-    "台灣使用者能否參加？",
-    "官方頁面是否證實這項機會？"
-   ],
-   "source_url": "https://twilio.devpost.com/",
-   "title": "Twilio Voice AI Hackathon"
-  },
-  {
-   "category": "D",
-   "deadline": "2027-02-01T23:59:59+08:00",
-   "id": "dc8d19f0f835",
-   "opportunity_score": 53,
-   "questions": [
-    "台灣使用者能否參加？",
-    "官方頁面是否證實這項機會？"
-   ],
-   "source_url": "https://pico-space-program.devpost.com/",
-   "title": "Build with AI - PICO Space Program"
   }
  ]
 }

@@ -12,25 +12,25 @@
  },
  "betalist": {
   "consecutive_failures": 0,
-  "content_hash": "6bd31b41a0c3b333",
+  "content_hash": "1d93c3a47fba407c",
   "etag": null,
-  "last_attempt_at": "2026-12-31T01:08:36+08:00",
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
   "last_error": null,
-  "last_item_count": 7,
-  "last_modified": "Wed, 30 Dec 2026 15:50:18 GMT",
-  "last_success_at": "2026-12-31T01:08:36+08:00",
-  "reliability_score": 84
+  "last_item_count": 5,
+  "last_modified": "Thu, 31 Dec 2026 04:37:54 GMT",
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 87
  },
  "cheapshark": {
   "consecutive_failures": 0,
-  "content_hash": "46630ea2857882b7",
+  "content_hash": "45edeb9e9e10fc6b",
   "etag": null,
-  "last_attempt_at": "2026-12-31T01:08:36+08:00",
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
   "last_error": null,
-  "last_item_count": 23,
-  "last_modified": "Wed, 30 Dec 2026 16:12:46 GMT",
-  "last_success_at": "2026-12-31T01:08:36+08:00",
-  "reliability_score": 84
+  "last_item_count": 24,
+  "last_modified": "Thu, 31 Dec 2026 06:03:14 GMT",
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 87
  },
  "culture_contests": {
   "consecutive_failures": 0,
@@ -45,14 +45,14 @@
  },
  "devpost": {
   "consecutive_failures": 0,
-  "content_hash": "85c11b590d3f47ec",
-  "etag": "W/\"85c11b590d3f47ec77d8a0774ad66575\"",
-  "last_attempt_at": "2026-12-31T01:08:36+08:00",
+  "content_hash": "c9e4dc7c0018e33f",
+  "etag": "W/\"c9e4dc7c0018e33fa748a30f46112d7c\"",
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
   "last_error": null,
   "last_item_count": 9,
   "last_modified": null,
-  "last_success_at": "2026-12-31T01:08:36+08:00",
-  "reliability_score": 84
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 87
  },
  "devto_challenges": {
   "consecutive_failures": 0,
@@ -67,14 +67,14 @@
  },
  "free_for_dev": {
   "consecutive_failures": 0,
-  "content_hash": "4241ddb41b86d1d8",
-  "etag": "W/\"bf7e8a6c1f2bd35bf5d5d8f3cdede0a56931e5ee90d54f59c8acf9fae53e6bcb\"",
-  "last_attempt_at": "2026-12-31T01:08:36+08:00",
+  "content_hash": "aa6460102539cd32",
+  "etag": "W/\"cd5c5fb79331ddb7c95be94efb9f32b76ac8de30e4da57a6e72de92806b10b0e\"",
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
   "last_error": null,
-  "last_item_count": 6,
+  "last_item_count": 2,
   "last_modified": null,
-  "last_success_at": "2026-12-31T01:08:36+08:00",
-  "reliability_score": 84,
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 87,
   "seen": [
    "001243b2",
    "00135844",
@@ -185,6 +185,7 @@
    "0fb8d91e",
    "0fc0de15",
    "1002badc",
+   "10384073",
    "105b8486",
    "10d7c975",
    "10f446ad",
@@ -547,6 +548,7 @@
    "540838f4",
    "544d105d",
    "545639ce",
+   "545e3e4e",
    "548f47a3",
    "5492f510",
    "54c95201",
@@ -1513,35 +1515,68 @@
  },
  "gamerpower": {
   "consecutive_failures": 0,
-  "content_hash": "f0a9999a7fac2104",
+  "content_hash": "0a9e1e404ebe8d09",
   "etag": null,
-  "last_attempt_at": "2026-12-31T01:08:36+08:00",
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
   "last_error": null,
-  "last_item_count": 124,
-  "last_modified": "Wed, 30 Dec 2026 17:07:54 GMT",
-  "last_success_at": "2026-12-31T01:08:36+08:00",
+  "last_item_count": 120,
+  "last_modified": "Thu, 31 Dec 2026 05:46:27 GMT",
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 87
+ },
+ "google_developers": {
+  "consecutive_failures": 0,
+  "content_hash": "df5f4f21a0019bf1",
+  "etag": null,
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_error": null,
+  "last_item_count": 1,
+  "last_modified": null,
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 84
+ },
+ "hn_free_tier": {
+  "consecutive_failures": 0,
+  "content_hash": "c2167573a97e78c8",
+  "etag": null,
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_error": null,
+  "last_item_count": 1,
+  "last_modified": null,
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 84
+ },
+ "ptt_creditcard": {
+  "consecutive_failures": 0,
+  "content_hash": "74885724213ff549",
+  "etag": null,
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_error": null,
+  "last_item_count": 17,
+  "last_modified": null,
+  "last_success_at": "2026-12-31T14:07:54+08:00",
   "reliability_score": 84
  },
  "ptt_lifeismoney": {
   "consecutive_failures": 0,
-  "content_hash": "15750e5be2bbcab8",
+  "content_hash": "4a02a77f6dc2f366",
   "etag": null,
-  "last_attempt_at": "2026-12-31T01:08:36+08:00",
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
   "last_error": null,
-  "last_item_count": 13,
+  "last_item_count": 12,
   "last_modified": null,
-  "last_success_at": "2026-12-31T01:08:36+08:00",
-  "reliability_score": 84
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 87
  },
  "superteam": {
   "consecutive_failures": 0,
-  "content_hash": "e3b7a62cf0bf8160",
+  "content_hash": "8572d4a05d351a9a",
   "etag": null,
-  "last_attempt_at": "2026-12-31T01:08:36+08:00",
+  "last_attempt_at": "2026-12-31T14:07:54+08:00",
   "last_error": null,
   "last_item_count": 5,
   "last_modified": null,
-  "last_success_at": "2026-12-31T01:08:36+08:00",
-  "reliability_score": 84
+  "last_success_at": "2026-12-31T14:07:54+08:00",
+  "reliability_score": 87
  }
 }

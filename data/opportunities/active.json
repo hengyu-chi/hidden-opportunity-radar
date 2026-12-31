@@ -20,7 +20,7 @@
    "id": "0314171a898c",
    "is_online": true,
    "kind": "game_free",
-   "notified_at": null,
+   "notified_at": "2026-12-31T14:07:54+08:00",
    "opportunity_score": 70,
    "original_published_at": "2026-12-30T17:12:17+08:00",
    "recommended_action": "可以直接領取，請留意截止時間",
@@ -511,6 +511,91 @@
    "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 6 筆；3 天內發布，沒有標示截止日"
   },
   {
+   "benefit": "免費方案：Free plan: 300 jobs a month, plus 2,500 in the first 7 days.",
+   "category": "D",
+   "deadline": null,
+   "description": "「APIs, Data, and ML」類服務。JSON API for jobs read directly from employers' own careers sites and applicant tracking systems. Covers over 50 Major ATS platforms such as Workday, Greenhouse, Lever, Ashby, SmartRecruiters and more. Get jobs via a Search API and web…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "dev_free",
+    "text": "免費方案，額度依官網",
+    "usd": null
+   },
+   "evidence": [
+    "free-for.dev 清單新收錄，附用途說明"
+   ],
+   "how_to_participate": "前往官網確認免費額度與是否需要綁卡，再註冊使用",
+   "id": "545e3e4ea061",
+   "is_online": true,
+   "kind": "dev_free",
+   "notified_at": null,
+   "opportunity_score": 67,
+   "original_published_at": "2026-12-31T01:08:36+08:00",
+   "recommended_action": "先確認地區限制，符合再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     7,
+     10,
+     "近 30 天同來源、同類型約 6 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     16,
+     30,
+     "長期免費方案，沒有明確金額"
+    ]
+   },
+   "source_id": "free_for_dev",
+   "source_name": "free-for.dev 新增項目",
+   "source_url": "https://jobven.com",
+   "sources": [
+    {
+     "name": "free-for.dev 新增項目",
+     "source_id": "free_for_dev",
+     "trust": "curated",
+     "url": "https://jobven.com"
+    }
+   ],
+   "status": "New",
+   "title": "Jobven：開發者免費方案",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 6 筆；3 天內發布，沒有標示截止日"
+  },
+  {
    "benefit": "免費取得遊戲內容／獎勵",
    "category": "A",
    "deadline": "2027-01-07T23:59:00+08:00",
@@ -615,7 +700,7 @@
    "id": "16fd7b3225e5",
    "is_online": true,
    "kind": "dev_free",
-   "notified_at": null,
+   "notified_at": "2026-12-31T14:07:54+08:00",
    "opportunity_score": 67,
    "original_published_at": "2026-12-28T03:25:57+08:00",
    "recommended_action": "先確認地區限制，符合再參加",
@@ -681,6 +766,431 @@
    "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 6 筆；3 天內發布，沒有標示截止日"
   },
   {
+   "benefit": "免費方案：Free 1k credits per month",
+   "category": "D",
+   "deadline": null,
+   "description": "「APIs, Data, and ML」類服務。Web scraping, search, brand data API. Free 1k credits per month",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "dev_free",
+    "text": "免費方案，額度依官網",
+    "usd": null
+   },
+   "evidence": [
+    "free-for.dev 清單新收錄，附用途說明"
+   ],
+   "how_to_participate": "前往官網確認免費額度與是否需要綁卡，再註冊使用",
+   "id": "10384073af52",
+   "is_online": true,
+   "kind": "dev_free",
+   "notified_at": "2026-12-31T14:07:54+08:00",
+   "opportunity_score": 67,
+   "original_published_at": "2026-12-31T01:08:36+08:00",
+   "recommended_action": "先確認地區限制，符合再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     7,
+     10,
+     "近 30 天同來源、同類型約 6 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     16,
+     30,
+     "長期免費方案，沒有明確金額"
+    ]
+   },
+   "source_id": "free_for_dev",
+   "source_name": "free-for.dev 新增項目",
+   "source_url": "https://gainflow.ai/",
+   "sources": [
+    {
+     "name": "free-for.dev 新增項目",
+     "source_id": "free_for_dev",
+     "trust": "curated",
+     "url": "https://gainflow.ai/"
+    }
+   ],
+   "status": "New",
+   "title": "Gainflow：開發者免費方案",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 6 筆；3 天內發布，沒有標示截止日"
+  },
+  {
+   "benefit": "免費取得遊戲（原價 US$6.99）",
+   "category": "A",
+   "deadline": "2027-01-03T23:59:00+08:00",
+   "description": "Epic Games的限時免費遊戲。Some deliveries are heavier than others. Courier of the Dead is a slow-burn psychological adventure game where you carry messages from the dead so their souls…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Epic Games 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "retail",
+    "text": "US$6.99（原價）",
+    "usd": 6.99
+   },
+   "evidence": [
+    "GamerPower 編輯整理，標示為進行中"
+   ],
+   "how_to_participate": "1. Open the Courier of the Dead page on the Epic Games Store 2. Sign in to your Epic account. 3. Then click \"Get\" and place the free order to add the game to your library. 4. Make sure to claim it before January 3, 2027!",
+   "id": "7443039f7258",
+   "is_online": true,
+   "kind": "game_free",
+   "notified_at": null,
+   "opportunity_score": 66,
+   "original_published_at": "2026-12-16T02:42:05+08:00",
+   "recommended_action": "可以直接領取，請留意截止時間",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     2,
+     10,
+     "近 30 天同來源、同類型約 35 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Epic Games 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "4 天內截止"
+    ],
+    "value": [
+     7,
+     30,
+     "遊戲原價，價值打六折計算，價值約 US$6.99"
+    ]
+   },
+   "source_id": "gamerpower",
+   "source_name": "GamerPower Giveaways API",
+   "source_url": "https://www.gamerpower.com/courier-of-the-dead-epic-games-giveaway",
+   "sources": [
+    {
+     "name": "GamerPower Giveaways API",
+     "source_id": "gamerpower",
+     "trust": "curated",
+     "url": "https://www.gamerpower.com/courier-of-the-dead-epic-games-giveaway"
+    }
+   ],
+   "status": "New",
+   "title": "Courier of the Dead",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；4 天內截止；Epic Games 在台灣提供服務，原文沒有地區限制"
+  },
+  {
+   "benefit": "免費取得遊戲（原價 US$11.99）",
+   "category": "A",
+   "deadline": "2026-12-31T23:59:00+08:00",
+   "description": "Epic Games的限時免費遊戲。Calico is a cozy day-in-the-life sim about rebuilding a cat café. It's free on the Epic Games Store mobile app this week, so claim it before the offer ends. De…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Epic Games 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "retail",
+    "text": "US$11.99（原價）",
+    "usd": 11.99
+   },
+   "evidence": [
+    "GamerPower 編輯整理，標示為進行中"
+   ],
+   "how_to_participate": "1. Open the Epic Games Store app on Android or iOS, or the Epic mobile page. 2. Sign in to your Epic account. 3. Find Calico in the free games section and tap Get to add it to your library. 4. Make sure to claim it before December 31, 2026!",
+   "id": "6e6eca10fc83",
+   "is_online": true,
+   "kind": "game_free",
+   "notified_at": null,
+   "opportunity_score": 66,
+   "original_published_at": "2026-12-24T19:13:22+08:00",
+   "recommended_action": "可以直接領取，請留意截止時間",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     2,
+     10,
+     "近 30 天同來源、同類型約 35 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Epic Games 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     11,
+     15,
+     "不到一天就截止，可能來不及"
+    ],
+    "value": [
+     11,
+     30,
+     "遊戲原價，價值打六折計算，價值約 US$11.99"
+    ]
+   },
+   "source_id": "gamerpower",
+   "source_name": "GamerPower Giveaways API",
+   "source_url": "https://www.gamerpower.com/calico-mobile-giveaway",
+   "sources": [
+    {
+     "name": "GamerPower Giveaways API",
+     "source_id": "gamerpower",
+     "trust": "curated",
+     "url": "https://www.gamerpower.com/calico-mobile-giveaway"
+    }
+   ],
+   "status": "New",
+   "title": "Calico",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；Epic Games 在台灣提供服務，原文沒有地區限制；不到一天就截止，可能來不及"
+  },
+  {
+   "benefit": "免費取得遊戲（原價 US$5.00）",
+   "category": "A",
+   "deadline": "2027-01-05T23:59:00+08:00",
+   "description": "itch.io的限時免費遊戲。Labyrinthine Dreams is a puzzle adventure through Beth's dreams and nightmares. It's free on itch.io during the winter sale. Work through the mazes and figure…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "itch.io 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "retail",
+    "text": "US$5.00（原價）",
+    "usd": 5.0
+   },
+   "evidence": [
+    "GamerPower 編輯整理，標示為進行中"
+   ],
+   "how_to_participate": "1. Open the Labyrinthine Dreams page on itch.io. 2. Sign in to your itch.io account. 3. Then click Download / Claim to add the game to your library for free. 4. Make sure to claim it before January 5, 2027!",
+   "id": "4fe0abfa8ea9",
+   "is_online": true,
+   "kind": "game_free",
+   "notified_at": null,
+   "opportunity_score": 66,
+   "original_published_at": "2026-12-25T17:37:18+08:00",
+   "recommended_action": "可以直接領取，請留意截止時間",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     2,
+     10,
+     "近 30 天同來源、同類型約 35 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "itch.io 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "6 天內截止"
+    ],
+    "value": [
+     7,
+     30,
+     "遊戲原價，價值打六折計算，價值約 US$5.00"
+    ]
+   },
+   "source_id": "gamerpower",
+   "source_name": "GamerPower Giveaways API",
+   "source_url": "https://www.gamerpower.com/labyrinthine-dreams-itch-io-giveaway",
+   "sources": [
+    {
+     "name": "GamerPower Giveaways API",
+     "source_id": "gamerpower",
+     "trust": "curated",
+     "url": "https://www.gamerpower.com/labyrinthine-dreams-itch-io-giveaway"
+    }
+   ],
+   "status": "New",
+   "title": "Labyrinthine Dreams",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；6 天內截止；itch.io 在台灣提供服務，原文沒有地區限制"
+  },
+  {
+   "benefit": "免費取得遊戲（原價 US$4.99）",
+   "category": "A",
+   "deadline": "2027-01-05T23:59:59+08:00",
+   "description": "itch.io的限時免費遊戲。Download Assassin at Crimson Keep for free via itch.io! Assassin at Crimson Keep is a short visual novel set in a dark world! Check it out!",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "itch.io 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "retail",
+    "text": "US$4.99（原價）",
+    "usd": 4.99
+   },
+   "evidence": [
+    "GamerPower 編輯整理，標示為進行中"
+   ],
+   "how_to_participate": "1. Click the button \"Download or Claim\" before the offer expires. 2. Login into your itch.io account to access the game.",
+   "id": "1dc47d57cf75",
+   "is_online": true,
+   "kind": "game_free",
+   "notified_at": null,
+   "opportunity_score": 66,
+   "original_published_at": "2026-12-23T17:20:43+08:00",
+   "recommended_action": "可以直接領取，請留意截止時間",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     2,
+     10,
+     "近 30 天同來源、同類型約 35 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "itch.io 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "6 天內截止"
+    ],
+    "value": [
+     7,
+     30,
+     "遊戲原價，價值打六折計算，價值約 US$4.99"
+    ]
+   },
+   "source_id": "gamerpower",
+   "source_name": "GamerPower Giveaways API",
+   "source_url": "https://www.gamerpower.com/assassin-at-crimson-keep",
+   "sources": [
+    {
+     "name": "GamerPower Giveaways API",
+     "source_id": "gamerpower",
+     "trust": "curated",
+     "url": "https://www.gamerpower.com/assassin-at-crimson-keep"
+    }
+   ],
+   "status": "New",
+   "title": "Assassin at Crimson Keep",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；6 天內截止；itch.io 在台灣提供服務，原文沒有地區限制"
+  },
+  {
    "benefit": "最高獎金約 NT$100,000，需競爭取得",
    "category": "E",
    "deadline": "2027-01-15T23:59:59+08:00",
@@ -700,7 +1210,7 @@
    "id": "164ccd7f19c0",
    "is_online": false,
    "kind": "contest",
-   "notified_at": null,
+   "notified_at": "2026-12-31T14:07:54+08:00",
    "opportunity_score": 62,
    "original_published_at": "2026-09-01T00:00:00+08:00",
    "recommended_action": "先閱讀規則，確認台灣可參加，再評估是否投入時間",
@@ -764,6 +1274,261 @@
    "verification_reason": "官方來源直接公告",
    "verification_status": "verified",
    "why_notable": "16 天內截止；文化部公告、在台灣舉辦的活動；身分限制仍以簡章為準；近 30 天同來源、同類型約 3 筆"
+  },
+  {
+   "benefit": "新服務的免費或優惠方案（原文提到「is free」）",
+   "category": "F",
+   "deadline": null,
+   "description": "Briefcase helps contractors and home services get approved and paid easier and faster. Send beautiful proposal links where customers see the quote, approve the work, and pay on the spot. Briefcase is…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "launch",
+    "text": "未標示金額",
+    "usd": null
+   },
+   "evidence": [
+    "產品方自行發布的介紹"
+   ],
+   "how_to_participate": "開啟連結前往產品官網，確認方案內容後再註冊；建議使用獨立密碼",
+   "id": "ff32fa38132a",
+   "is_online": true,
+   "kind": "new_service",
+   "notified_at": null,
+   "opportunity_score": 59,
+   "original_published_at": "2026-12-30T01:35:00+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "新服務，營運與隱私狀況未知；避免提供敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     7,
+     10,
+     "近 30 天同來源、同類型約 6 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     8,
+     30,
+     "新服務，價值尚未確認"
+    ]
+   },
+   "source_id": "betalist",
+   "source_name": "BetaList",
+   "source_url": "https://betalist.com/startups/briefcase",
+   "sources": [
+    {
+     "name": "BetaList",
+     "source_id": "betalist",
+     "trust": "launch",
+     "url": "https://betalist.com/startups/briefcase"
+    }
+   ],
+   "status": "New",
+   "title": "Briefcase – Free tools for contractors to win jobs and get paid",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有產品方自己的說法",
+   "verification_status": "unverified",
+   "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 6 筆；3 天內發布，沒有標示截止日"
+  },
+  {
+   "benefit": "新服務的免費或優惠方案（原文提到「it's free」）",
+   "category": "F",
+   "deadline": null,
+   "description": "Drome is a no-code website builder that lets you create award-quality websites in minutes, including motion effects and animations. The platform focuses on visual design without needing any coding sk…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "launch",
+    "text": "未標示金額",
+    "usd": null
+   },
+   "evidence": [
+    "產品方自行發布的介紹"
+   ],
+   "how_to_participate": "開啟連結前往產品官網，確認方案內容後再註冊；建議使用獨立密碼",
+   "id": "f4381c0c9d51",
+   "is_online": true,
+   "kind": "new_service",
+   "notified_at": null,
+   "opportunity_score": 59,
+   "original_published_at": "2026-12-29T23:35:00+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "新服務，營運與隱私狀況未知；避免提供敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     7,
+     10,
+     "近 30 天同來源、同類型約 6 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     8,
+     30,
+     "新服務，價值尚未確認"
+    ]
+   },
+   "source_id": "betalist",
+   "source_name": "BetaList",
+   "source_url": "https://betalist.com/startups/drome",
+   "sources": [
+    {
+     "name": "BetaList",
+     "source_id": "betalist",
+     "trust": "launch",
+     "url": "https://betalist.com/startups/drome"
+    }
+   ],
+   "status": "New",
+   "title": "Drome – Website builder for 3D sites with motion, effects, and transitions",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有產品方自己的說法",
+   "verification_status": "unverified",
+   "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 6 筆；3 天內發布，沒有標示截止日"
+  },
+  {
+   "benefit": "新服務的免費或優惠方案（原文提到「free trial」）",
+   "category": "F",
+   "deadline": null,
+   "description": "yum is a search engine for UI inspiration. Describe what you're after, like \"paywall with a free trial timeline\" or \"hero with a 3D object in motion,\" and get matching screens from real, shipped webs…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "launch",
+    "text": "未標示金額",
+    "usd": null
+   },
+   "evidence": [
+    "產品方自行發布的介紹"
+   ],
+   "how_to_participate": "開啟連結前往產品官網，確認方案內容後再註冊；建議使用獨立密碼",
+   "id": "8bedc14f42da",
+   "is_online": true,
+   "kind": "new_service",
+   "notified_at": null,
+   "opportunity_score": 59,
+   "original_published_at": "2026-12-30T07:30:00+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "新服務，營運與隱私狀況未知；避免提供敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     7,
+     10,
+     "近 30 天同來源、同類型約 6 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     8,
+     30,
+     "新服務，價值尚未確認"
+    ]
+   },
+   "source_id": "betalist",
+   "source_name": "BetaList",
+   "source_url": "https://betalist.com/startups/yum-2",
+   "sources": [
+    {
+     "name": "BetaList",
+     "source_id": "betalist",
+     "trust": "launch",
+     "url": "https://betalist.com/startups/yum-2"
+    }
+   ],
+   "status": "New",
+   "title": "yum – The search engine for real UI inspiration",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有產品方自己的說法",
+   "verification_status": "unverified",
+   "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 6 筆；3 天內發布，沒有標示截止日"
   },
   {
    "benefit": "新服務的免費或優惠方案（原文提到「is free」）",
@@ -1191,6 +1956,176 @@
    "why_notable": "13 天內截止；總獎金約 US$25,000，但需競爭，最高只給 20 分；近 30 天同來源、同類型約 9 筆"
   },
   {
+   "benefit": "省下 US$38.00（折扣 95%）",
+   "category": "C",
+   "deadline": null,
+   "description": "Steam上的高評價遊戲（Metacritic 89），由 US$39.99 降至 US$1.99。",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Steam 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "discount",
+    "text": "約省 US$38.00",
+    "usd": 38.0
+   },
+   "evidence": [
+    "CheapShark 價格資料：現價 US$1.99"
+   ],
+   "how_to_participate": "開啟連結前往商店，確認台灣區價格與啟用地區後再購買",
+   "id": "f6e86023124a",
+   "is_online": true,
+   "kind": "game_deal",
+   "notified_at": null,
+   "opportunity_score": 57,
+   "original_published_at": "2026-12-18T04:35:02+08:00",
+   "recommended_action": "確認台灣區價格與啟用地區，有需要再購買",
+   "required_cost": {
+    "amount_usd": 1.99,
+    "text": "US$1.99"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     15,
+     20,
+     "步驟簡單，需付費扣 5 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 24 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Steam 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     6,
+     15,
+     "兩週內發布，沒有標示截止日"
+    ],
+    "value": [
+     10,
+     30,
+     "常態性折扣，價值打四折計算，價值約 US$38.00"
+    ]
+   },
+   "source_id": "cheapshark",
+   "source_name": "CheapShark 高評價遊戲低價",
+   "source_url": "https://www.cheapshark.com/redirect?dealID=FhBKK4XJ0dmqH9xN1YideiIrjTWPk6dXxgGVFlJzO7s%3D",
+   "sources": [
+    {
+     "name": "CheapShark 高評價遊戲低價",
+     "source_id": "cheapshark",
+     "trust": "curated",
+     "url": "https://www.cheapshark.com/redirect?dealID=FhBKK4XJ0dmqH9xN1YideiIrjTWPk6dXxgGVFlJzO7s%3D"
+    }
+   ],
+   "status": "New",
+   "title": "Battlefield 3",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "發現當天來源仍標示為進行中，沒有截止日",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "Steam 在台灣提供服務，原文沒有地區限制；步驟簡單，需付費扣 5 分；兩週內發布，沒有標示截止日"
+  },
+  {
+   "benefit": "省下 US$38.00（折扣 95%）",
+   "category": "C",
+   "deadline": null,
+   "description": "Steam上的高評價遊戲（Metacritic 81），由 US$39.99 降至 US$1.99。",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Steam 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "discount",
+    "text": "約省 US$38.00",
+    "usd": 38.0
+   },
+   "evidence": [
+    "CheapShark 價格資料：現價 US$1.99"
+   ],
+   "how_to_participate": "開啟連結前往商店，確認台灣區價格與啟用地區後再購買",
+   "id": "c01136ad1cbc",
+   "is_online": true,
+   "kind": "game_deal",
+   "notified_at": null,
+   "opportunity_score": 57,
+   "original_published_at": "2026-12-18T04:32:29+08:00",
+   "recommended_action": "確認台灣區價格與啟用地區，有需要再購買",
+   "required_cost": {
+    "amount_usd": 1.99,
+    "text": "US$1.99"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     15,
+     20,
+     "步驟簡單，需付費扣 5 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 24 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Steam 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     6,
+     15,
+     "兩週內發布，沒有標示截止日"
+    ],
+    "value": [
+     10,
+     30,
+     "常態性折扣，價值打四折計算，價值約 US$38.00"
+    ]
+   },
+   "source_id": "cheapshark",
+   "source_name": "CheapShark 高評價遊戲低價",
+   "source_url": "https://www.cheapshark.com/redirect?dealID=jorrBw%2B6tBsGXOvIN8XZmHUu3u3GwkMbrIugL3Qo4rE%3D",
+   "sources": [
+    {
+     "name": "CheapShark 高評價遊戲低價",
+     "source_id": "cheapshark",
+     "trust": "curated",
+     "url": "https://www.cheapshark.com/redirect?dealID=jorrBw%2B6tBsGXOvIN8XZmHUu3u3GwkMbrIugL3Qo4rE%3D"
+    }
+   ],
+   "status": "New",
+   "title": "Battlefield 4",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "發現當天來源仍標示為進行中，沒有截止日",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "Steam 在台灣提供服務，原文沒有地區限制；步驟簡單，需付費扣 5 分；兩週內發布，沒有標示截止日"
+  },
+  {
    "benefit": "總獎金 $10,000（3 個現金獎項），需競爭取得",
    "category": "D",
    "deadline": "2027-01-11T23:59:59+08:00",
@@ -1532,6 +2467,176 @@
    "why_notable": "13 天內截止；近 30 天同來源、同類型約 5 筆；總獎金約 US$5,000，但需競爭，最高只給 20 分"
   },
   {
+   "benefit": "新服務的免費或優惠方案（原文提到「free tier」）",
+   "category": "F",
+   "deadline": null,
+   "description": "Hi HN, I'm Jack. I'm going live with an online LaTeX editor. This started as a personal project, mostly because I was sick of running into the compile timeout limits on Overleaf when completing my wo…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "launch",
+    "text": "未標示金額",
+    "usd": null
+   },
+   "evidence": [
+    "產品方自行發布的介紹"
+   ],
+   "how_to_participate": "在討論串查看產品連結與使用者回饋，確認免費方案後再註冊",
+   "id": "68182ae8fe0a",
+   "is_online": true,
+   "kind": "new_service",
+   "notified_at": null,
+   "opportunity_score": 55,
+   "original_published_at": "2026-12-10T06:55:57+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "新服務，營運與隱私狀況未知；避免提供敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     10,
+     10,
+     "近 30 天同來源、同類型約 1 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     2,
+     15,
+     "發布超過兩週且沒有截止日"
+    ],
+    "value": [
+     8,
+     30,
+     "新服務，價值尚未確認"
+    ]
+   },
+   "source_id": "hn_free_tier",
+   "source_name": "Hacker News：Show HN 免費方案",
+   "source_url": "https://news.ycombinator.com/item?id=50830378",
+   "sources": [
+    {
+     "name": "Hacker News：Show HN 免費方案",
+     "source_id": "hn_free_tier",
+     "trust": "launch",
+     "url": "https://news.ycombinator.com/item?id=50830378"
+    }
+   ],
+   "status": "New",
+   "title": "Tutki – LaTeX editor with sub-second compile and agentic support",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有產品方自己的說法",
+   "verification_status": "unverified",
+   "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 1 筆；來源沒有說明可參與的國家"
+  },
+  {
+   "benefit": "官方提到「at no cost」",
+   "category": "D",
+   "deadline": null,
+   "description": "Google AI Studio is rolling out three upgrades for building apps: publish up to 10 apps at no cost, inspect and edit live data with a built-in Firestore Database Viewer, and monitor real-time traffic…",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "dev_free",
+    "text": "免費範圍依官方公告",
+    "usd": null
+   },
+   "evidence": [
+    "服務商官方公告"
+   ],
+   "how_to_participate": "閱讀官方公告，確認免費範圍；啟用雲端服務前先設定費用上限",
+   "id": "18c39a40291d",
+   "is_online": true,
+   "kind": "dev_free",
+   "notified_at": null,
+   "opportunity_score": 54,
+   "original_published_at": null,
+   "recommended_action": "先確認地區限制，符合再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "medium",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     7,
+     10,
+     "可線上完成；有參與步驟；需要投入時間"
+    ],
+    "low_barrier": [
+     13,
+     20,
+     "需要一些條件或步驟，不需付費"
+    ],
+    "rarity": [
+     10,
+     10,
+     "近 30 天同來源、同類型約 1 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     3,
+     15,
+     "沒有發布日與截止日"
+    ],
+    "value": [
+     16,
+     30,
+     "長期免費方案，沒有明確金額"
+    ]
+   },
+   "source_id": "google_developers",
+   "source_name": "Google Developers Blog",
+   "source_url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
+   "sources": [
+    {
+     "name": "Google Developers Blog",
+     "source_id": "google_developers",
+     "trust": "official",
+     "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
+    }
+   ],
+   "status": "Verified",
+   "title": "Google AI Studio: Publish more, see your data, track usage",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "官方來源直接公告",
+   "verification_status": "verified",
+   "why_notable": "近 30 天同來源、同類型約 1 筆；需要一些條件或步驟，不需付費；長期免費方案，沒有明確金額"
+  },
+  {
    "benefit": "總獎金 $66,000（31 個現金獎項），需競爭取得",
    "category": "D",
    "deadline": "2027-02-01T23:59:59+08:00",
@@ -1787,6 +2892,91 @@
    "why_notable": "還有 70 天；總獎金約 US$50,000，但需競爭，最高只給 20 分；近 30 天同來源、同類型約 9 筆"
   },
   {
+   "benefit": "約可省 NT$250",
+   "category": "C",
+   "deadline": null,
+   "description": "6%通路上限不變 3%海外實體無上限線上不變 今年下半年的兩次三通路5000送250刷卡金看起來沒有延續 然後M世界卡的月上限從300改成1200",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Taiwan Eligible",
+   "eligibility_reason": "台灣社群分享的在地優惠；仍可能是分眾或限定會員",
+   "estimated_value": {
+    "basis": "saving",
+    "text": "約 NT$250",
+    "usd": 7.81
+   },
+   "evidence": [
+    "PTT 網友分享，非官方公告"
+   ],
+   "how_to_participate": "開啟原文確認條件，並到品牌官方管道核對後再參加",
+   "id": "e04fb645f288",
+   "is_online": false,
+   "kind": "tw_deal",
+   "notified_at": null,
+   "opportunity_score": 52,
+   "original_published_at": "2026-12-29T10:48:30+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": null,
+    "text": "可能需要消費，請看原文"
+   },
+   "required_effort": "medium",
+   "risk_level": "low",
+   "risk_reasons": [
+    "網友分享，條件可能有誤"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     3,
+     10,
+     "可能需到場；有參與步驟；需要投入時間"
+    ],
+    "low_barrier": [
+     9,
+     20,
+     "需要一些條件或步驟，成本未知扣 4 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 17 筆"
+    ],
+    "taiwan": [
+     15,
+     15,
+     "台灣社群分享的在地優惠；仍可能是分眾或限定會員"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     12,
+     30,
+     "原文標示的優惠金額，價值約 US$7.81"
+    ]
+   },
+   "source_id": "ptt_creditcard",
+   "source_name": "PTT 信用卡板",
+   "source_url": "https://www.ptt.cc/bbs/creditcard/M.1798512510.A.EBB.html",
+   "sources": [
+    {
+     "name": "PTT 信用卡板",
+     "source_id": "ptt_creditcard",
+     "trust": "community",
+     "url": "https://www.ptt.cc/bbs/creditcard/M.1798512510.A.EBB.html"
+    }
+   ],
+   "status": "New",
+   "title": "聯邦M卡 2027權益不變/世界卡上限提升",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有網友分享，未核對官方公告",
+   "verification_status": "unverified",
+   "why_notable": "台灣社群分享的在地優惠；仍可能是分眾或限定會員；3 天內發布，沒有標示截止日；需要一些條件或步驟，成本未知扣 4 分"
+  },
+  {
    "benefit": "懸賞總額 1,000 USDC，需競爭取得",
    "category": "E",
    "deadline": "2027-01-20T00:59:59+08:00",
@@ -1955,6 +3145,176 @@
    "verification_reason": "只有網友分享，未核對官方公告",
    "verification_status": "unverified",
    "why_notable": "台灣社群分享的在地優惠；仍可能是分眾或限定會員；3 天內發布，沒有標示截止日；需要一些條件或步驟，成本未知扣 4 分"
+  },
+  {
+   "benefit": "約可省 NT$150",
+   "category": "C",
+   "deadline": "2027-03-31T23:59:59+08:00",
+   "description": "活動期間 2027/1/1-3/31 指定支付 同樣5個不變 指定門檻 滿12,000元(含)以上，回饋100元刷卡金（0.83%↓） 滿16,000元(含)以上，回饋150元刷卡金（0.93%↓）",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Taiwan Eligible",
+   "eligibility_reason": "台灣社群分享的在地優惠；仍可能是分眾或限定會員",
+   "estimated_value": {
+    "basis": "saving",
+    "text": "約 NT$150",
+    "usd": 4.69
+   },
+   "evidence": [
+    "PTT 網友分享，非官方公告"
+   ],
+   "how_to_participate": "開啟原文確認條件，並到品牌官方管道核對後再參加",
+   "id": "4954a3808775",
+   "is_online": false,
+   "kind": "tw_deal",
+   "notified_at": null,
+   "opportunity_score": 50,
+   "original_published_at": "2026-12-30T21:56:13+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": null,
+    "text": "可能需要消費，請看原文"
+   },
+   "required_effort": "medium",
+   "risk_level": "low",
+   "risk_reasons": [
+    "網友分享，條件可能有誤"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     3,
+     10,
+     "可能需到場；有參與步驟；需要投入時間"
+    ],
+    "low_barrier": [
+     9,
+     20,
+     "需要一些條件或步驟，成本未知扣 4 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 17 筆"
+    ],
+    "taiwan": [
+     15,
+     15,
+     "台灣社群分享的在地優惠；仍可能是分眾或限定會員"
+    ],
+    "timeliness": [
+     7,
+     15,
+     "期限還很長"
+    ],
+    "value": [
+     12,
+     30,
+     "原文標示的優惠金額，價值約 US$4.69"
+    ]
+   },
+   "source_id": "ptt_creditcard",
+   "source_name": "PTT 信用卡板",
+   "source_url": "https://www.ptt.cc/bbs/creditcard/M.1798638973.A.ED5.html",
+   "sources": [
+    {
+     "name": "PTT 信用卡板",
+     "source_id": "ptt_creditcard",
+     "trust": "community",
+     "url": "https://www.ptt.cc/bbs/creditcard/M.1798638973.A.ED5.html"
+    }
+   ],
+   "status": "New",
+   "title": "2027第一季 永豐月月超級Pay / Apple Pay首綁首刷禮+抽獎",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "只有網友分享，未核對官方公告",
+   "verification_status": "unverified",
+   "why_notable": "台灣社群分享的在地優惠；仍可能是分眾或限定會員；期限還很長；需要一些條件或步驟，成本未知扣 4 分"
+  },
+  {
+   "benefit": "優惠內容見原文",
+   "category": "C",
+   "deadline": "2027-01-05T23:59:59+08:00",
+   "description": "標題太長，故省略部分文字 【活動名稱】：萊爾富限時殺5日 【便利商店/廠商名稱】：萊爾富便利商店 【活動時間】：2026/12/30～2027/1/03 【活動內容】：",
+   "discovered_at": "2026-12-31T14:07:54+08:00",
+   "eligibility": "Taiwan Eligible",
+   "eligibility_reason": "台灣社群分享的在地優惠；仍可能是分眾或限定會員",
+   "estimated_value": {
+    "basis": "unknown",
+    "text": "未標示金額",
+    "usd": null
+   },
+   "evidence": [
+    "PTT 網友分享，非官方公告"
+   ],
+   "how_to_participate": "開啟原文確認條件，並到品牌官方管道核對後再參加",
+   "id": "3853bb8d30b4",
+   "is_online": false,
+   "kind": "tw_deal",
+   "notified_at": null,
+   "opportunity_score": 50,
+   "original_published_at": "2026-12-31T11:58:29+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": null,
+    "text": "可能需要消費，請看原文"
+   },
+   "required_effort": "medium",
+   "risk_level": "low",
+   "risk_reasons": [
+    "網友分享，條件可能有誤"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     3,
+     10,
+     "可能需到場；有參與步驟；需要投入時間"
+    ],
+    "low_barrier": [
+     9,
+     20,
+     "需要一些條件或步驟，成本未知扣 4 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 13 筆"
+    ],
+    "taiwan": [
+     15,
+     15,
+     "台灣社群分享的在地優惠；仍可能是分眾或限定會員"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "6 天內截止"
+    ],
+    "value": [
+     4,
+     30,
+     "沒有可佐證的價值資訊"
+    ]
+   },
+   "source_id": "ptt_lifeismoney",
+   "source_name": "PTT 省錢板",
+   "source_url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798689509.A.650.html",
+   "sources": [
+    {
+     "name": "PTT 省錢板",
+     "source_id": "ptt_lifeismoney",
+     "trust": "community",
+     "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798689509.A.650.html"
+    }
+   ],
+   "status": "New",
+   "title": "萊爾富限時/7-11超值/全家康康 12/30~1/5",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "只有網友分享，未核對官方公告",
+   "verification_status": "unverified",
+   "why_notable": "6 天內截止；台灣社群分享的在地優惠；仍可能是分眾或限定會員；需要一些條件或步驟，成本未知扣 4 分"
   },
   {
    "benefit": "約半價優惠（1+1）",
