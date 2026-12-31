@@ -81,7 +81,7 @@ function check() {
   // 本月額度用完是預期的停止，GitHub 端已通知過。
   if (late && String(err.code).startsWith("MONTHLY_") && day(Date.parse(err.last_at)).slice(0, 7) === day(Date.now()).slice(0, 7)) return;
   const alerted = Number(props.getProperty("alertedAt") || 0);
-  if (late && Date.now() - alerted > 23 * 3600 * 1000) {
+  if (late && day(alerted) !== day(Date.now())) { // 每天最多寄一次
     mail("🔴 ERROR", "任務未執行或未完成",
       "最後成功時間：" + (last || "無法讀取") + "\n原因：已超過預定時間，每日任務仍未成功完成\n建議：開啟 GitHub Actions 查看 daily-radar 的執行紀錄，並確認排程沒有被停用");
     props.setProperty("alertedAt", String(Date.now()));

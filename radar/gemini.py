@@ -4,10 +4,10 @@
 """
 import json
 import re
+from pathlib import Path
 from . import util
 from .analyze import RESTRICTED, UNKNOWN
 
-PRIVATE = util.ROOT / "private"
 LEVELS = {"credibility": ("high", "medium", "low"), "risk_level": ("low", "medium", "high"),
           "difficulty": ("low", "medium", "high"), "taiwan_eligibility": ("eligible", "restricted", "unknown"),
           "recommendation": ("strong", "consider", "skip")}
@@ -16,6 +16,10 @@ TEXTS = ("authenticity", "hidden_costs", "actual_value", "timeliness", "recommen
 
 class GeminiError(Exception):
     pass
+
+
+def private():
+    return util.ROOT / "private"
 
 
 def build_queue(items, size, t):
@@ -52,7 +56,7 @@ def build_queue(items, size, t):
 
 
 def _usage(t):
-    p = PRIVATE / "gemini_usage.json"
+    p = private() / "gemini_usage.json"
     all_months = util.read_json(p) or {}
     return p, all_months, all_months.setdefault(t.strftime("%Y-%m"), {"batches": 0, "items": 0})
 
@@ -108,7 +112,7 @@ def export(ids, budget, t):
     example = {"batch_id": batch, "results": [dict(
         {"id": ids[0]}, **{k: "|".join(v) for k, v in LEVELS.items()}, **{k: "說明" for k in TEXTS},
         evidence=[{"url": "https://…", "finding": "這個頁面證實了什麼"}])]}
-    d = PRIVATE / "gemini_batches" / batch
+    d = private() / "gemini_batches" / batch
     util.write_json(d / "items.json", {"batch_id": batch, "items": rows})
     util.write_text(d / "prompt.md", PROMPT.format(batch=batch, schema=json.dumps(example, ensure_ascii=False, indent=1),
                                                    items=json.dumps(rows, ensure_ascii=False, indent=1)))
@@ -131,7 +135,10 @@ def _extract(text):
                 return obj
             for v in obj.values():
                 if isinstance(v, str) and '"results"' in v:
-                    return _extract(v)
+                    try:
+                        return _extract(v)
+                    except GeminiError:  # 這個欄位只是提到 results，繼續找下一個
+                        continue
     raise GeminiError("找不到有效的 JSON 結果")
 
 
@@ -164,15 +171,15 @@ def validate(data, batch_items):
 
 
 def import_results(path, t, replace=False):
-    data = _extract(open(path, encoding="utf-8").read())
+    data = _extract(Path(path).read_text(encoding="utf-8"))
     batch = str(data.get("batch_id", ""))
     if not re.fullmatch(r"\d{6}-\d{2}", batch):
         raise GeminiError("batch_id 格式不正確")
-    items = util.read_json(PRIVATE / "gemini_batches" / batch / "items.json")
+    items = util.read_json(private() / "gemini_batches" / batch / "items.json")
     if not items:
         raise GeminiError("本機沒有批次 %s 的匯出紀錄" % batch)
     rows = validate(data, items["items"])
-    target = PRIVATE / "gemini_results" / (batch + ".json")
+    target = private() / "gemini_results" / (batch + ".json")
     if target.exists() and not replace:
         raise GeminiError("批次 %s 已匯入過；要覆蓋請加上 --replace" % batch)
     titles = {i["id"]: i for i in items["items"]}
@@ -181,7 +188,7 @@ def import_results(path, t, replace=False):
     util.write_json(target, {"batch_id": batch, "imported_at": util.iso(t), "results": rows})
     # 供 Dashboard 手動匯入到自己瀏覽器的彙整檔。
     merged = {}
-    for p in sorted((PRIVATE / "gemini_results").glob("*.json")):
+    for p in sorted((private() / "gemini_results").glob("*.json")):
         merged.update({r["id"]: r for r in util.read_json(p)["results"]})
-    util.write_json(PRIVATE / "dashboard-import.json", {"format": "radar-private-v1", "gemini": merged})
+    util.write_json(private() / "dashboard-import.json", {"format": "radar-private-v1", "gemini": merged})
     return rows

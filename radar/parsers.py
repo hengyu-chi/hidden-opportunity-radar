@@ -165,7 +165,10 @@ def culture(body, src):
         show = (i.get("showInfo") or [{}])[0]
         price = clean(show.get("price"), 40)
         fee_free = "免報名費" in desc + price or "免費" in price
-        prizes = [int(n) * 10000 for n in re.findall(r"(\d{1,3})\s*萬(?!\s*[人次名件份張位])", desc)] + \
+        # 「萬」要有獎金的語境才算，避免把「200 萬市民」「50 萬字」當成獎金。
+        wan = re.findall(r"(\d[\d,]{0,5}(?:\.\d)?)\s*萬\s*(?:元|圓|獎金|現金|新台幣)", desc) + \
+            re.findall(r"(?:獎金|首獎|金獎|銀獎|銅獎|特優|優選|佳作|NT\$?|新台幣)[^\d，。；,;、]{0,8}(\d[\d,]{0,5}(?:\.\d)?)\s*萬(?!\s*[人次名件份張位字])", desc)
+        prizes = [round(float(n.replace(",", "")) * 10000) for n in wan] + \
                  [int(n.replace(",", "")) for n in re.findall(r"(?:獎金|NT\$?|新台幣)[^\d]{0,8}(\d[\d,]{3,})", desc)]
         prize = max(prizes) if prizes else None
         end = parse_time((i.get("endDate") or "").replace("/", "-") + "T23:59:59+08:00") if i.get("endDate") else None

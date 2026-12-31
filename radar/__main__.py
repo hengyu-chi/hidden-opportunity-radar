@@ -5,7 +5,7 @@ import sys
 from . import budget as bud, gemini, notify, pipeline, security, util, watchdog
 
 
-def serve(port):
+def make_server(port):
     """只在本機開啟 Dashboard；只提供 site/ 與 data/，不提供 private/。"""
     import functools
     import http.server
@@ -30,9 +30,13 @@ def serve(port):
 
         def log_message(self, *_):
             pass
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=str(util.ROOT)))
-    print("Dashboard：http://127.0.0.1:%d/site/（按 Ctrl+C 結束）" % port, flush=True)
-    server.serve_forever()
+    return http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Handler, directory=str(util.ROOT)))
+
+
+def serve(port):
+    with make_server(port) as server:
+        print("Dashboard：http://127.0.0.1:%d/site/（按 Ctrl+C 結束）" % port, flush=True)
+        server.serve_forever()
 
 
 def main(argv=None):

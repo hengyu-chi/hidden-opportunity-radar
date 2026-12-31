@@ -113,6 +113,7 @@ def _call(texts, cfg, key):
         rows = json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))["items"]
         return "OK", {str(x["key"]): str(x["text"]) for x in rows}
     except urllib.error.HTTPError as e:
+        e.close()
         return "HTTP_%d" % e.code, {}
     except (OSError, urllib.error.URLError, http.client.HTTPException) as e:
         return ("TIMEOUT" if "timed out" in str(e) else "NETWORK_ERROR"), {}

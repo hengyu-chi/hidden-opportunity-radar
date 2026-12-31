@@ -50,6 +50,21 @@ class Parsers(unittest.TestCase):
         c = self.one("culture_contests", js([dict(row, descriptionFilterHtml="首獎 10 萬元")]))
         self.assertEqual((day(c["deadline"]), c["value"]["usd"]), ("2027-06-30", 3125))
 
+    def test_culture_prize_needs_context(self):
+        row = dict(title="徵件", UID="1", startDate="2026/12/01", endDate="2027/06/30")
+        for text, want in (("全台灣超過 200 萬市民參與", None), ("募集 50 萬字劇本", None), ("突破 10 萬點閱", None), ("獎金豐厚，吸引 200 萬觀眾", None),
+                           ("首獎 10 萬元", 100000), ("總獎金 30 萬", 300000), ("新台幣 5 萬", 50000), ("獎金 1.5 萬元", 15000), ("總獎金 1,000 萬元", 10000000)):
+            c = self.one("culture_contests", js([dict(row, descriptionFilterHtml=text)]))
+            self.assertEqual(c["benefit"], "最高獎金約 NT$%s，需競爭取得" % format(want, ",") if want else "獎項內容請見簡章", text)
+
+    def test_card_rebate_is_not_expired(self):
+        os.environ["RADAR_NOW"] = "2027-04-01T09:00:00+08:00"
+        s, items = base.SOURCES["ptt_creditcard"], []
+        cfg = dict(util.read_json(base.REAL / "config/settings.json"), min_score_to_store=0)
+        posts = parsers.ptt(rss("[情報] XX 信用卡最高回饋到 3.5%", "刷卡回饋 200 元").replace(b"29 Dec 2026", b"01 Apr 2027"), s)
+        st = pipeline.process([{"source": s, "items": posts}], items, [], base.SOURCES, cfg, util.read_json(base.REAL / "config/resource_budget.json")["discovery"], util.now())[2]
+        self.assertEqual((st["expired"], [o["deadline"] for o in items]), (0, [None]))
+
     def test_devto(self):
         row = dict(title="Join the X Challenge: $3,000 in Prizes", tag_list=["devchallenge"], description="Submissions close on January 10",
                    published_at="2026-12-28T00:00:00Z", url="https://dev.to/a")
@@ -125,7 +140,13 @@ class Dates(unittest.TestCase):
                                 ("活動至 2/29 止", "2026-12-30", None), ("範圍 - 1.5 倍", "2026-12-30", None), ("價差 ~ 3.2", "2026-12-30", None),
                                 ("12.20 - 1.15", "2026-12-30", "2027-01-15"), ("12/20(日)~1/15(五)", "2026-12-30", "2027-01-15"),
                                 ("2026.12.20-2027.1.15", "2026-12-30", "2027-01-15"), ("即日起 - 1/15", "2026-12-30", "2027-01-15"),
-                                ("至 116/1/15 止", "2026-12-30", "2027-01-15"), ("報名至 2/15 截止", "2026-12-30", "2027-02-15")):
+                                ("至 116/1/15 止", "2026-12-30", "2027-01-15"), ("報名至 2/15 截止", "2026-12-30", "2027-02-15"),
+                                # 「.」後面接單位的是數值，不是日期
+                                ("最高回饋到 3.5%", "2027-04-01", None), ("最低至 2.5 折", "2026-12-30", None), ("調降至 1.5％", "2026-12-30", None),
+                                ("回饋 1.5 ~ 2.5 倍", "2026-12-30", None), ("評分 1.2 - 3.4 分", "2026-12-30", None), ("滿 3.5 前往領取", "2026-12-30", None),
+                                ("即日起至 4.30", "2026-12-30", "2027-04-30"), ("活動至 3.5 止", "2026-12-30", "2027-03-05"),
+                                ("至 1/15 分批抽出", "2026-12-30", "2027-01-15"), ("至 2027.1.15 分批抽出", "2026-12-30", "2027-01-15"),
+                                ("請於 4/30 前提交作品", "2026-12-30", "2027-04-30")):
             self.assertEqual(day(dates.find_deadline(text, util.parse_time(ref + "T09:00:00+08:00"))), want, (text, ref))
 
 

@@ -31,7 +31,7 @@ def status_path():
 
 
 def due_sources(sources, state, limit, t, force=False):
-    """挑出該更新的來源：先看優先度，再看最久沒成功的；連續失敗 3 次以上暫停 3 天。"""
+    """挑出該更新的來源：沒抓過的優先，其次是逾期比例最高的；連續失敗 3 次以上暫停 3 天。"""
     out = []
     for s in sources:
         st = state.get(s["source_id"], {})
@@ -190,11 +190,12 @@ def run(force=False, dry_run=False):
     run_id = os.environ.get("GITHUB_RUN_ID") or t.strftime("%Y%m%d-%H%M%S")
     settings = util.read_json(util.ROOT / "config/settings.json")
     status = util.read_json(status_path()) or {}
+    soft_end = start + 75  # 讀到預算設定前先用的預設值
 
     def report(code):
         """錯誤通知：先記錄狀態再發送，套用去重。"""
         if notify.track_error(status, code, t, settings["error_cooldown_hours"]):
-            result = notify.send(notify.alert(code, t, run_id, status["active_error"]["count"]))
+            result = notify.send(notify.alert(code, t, run_id, status["active_error"]["count"]), max_seconds=soft_end - 5 - time.monotonic())
             log("Slack：" + result)
             if result == "SENT":  # 沒送出就不算通知過，下次執行與 11:30 的檢查才會再提醒
                 status["active_error"]["last_notified_at"] = util.iso(t)
@@ -207,6 +208,7 @@ def run(force=False, dry_run=False):
         if not dry_run:
             report("CONFIG_INVALID")
         return 3
+    soft_end = start + budget["github_actions"]["soft_runtime_seconds"]
     usage = bud.load_usage(t)
     try:
         with bud.RunLock():

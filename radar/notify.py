@@ -86,9 +86,8 @@ RISK = {"low": "低", "medium": "中", "high": "高"}
 def daily_summary(new, picks, updated, failed, attempted, t, run_id, seconds, translated=""):
     degraded = failed and len(failed) * 2 >= attempted
     title = "今日推薦 %d 個機會" % len(picks) if picks else "今天沒有值得推薦的機會"
-    worth = sum(1 for o in new if o in picks)
     head = "*【Hidden Opportunity Radar】*\n日期：%s\n本日發現：%d\n值得關注：%d\n已確認：%d" % (
-        t.strftime("%Y-%m-%d"), len(new), max(worth, len(picks)), sum(o["verification_status"] == "verified" for o in new))
+        t.strftime("%Y-%m-%d"), len(new), len(picks), sum(o["verification_status"] == "verified" for o in new))
     if degraded:
         head += "\n*原因：* %d 個來源中有 %d 個抓取失敗，今天的結果可能不完整\n*建議：* 暫時不用處理；若連續多天出現，再查看紀錄" % (attempted, len(failed))
     if translated.startswith(("HTTP_", "TIMEOUT", "NETWORK", "BAD_", "INVALID_")):
@@ -172,6 +171,7 @@ def send(payload, retries=3, timeout=10, max_seconds=30):
             with _opener.open(req, timeout=timeout):  # 不轉址：轉址後 Slack 沒收到，卻會被當成成功
                 return "SENT"
         except urllib.error.HTTPError as e:
+            e.close()
             code = "HTTP_%d" % e.code
             if e.code != 429 and e.code < 500:
                 return code

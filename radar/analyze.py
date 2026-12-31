@@ -145,7 +145,7 @@ def score(o, frequency, t):
     d["rarity"] = [p, 10, "近 30 天同來源、同類型約 %d 筆" % frequency]
     p = (4 if o["is_online"] else 0) + (3 if o["how_to_participate"] else 0) + (3 if effort == "low" else 0)
     d["convenience"] = [p, 10, "%s；%s；%s" % ("可線上完成" if o["is_online"] else "可能需到場",
-                        "有參與步驟", "可立即完成" if effort == "low" else "需要投入時間")]
+                        "有參與步驟" if o["how_to_participate"] else "沒有參與步驟", "可立即完成" if effort == "low" else "需要投入時間")]
     return sum(x[0] for x in d.values()), d
 
 

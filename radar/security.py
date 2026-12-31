@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+from pathlib import Path
 from . import util
 
 SECRETS = [("Slack Webhook", r"hooks\.slack\.com/(?:services|workflows|triggers)/[A-Za-z0-9]{6,}/"),
@@ -19,7 +20,7 @@ SECRETS = [("Slack Webhook", r"hooks\.slack\.com/(?:services|workflows|triggers)
                               r"|(?:PASSWORD|SECRET|API_KEY|TOKEN|WEBHOOK_URL)=[^\s$\"'<{]{8,}"),
            ("Private Key", r"-----BEGIN [A-Z ]*PRIVATE KEY-----")]
 PERSONAL = [("Email", util.EMAIL.pattern), ("本機使用者路徑", r"(?<![\w.])/(?:Users|home)/[A-Za-z][\w.-]*/|C:\\Users\\\w+")]
-EXAMPLE_PATHS = {"REVIEW_REPORT.md"}  # 外部審查報告的原文，內含虛構的路徑範例
+EXAMPLE_PATHS = {"REVIEW_REPORT.md"}  # 外部審查報告的原文，內含虛構的路徑範例；這台電腦真正的家目錄仍會擋下
 FORBIDDEN_PATHS = re.compile(
     r"(^|/)(private/|\.gemini/|\.antigravity/|\.claude/|\.env|\.netrc$|id_(rsa|dsa|ecdsa|ed25519)|oauth_creds|\.clasp(rc)?\.json$|dashboard-import|radar-private|result\.json$"
     r"|[^/]*\.(pem|key|p12|pfx|keystore)$|[^/]*cookies?[^/]*\.(txt|json)$|[^/]*(credentials?|client_secret|service[-_]account|tokens?)[^/]*\.json$)", re.I)
@@ -54,7 +55,7 @@ def scan_text(path, text):
             for m in re.finditer(rx, line):
                 if name == "Email" and (ALLOWED_EMAIL.search(m.group(0)) or path.startswith("tests/")):
                     continue
-                if name == "本機使用者路徑" and path in EXAMPLE_PATHS:
+                if name == "本機使用者路徑" and path in EXAMPLE_PATHS and str(Path.home()) not in line:
                     continue
                 out.append("%s:%d 疑似 %s" % (path, n, name))
                 break

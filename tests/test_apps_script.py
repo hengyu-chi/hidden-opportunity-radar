@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import unittest
 from tests import base
+from radar import util
 
 GS = base.REAL / "watchdog/apps_script.gs"
 TOKEN = "fake-token-for-test"
@@ -77,6 +78,12 @@ class AppsScript(unittest.TestCase):
         out = self.go("check", last="invalid-date")
         self.assertEqual((out["error"], len(out["mails"])), (None, 1))
         self.assertIn("無法讀取", out["mails"][0]["body"])
+
+    def test_check_mails_once_per_day(self):
+        for now, mails in (("2027-01-04T18:00:00+08:00", 0), ("2027-01-05T11:15:00+08:00", 1)):  # 隔天不滿 23 小時也要提醒
+            alerted = str(util.parse_time("2027-01-04T12:20:00+08:00").timestamp() * 1000).split(".")[0]
+            out = self.go("check", last="2027-01-01T08:50:00+08:00", now=now, props={"GH_DISPATCH_TOKEN": TOKEN, "alertedAt": alerted})
+            self.assertEqual(len(out["mails"]), mails, now)
 
     def test_check(self):
         for last, now, want in [("2027-01-04T09:31:00+08:00", "2027-01-05T11:30:00+08:00", "🔴"), ("2027-01-05T10:20:00+08:00", "2027-01-05T11:16:00+08:00", None),

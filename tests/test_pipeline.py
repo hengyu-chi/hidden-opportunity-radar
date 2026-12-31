@@ -4,6 +4,7 @@ import json
 import os
 import time
 import unittest
+from unittest import mock
 from tests import base
 from tests.test_rules import make
 from radar import budget as bud, fetch as fetch_mod, notify, pipeline, store, util
@@ -119,6 +120,15 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(pipeline.run(), 0)
         self.assertLess(time.monotonic() - begin, 3)
         self.assertEqual(len(active()), 3)  # Slack 失敗仍保存資料
+
+    def test_error_alert_fits_remaining_time(self):
+        SRV.routes["/hook"] = lambda h: time.sleep(4)
+        base.reset(github_actions={"soft_runtime_seconds": 7})
+        begin = time.monotonic()
+        with mock.patch.object(pipeline, "_run", side_effect=ValueError("x")):
+            self.assertEqual(pipeline.run(), 3)
+        self.assertLess(time.monotonic() - begin, 3.5)
+        self.assertEqual(util.read_json(base.TMP / "data/status.json")["active_error"]["code"], "INTERNAL_ERROR")
 
     def test_merged_item_keeps_real_frequency(self):
         names = ["Alpha", "Bravo", "Carbon", "Deltaforce", "Echo", "Foxtrot", "Golfing", "Hotel", "Indigo", "Juliet"]

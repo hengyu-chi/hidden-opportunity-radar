@@ -44,13 +44,14 @@ def _once(url, headers, timeout):
             body = r.read(MAX_BYTES + 1)
             if len(body) > MAX_BYTES:
                 raise FetchError("RESPONSE_TOO_LARGE")
-            if r.headers.get("Content-Encoding") == "gzip":
+            if (r.headers.get("Content-Encoding") or "").strip().lower() in ("gzip", "x-gzip"):
                 # 逐步解壓並套用同一個上限，避免很小的壓縮檔展開後耗盡記憶體。
                 body = gzip.GzipFile(fileobj=io.BytesIO(body)).read(MAX_BYTES + 1)
                 if len(body) > MAX_BYTES:
                     raise FetchError("RESPONSE_TOO_LARGE")
             return body, r.headers
     except urllib.error.HTTPError as e:
+        e.close()
         if e.code == 304:
             return None, e.headers
         raise FetchError("HTTP_%d" % e.code, e.code == 429 or e.code >= 500)

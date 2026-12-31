@@ -59,6 +59,10 @@ class Gemini(unittest.TestCase):
         public = "".join(p.read_text(encoding="utf-8") for p in (base.TMP / "data").rglob("*.json"))
         self.assertNotIn("credibility", public)
 
+    def test_extract_skips_text_mentioning_results(self):
+        outer = json.dumps({"note": '下面的 "results" 是結果', "response": json.dumps({"results": [1]})})
+        self.assertEqual(gemini._extract(outer), {"results": [1]})
+
     def test_rejects_bad_results(self):
         b = gemini.export(self.ids[:2], self.b, T).name
         for bad in (result(b, self.ids[:1], evidence=[]), result(b, self.ids[:1], evidence=[{"url": "javascript:x", "finding": "a"}]), result(b, ["000000000000"]),

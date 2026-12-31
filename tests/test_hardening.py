@@ -239,6 +239,8 @@ class BrokenNetwork(unittest.TestCase):
         SRV.routes["/gz"] = lambda h: h.reply(200, bodies.pop(0), {"Content-Encoding": "gzip"})
         r = fetch.fetch(SRV.url + "/gz", {}, retries=1, retry_delay=0)
         self.assertEqual((r["requests"], r["body"][:5]), (2, b"hello"))
+        SRV.routes["/gz"] = (200, good, {"Content-Encoding": "GZIP "})  # 標頭不分大小寫
+        self.assertEqual(fetch.fetch(SRV.url + "/gz", {})["body"][:5], b"hello")
 
     def test_slack_redirect_is_not_success(self):
         SRV.routes["/hook"], SRV.routes["/other"] = (302, b"", {"Location": SRV.url + "/other"}), (200, b"ok", {})
@@ -268,6 +270,13 @@ class ReviewSecurity(unittest.TestCase):
             self.assertEqual(security.scan_text("x", p), [], p)
         for p in (".gemini/oauth.json", ".antigravity/x", ".claude/settings.json"):
             self.assertTrue(security.FORBIDDEN_PATHS.search(p), p)
+
+    def test_report_examples_do_not_hide_real_home(self):
+        example, real = "/Users/" + "Someone/x", "/Users/" + "owner"
+        with mock.patch.object(security.Path, "home", return_value=real):
+            self.assertEqual(security.scan_text("REVIEW_REPORT.md", example), [])
+            self.assertTrue(security.scan_text("REVIEW_REPORT.md", "HOME=" + real + "/x"))
+            self.assertTrue(security.scan_text("README.md", example))
 
     def test_unreadable_staged_file_stops_check(self):
         with self.assertRaises(RuntimeError):

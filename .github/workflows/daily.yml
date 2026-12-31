@@ -59,7 +59,7 @@ jobs:
           git commit -q -m "data: $(TZ=Asia/Taipei date +%F) 每日更新"
           for n in 1 2 3; do
             git push -q && exit 0
-            git pull -q --rebase
+            [ "$n" = 3 ] || git pull -q --rebase
           done
           exit 1
 

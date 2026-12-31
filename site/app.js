@@ -9,7 +9,7 @@ const VERIFY = {verified: "已確認", partially_verified: "部分確認", unver
 const PART = {value: "實際價值", low_barrier: "參與門檻低", timeliness: "時效性", taiwan: "台灣可參與", rarity: "稀有程度", convenience: "執行便利性"};
 const GEM = {credibility: "來源可信度", taiwan_eligibility: "台灣資格", risk_level: "風險", difficulty: "難度", recommendation: "推薦程度", authenticity: "真實性", hidden_costs: "隱藏成本", actual_value: "實際價值", timeliness: "時效性", recommended_action: "建議行動"};
 const $ = id => document.getElementById(id);
-const data = {items: [], archives: [], archiveLoaded: false, queue: [], sources: [], state: {}, usage: null, budget: null, status: {}};
+const data = {items: [], archives: [], loaded: new Set(), queue: [], sources: [], state: {}, usage: null, budget: null, status: {}};
 let view = "latest";
 
 function el(tag, props, ...kids) {
@@ -142,17 +142,22 @@ function card(o) {
       el("div", {className: "row"}, ...o.sources.map(s => link(s.url, `原始來源：${s.name}`))), tracker(o)),
     original(o), geminiBlock(mine.gemini[o.id]));
 }
-async function render() {
-  // 追蹤中的機會過期一段時間後會移到歸檔，因此「我的追蹤」也要載入。
-  if (["history", "mine"].includes(view) && !data.archiveLoaded) {
-    const got = await Promise.all(data.archives.slice(-6).map(f => get("data/opportunities/" + f, true)));
-    const ids = new Set(data.items.map(o => o.id));
-    got.forEach(g => g && data.items.push(...g.items.filter(o => !ids.has(o.id))));
-    data.archiveLoaded = got.every(Boolean); // 有任何一份失敗，下次切換時會重試
-    const failed = "部分歷史資料載入失敗，切換檢視可以重試。";
-    if (!data.archiveLoaded) showError(failed);
-    else if ($("error").textContent === failed) $("error").hidden = true;
-  }
+// 過期一段時間的機會會移到歸檔。歷史只看最近 6 個月；「我的追蹤」要全部，才不會漏掉舊紀錄。
+async function loadArchives() {
+  if (!["history", "mine"].includes(view)) return;
+  const want = (view === "mine" ? data.archives : data.archives.slice(-6)).filter(f => !data.loaded.has(f));
+  const got = await Promise.all(want.map(f => get("data/opportunities/" + f, true)));
+  const ids = new Set(data.items.map(o => o.id)), before = ids.size;
+  got.forEach((g, n) => {
+    if (!g) return; // 失敗的檔案不記錄，下次切換檢視時重試
+    data.loaded.add(want[n]);
+    for (const o of g.items) if (!ids.has(o.id)) { ids.add(o.id); data.items.push(o); }
+  });
+  $("archive-error").hidden = got.every(Boolean);
+  if (ids.size > before) render();
+}
+let loading = Promise.resolve();
+function render() {
   const rows = visible();
   $("count").textContent = rows.length ? `${rows.length} 筆` : "";
   const empty = {mine: "還沒有追蹤的機會。打開任一機會的「查看詳情與追蹤」，設定狀態或備註。", history: "還沒有過期的機會。"}[view] || "沒有符合條件的機會，請放寬篩選。";
@@ -188,7 +193,9 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
   view = b.dataset.view;
   document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("archive-error").hidden = true;
   render();
+  loading = loading.then(loadArchives); // 排隊執行，避免同一份檔案重複下載
 });
 ["q", "f-cat", "f-risk", "f-elig", "f-status"].forEach(id => $(id).addEventListener("input", render));
 $("export").onclick = () => {

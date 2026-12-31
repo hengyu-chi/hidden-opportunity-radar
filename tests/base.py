@@ -70,3 +70,5 @@ class Server:
         self.httpd.daemon_threads = True
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.url = "http://127.0.0.1:%d" % self.httpd.server_port
+        atexit.register(self.httpd.server_close)
+        atexit.register(self.httpd.shutdown)
