@@ -34,6 +34,7 @@ private/     個人資料（不進版控）
 - 停用來源：把 `enabled` 改為 `false`。
 - free-for.dev 讀取清單全文，只收錄上次沒出現過的項目（`new_only`）。第一次執行只建立比對基準；一次多出超過 50 筆時視為格式改變，重新建立基準而不收錄。
 - GamerPower、CheapShark 與文化部的 `robots.txt` 限制一般爬蟲存取 API 路徑。這三個端點是官方提供給程式使用的公開 API，因此依其 API 說明使用。若不接受這個判斷，請停用它們。
+- PTT 略過網友分享的一次性序號（例如「用不完，分享 10 組，已使用請推文」），通常很快就被用完，也避免再公開一次序號。
 - Devpost 與 Superteam 的 JSON 沒有正式文件，`robots.txt` 沒有禁止，但格式可能改變。
 
 實測後不採用的來源：free-for.dev 的 GitHub commits feed（`robots.txt` 不允許，且沒有服務用途，已改讀清單原文）、GitHub `label:bounty`（多為垃圾內容）、PTT 樂透板（博弈）、BetaList 官網舊 feed 網址（404）、青年署與中小企業署 RSS（逾時或 404）、Product Hunt（保留設定但停用，簡介太短無法判斷優惠）。

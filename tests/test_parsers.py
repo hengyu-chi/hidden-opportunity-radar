@@ -98,6 +98,13 @@ class Parsers(unittest.TestCase):
     def test_ptt_ignores_lottery_total(self):
         self.assertIn("NT$100", self.one("ptt_lifeismoney", rss("[情報] 活動", "現折 100 元，再送 50000 元"))["benefit"])
 
+    def test_ptt_skips_personal_code_giveaways(self):
+        for text, keep in (("之前多兌換的用不完 分享10組，已使用請推文 序號 ABCD1234", 0), ("送出 3 組 Spotify 兌換碼 先到先得", 0),
+                           ("KKBOX 兌換券用不到 送給有需要的人", 0), ("序號如下，已兌換請留言告知", 0),
+                           ("8大餐飲品牌優惠代碼", 1), ("輸入折扣碼 SAVE100 現折 100 元", 1), ("登錄發票序號 抽 10 組大獎", 1),
+                           ("官方釋出 500 組免費序號，至官網領取", 1), ("每人限兌換 1 次，兌換碼請至官網領取", 1), ("限送好友，用完一張才會出現另一張", 1)):
+            self.assertEqual(len(parsers.ptt(rss("[情報] 活動", text), base.SOURCES["ptt_lifeismoney"])), keep, text)
+
     def test_xml_entities_rejected_anywhere(self):
         evil = '<!DOCTYPE a [<!ENTITY b "c">]><rss/>'
         for body in (evil.encode(), ("<!--" + " " * 6000 + "-->" + evil).encode(), ('<?xml version="1.0" encoding="utf-16"?>' + evil).encode("utf-16")):

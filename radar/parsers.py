@@ -320,6 +320,10 @@ def superteam(body, src):
 
 # 板規要求的制式問答（作者與業者的關係），不是優惠內容。
 PTT_FORM = re.compile(r"Q\s*[:：]\s*文章作者與業者[^\n]*(?:\n\s*A\s*[:：][^\n]*)?")
+# 網友分享的一次性序號通常很快就被用完，不值得推薦，也不該再公開一次。
+ONE_OFF_CODE = re.compile(r"序號|兌換碼|兌換券|代碼|折扣碼")
+GIVEAWAY = re.compile(r"用不(?:完|到)[^。！\n]{0,12}(?:分享|送|給)|(?:分享|贈送|送出|釋出)\s*\d{1,2}\s*(?:組|個|張|份)"
+                      r"|(?:已|有)(?:使用|兌換|用|領)[^。！\n]{0,8}(?:推文|留言|回報|告知|說一聲)")
 
 
 def ptt(body, src):
@@ -333,6 +337,8 @@ def ptt(body, src):
         raw = PTT_FORM.sub("", raw)
         text = clean(re.sub(r"https?://\S+", " ", raw))
         hay = name + " " + text
+        if ONE_OFF_CODE.search(hay) and GIVEAWAY.search(hay):
+            continue
         amounts = [int(n.replace(",", "")) for n in re.findall(
             r"(?:折|省|送|回饋|折抵|現抵)\s*\$?\s*(\d[\d,]{1,5})(?![\d萬折%％])|(?<![\d,])(\d[\d,]{1,5})\s*元?\s*(?:騎乘金|折價券|折扣碼|優惠券|購物金|抵用券|禮券|現金回饋)", hay)
             for n in n if n]
