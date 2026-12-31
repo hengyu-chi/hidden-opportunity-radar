@@ -2,6 +2,7 @@
 import gzip
 import json
 import os
+import random
 import shutil
 import subprocess
 import tempfile
@@ -11,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 from tests import base
 from tests.test_pipeline import active, giveaways, src
-from radar import fetch, pipeline, security, util
+from radar import dedupe, fetch, pipeline, security, util
 
 SRV = base.Server()
 NOREPLY = "1+tester@users.noreply.github.com"
@@ -126,6 +127,94 @@ class Rules(unittest.TestCase):
     def test_translation_is_off_by_default(self):
         self.assertFalse(util.read_json(base.REAL / "config/resource_budget.json")["translation"]["enabled"])
 
+
+class Overload(unittest.TestCase):
+    """單一來源異常暴增或過慢時，其他來源仍要正常完成。"""
+
+    def setUp(self):
+        base.reset()
+        SRV.routes.clear(), SRV.hits.clear(), SRV.posts.clear()
+        SRV.routes["/ok"] = (200, giveaways(), {})
+
+    def flood(self, n, length=40):
+        rnd = random.Random(1)
+        letters = [rnd.choice("bcdfhjklmnpqrsuvwxyz") for _ in range(length)]  # 同字母重排，最難快速排除
+        item = json.loads(giveaways(1))[0]
+        return json.dumps([dict(item, title="".join(rnd.sample(letters, length)), gamerpower_url="https://flood.example/%d" % i) for i in range(n)]).encode()
+
+    def test_flood_does_not_stop_other_sources(self):
+        SRV.routes["/flood"] = (200, self.flood(3000, 190), {})
+        base.set_sources([dict(src("flood", ""), url=SRV.url + "/flood"), dict(src("good", ""), url=SRV.url + "/ok")])
+        begin = time.monotonic()
+        with mock.patch.object(pipeline, "MAX_DEDUPE_SECONDS", 0.5):
+            self.assertEqual(pipeline.run(), 0)
+        self.assertLess(time.monotonic() - begin, 20)
+        self.assertEqual(sum(o["source_id"] == "good" for o in active()), 3)
+
+    def test_item_cap_keeps_full_list_for_removal(self):
+        rows = json.loads(self.flood(pipeline.MAX_ITEMS + 5))
+        SRV.routes["/flood"] = (200, json.dumps(rows).encode(), {})
+        s = dict(src("flood", ""), url=SRV.url + "/flood")
+        r = pipeline.collect(s, {}, util.read_json(base.TMP / "config/resource_budget.json")["discovery"], time.monotonic() + 30)
+        self.assertEqual((r["error"], len(r["items"]), r["dropped"], len(r["urls"])), (None, pipeline.MAX_ITEMS, 5, len(rows)))
+        self.assertIn(util.canonical_url(rows[-1]["gamerpower_url"]), r["urls"])  # 超過上限的項目不會被誤判為下架
+
+    def test_similar_shortcuts_do_not_change_results(self):
+        from difflib import SequenceMatcher
+        rnd, seen = random.Random(2), set()
+        for _ in range(3000):
+            a = "".join(rnd.choice("abcde ") for _ in range(rnd.randint(6, 30)))
+            b = list(a)
+            for _ in range(rnd.randint(0, 5)):
+                b[rnd.randrange(len(b))] = rnd.choice("abcde ")
+            na, nb = dedupe.norm(a), dedupe.norm("".join(b))
+            if min(len(na), len(nb)) < 6:
+                continue
+            want = na == nb or SequenceMatcher(None, na, nb).ratio() >= 0.88
+            seen.add(want)
+            self.assertEqual(dedupe.similar(a, "".join(b)), want, (a, b))
+        self.assertEqual(seen, {True, False})
+
+    def test_total_time_limit(self):
+        def drip(h):
+            h.send_response(200)
+            h.end_headers()
+            try:
+                for _ in range(30):
+                    h.wfile.write(b"x")
+                    h.wfile.flush()
+                    time.sleep(0.1)
+            except OSError:
+                pass
+
+        def drip_header(h):
+            try:
+                for _ in range(30):
+                    h.wfile.write(b"H")
+                    h.wfile.flush()
+                    time.sleep(0.1)
+            except OSError:
+                pass
+        SRV.routes["/drip"], SRV.routes["/drip-header"] = drip, drip_header
+        for path in ("/drip", "/drip-header"):
+            begin = time.monotonic()
+            with mock.patch.object(fetch, "MAX_SECONDS", 1), self.assertRaises(fetch.FetchError) as e:
+                fetch.fetch(SRV.url + path, {}, timeout=5, retries=1)
+            self.assertEqual((e.exception.code, e.exception.requests), ("TIMEOUT", 1))
+            self.assertLess(time.monotonic() - begin, 2)
+
+    def test_every_workflow_checks_public_first(self):
+        for p in (base.REAL / ".github/workflows").glob("*.yml"):
+            s = p.read_text(encoding="utf-8")
+            self.assertIn('--jq .visibility)" = "public"', s, p.name)
+            for later in ("configure-pages@", "python3 -m radar"):
+                if later in s:
+                    self.assertLess(s.index("--jq .visibility"), s.index(later), p.name)
+
+    def test_clasp_files_blocked(self):
+        for name in (".clasp.json", ".clasprc.json"):
+            self.assertTrue(security.FORBIDDEN_PATHS.search(name))
+            self.assertEqual(subprocess.run(["git", "check-ignore", "-q", name], cwd=str(base.REAL)).returncode, 0)
 
 if __name__ == "__main__":
     unittest.main()

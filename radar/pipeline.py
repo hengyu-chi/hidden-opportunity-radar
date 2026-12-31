@@ -9,6 +9,8 @@ from .parsers import PARSERS, ParseError
 
 
 MAX_TITLE = 200
+MAX_ITEMS = 200  # 單一來源每次最多處理的筆數；去重是兩兩比對，筆數暴增會拖垮整個任務
+MAX_DEDUPE_SECONDS = 3  # 單一來源的去重時間上限；超過後略過該來源剩下的項目，不影響其他來源
 MAX_NEW_LISTED = 50  # 清單型來源一次多出這麼多項目，視為格式改變而不是真的新增
 
 
@@ -51,6 +53,10 @@ def collect(src, st, d, deadline):
             r["items"] = PARSERS[src["parser"]](res["body"], src)
             if src.get("new_only"):
                 r["items"], r["seen"] = only_new(r["items"], st)
+            if src["full_snapshot"]:  # 判斷下架要用完整清單，必須在限制筆數之前保存
+                r["urls"] = {util.canonical_url(i["url"]) for i in r["items"]}
+            r["dropped"] = max(0, len(r["items"]) - MAX_ITEMS)
+            r["items"] = r["items"][:MAX_ITEMS]
         meta = {k: res[k] for k in ("etag", "last_modified", "content_hash")}
         # 這兩個標頭由外部網站提供；異常時不保存，下次改為完整抓取。
         r["meta"] = {k: None if v and (len(v) > 300 or security.unsafe(v)) else v for k, v in meta.items()}
@@ -97,7 +103,20 @@ def process(results, items, history, sources, settings, d, t):
     stats = Counter()
     recent = Counter((o["source_id"], o["kind"]) for o in items + history
                      if (t - util.parse_time(o["discovered_at"])).days <= 30)
-    candidates, updated = [], []
+    candidates, updated, spent = [], [], Counter()
+
+    def find(o, existing):
+        begin = time.perf_counter()
+        try:
+            return dedupe.find(o, existing, t)
+        finally:
+            spent[o["source_id"]] += time.perf_counter() - begin
+
+    def too_slow(sid):
+        if spent[sid] > MAX_DEDUPE_SECONDS:
+            stats["over_time"] += 1
+            return True
+        return False
     pool = items + history
     known = {util.canonical_url(s["url"]) for o in pool for s in o["sources"]}
     for r in results:
@@ -111,13 +130,15 @@ def process(results, items, history, sources, settings, d, t):
             if c["deadline"] and c["deadline"] < t:
                 stats["expired"] += 1
                 continue
+            if too_slow(src["source_id"]):
+                continue
             c["title"], c["text"] = c["title"][:MAX_TITLE], c["text"][:util.MAX_TEXT]
             o = analyze.build(c, src, t)
             if security.unsafe(o):
                 stats["unsafe"] += 1
                 continue
             freq = recent[(src["source_id"], c["kind"])] + batch[c["kind"]]
-            old = dedupe.find(o, pool, t)
+            old = find(o, pool)
             if old:
                 stats["duplicate"] += 1
                 if old["status"] != "Expired":
@@ -131,7 +152,9 @@ def process(results, items, history, sources, settings, d, t):
     # 同一批內跨來源合併，再依分數與各來源上限挑選。
     merged = []
     for o in candidates:
-        twin = dedupe.find(o, merged, t)
+        if too_slow(o["source_id"]):
+            continue
+        twin = find(o, merged)
         if twin:
             dedupe.merge(twin, o, t)
             analyze.finalize(twin, 1, t)
@@ -206,7 +229,8 @@ def _run(t, start, run_id, settings, status, budget, usage, report, dry_run, for
     with ThreadPoolExecutor(max_workers=5) as ex:
         results = list(ex.map(lambda s: collect(s, state.get(s["source_id"], {}), d, deadline), due))
     for r in results:
-        log("%-18s %s" % (r["source"]["source_id"], r["error"] or ("%d 筆" % len(r["items"]) if r["changed"] else "內容沒有變更")))
+        log("%-18s %s" % (r["source"]["source_id"], r["error"] or ("%d 筆" % len(r["items"]) if r["changed"] else "內容沒有變更")
+                                  + ("（另有 %d 筆超過上限，未處理）" % r["dropped"] if r.get("dropped") else "")))
         update_state(state, r, t)
     failed = [r["source"]["source_id"] for r in results if r["error"]]
     requests = sum(r["requests"] for r in results)
@@ -220,12 +244,11 @@ def _run(t, start, run_id, settings, status, budget, usage, report, dry_run, for
         return 3
 
     items, history = store.load_active(), store.load_history()
-    snapshots = {r["source"]["source_id"]: {util.canonical_url(i["url"]) for i in r["items"]}
-                 for r in results if r["source"]["full_snapshot"] and r["changed"] and not r["error"] and r["items"]}
+    snapshots = {r["source"]["source_id"]: r["urls"] for r in results if r.get("urls") and not r["error"]}
     expired = store.expire(items, sources, snapshots, t)
     new, updated, stats = process(results, items, history, sources, settings, d, t)
     picks = notify.pick(items, settings, t)
-    log("候選 %(candidates)d｜新增 %(new)d｜重複 %(duplicate)d｜已過期 %(expired)d｜低分 %(low_score)d｜排除 %(excluded)d｜超過上限 %(over_cap)d｜疑似敏感內容 %(unsafe)d" % stats + "｜轉為過期 %d" % expired)
+    log("候選 %(candidates)d｜新增 %(new)d｜重複 %(duplicate)d｜已過期 %(expired)d｜低分 %(low_score)d｜排除 %(excluded)d｜超過上限 %(over_cap)d｜疑似敏感內容 %(unsafe)d｜去重逾時略過 %(over_time)d" % stats + "｜轉為過期 %d" % expired)
 
     # 翻譯在評分與挑選之後，只影響顯示文字；時間不夠時略過，保留通知與存檔的時間。
     if dry_run:

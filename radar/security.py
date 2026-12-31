@@ -20,7 +20,7 @@ SECRETS = [("Slack Webhook", r"hooks\.slack\.com/(?:services|workflows|triggers)
            ("Private Key", r"-----BEGIN [A-Z ]*PRIVATE KEY-----")]
 PERSONAL = [("Email", util.EMAIL.pattern), ("本機使用者路徑", r"/Users/[a-z][\w.-]+/|C:\\Users\\\w+")]
 FORBIDDEN_PATHS = re.compile(
-    r"(^|/)(private/|\.env|\.netrc$|id_(rsa|dsa|ecdsa|ed25519)|oauth_creds|dashboard-import|radar-private|result\.json$"
+    r"(^|/)(private/|\.env|\.netrc$|id_(rsa|dsa|ecdsa|ed25519)|oauth_creds|\.clasp(rc)?\.json$|dashboard-import|radar-private|result\.json$"
     r"|[^/]*\.(pem|key|p12|pfx|keystore)$|[^/]*cookies?[^/]*\.(txt|json)$|[^/]*(credentials?|client_secret|service[-_]account|tokens?)[^/]*\.json$)", re.I)
 ALLOWED_EMAIL = re.compile(r"@(?:users\.noreply\.github\.com|example\.(?:com|org))$")
 

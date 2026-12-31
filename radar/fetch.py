@@ -2,12 +2,14 @@
 import gzip
 import hashlib
 import io
+import threading
 import time
 import urllib.error
 import urllib.request
 
 USER_AGENT = "HiddenOpportunityRadar/1.0 (personal feed reader; 1 request per source per day)"
 MAX_BYTES = 3_000_000
+MAX_SECONDS = 20  # 單次請求的總時限，包含連線、轉址與下載
 
 
 class FetchError(Exception):
@@ -58,6 +60,25 @@ def _once(url, headers, timeout):
         raise FetchError("TIMEOUT" if timed_out else "NETWORK_ERROR", True)
 
 
+def _limited(url, headers, timeout, seconds):
+    """套用總時限。timeout 只限制每次等待，擋不住一直慢慢傳的網站。"""
+    box = {}
+
+    def work():
+        try:
+            box["ok"] = _once(url, headers, timeout)
+        except BaseException as e:  # 交給呼叫端處理
+            box["error"] = e
+    th = threading.Thread(target=work, daemon=True)  # daemon：逾時後不會拖住程式結束
+    th.start()
+    th.join(seconds)
+    if "error" in box:
+        raise box["error"]
+    if "ok" not in box:
+        raise FetchError("TIMEOUT")  # 已等很久，不重試
+    return box["ok"]
+
+
 def fetch(url, state, timeout=10, retries=1, retry_delay=2, deadline=None):
     """回傳 dict：body（沒變更時為 None）、etag、last_modified、content_hash、requests。"""
     headers = {"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"}
@@ -69,7 +90,8 @@ def fetch(url, state, timeout=10, retries=1, retry_delay=2, deadline=None):
     while True:
         attempt += 1
         try:
-            body, h = _once(url, headers, timeout)
+            left = deadline - time.monotonic() if deadline else MAX_SECONDS
+            body, h = _limited(url, headers, timeout, max(1, min(MAX_SECONDS, left)))
             break
         except FetchError as e:
             e.requests = attempt

@@ -24,6 +24,8 @@ id_ed25519*
 oauth_creds*
 *client_secret*.json
 *credential*.json
+.clasp.json
+.clasprc.json
 .gemini/
 .antigravity/
 

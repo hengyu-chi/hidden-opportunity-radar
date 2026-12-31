@@ -1,12 +1,14 @@
 """去重與合併：網址、標題相似度、跨來源合併與更新紀錄。"""
 import re
 from difflib import SequenceMatcher
+from functools import lru_cache
 from .analyze import verification
 from .util import canonical_url, iso, parse_time
 
 NOISE = re.compile(r"\([^)]*\)|\b(giveaway|free|key|steam|epic games|the|a|an|edition|hackathon|challenge|on|for)\b|開發者免費方案|限時|優惠|活動|免費", re.I)
 
 
+@lru_cache(maxsize=4096)
 def norm(title):
     return " ".join(re.sub(r"[^\w\u4e00-\u9fff]+", " ", NOISE.sub(" ", title.lower())).split())
 
@@ -20,7 +22,11 @@ def similar(a, b):
         return False
     if na == nb:
         return True
-    return min(len(na), len(nb)) >= 6 and SequenceMatcher(None, na, nb).ratio() >= 0.88
+    if min(len(na), len(nb)) < 6:
+        return False
+    m = SequenceMatcher(None, na, nb)
+    # 前兩個是 ratio() 的快速上限，先排除明顯不同的標題；不影響判斷結果。
+    return m.real_quick_ratio() >= 0.88 and m.quick_ratio() >= 0.88 and m.ratio() >= 0.88
 
 
 def find(o, existing, t):
