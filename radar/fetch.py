@@ -1,11 +1,13 @@
 """HTTP 抓取：單一請求、ETag / Last-Modified、逾時、重試與大小上限。"""
 import gzip
 import hashlib
+import http.client
 import io
 import threading
 import time
 import urllib.error
 import urllib.request
+import zlib
 
 USER_AGENT = "HiddenOpportunityRadar/1.0 (personal feed reader; 1 request per source per day)"
 MAX_BYTES = 3_000_000
@@ -58,6 +60,8 @@ def _once(url, headers, timeout):
         reason = getattr(e, "reason", e)
         timed_out = isinstance(reason, TimeoutError) or "timed out" in str(reason)
         raise FetchError("TIMEOUT" if timed_out else "NETWORK_ERROR", True)
+    except (http.client.HTTPException, EOFError, zlib.error):  # 傳輸中斷或壓縮內容不完整
+        raise FetchError("NETWORK_ERROR", True)
 
 
 def _limited(url, headers, timeout, seconds):

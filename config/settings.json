@@ -8,6 +8,5 @@
   "archive_after_expired_days": 14,
   "error_cooldown_hours": 24,
   "watchdog_check_time": "11:30",
-  "gemini_queue_size": 10,
-  "usd_to_twd": 32
+  "gemini_queue_size": 10
 }

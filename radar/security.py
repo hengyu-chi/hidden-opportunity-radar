@@ -18,9 +18,10 @@ SECRETS = [("Slack Webhook", r"hooks\.slack\.com/(?:services|workflows|triggers)
            ("寫死的密碼或金鑰", r"(?i:password|passwd|secret|api_?key|access_?token|auth_?token)\w{0,20}[\"']?\s{0,5}[:=]\s{0,5}[\"'][^\"'\s]{8,}[\"']"
                               r"|(?:PASSWORD|SECRET|API_KEY|TOKEN|WEBHOOK_URL)=[^\s$\"'<{]{8,}"),
            ("Private Key", r"-----BEGIN [A-Z ]*PRIVATE KEY-----")]
-PERSONAL = [("Email", util.EMAIL.pattern), ("本機使用者路徑", r"/Users/[a-z][\w.-]+/|C:\\Users\\\w+")]
+PERSONAL = [("Email", util.EMAIL.pattern), ("本機使用者路徑", r"(?<![\w.])/(?:Users|home)/[A-Za-z][\w.-]*/|C:\\Users\\\w+")]
+EXAMPLE_PATHS = {"REVIEW_REPORT.md"}  # 外部審查報告的原文，內含虛構的路徑範例
 FORBIDDEN_PATHS = re.compile(
-    r"(^|/)(private/|\.env|\.netrc$|id_(rsa|dsa|ecdsa|ed25519)|oauth_creds|\.clasp(rc)?\.json$|dashboard-import|radar-private|result\.json$"
+    r"(^|/)(private/|\.gemini/|\.antigravity/|\.claude/|\.env|\.netrc$|id_(rsa|dsa|ecdsa|ed25519)|oauth_creds|\.clasp(rc)?\.json$|dashboard-import|radar-private|result\.json$"
     r"|[^/]*\.(pem|key|p12|pfx|keystore)$|[^/]*cookies?[^/]*\.(txt|json)$|[^/]*(credentials?|client_secret|service[-_]account|tokens?)[^/]*\.json$)", re.I)
 ALLOWED_EMAIL = re.compile(r"@(?:users\.noreply\.github\.com|example\.(?:com|org))$")
 
@@ -37,7 +38,10 @@ def files(staged):
 
 def content(path, staged):
     if staged:
-        return subprocess.run(["git", "show", ":" + path], cwd=str(util.ROOT), capture_output=True).stdout
+        r = subprocess.run(["git", "show", ":" + path], cwd=str(util.ROOT), capture_output=True)
+        if r.returncode:
+            raise RuntimeError("GIT_UNAVAILABLE")  # 讀不到就停止，不能當成檢查通過
+        return r.stdout
     p = util.ROOT / path
     return p.read_bytes() if p.is_file() else b""
 
@@ -50,14 +54,25 @@ def scan_text(path, text):
             for m in re.finditer(rx, line):
                 if name == "Email" and (ALLOWED_EMAIL.search(m.group(0)) or path.startswith("tests/")):
                     continue
+                if name == "本機使用者路徑" and path in EXAMPLE_PATHS:
+                    continue
                 out.append("%s:%d 疑似 %s" % (path, n, name))
                 break
     return out
 
 
+def _strings(obj):
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, (dict, list, tuple)):
+        for v in obj.values() if isinstance(obj, dict) else obj:
+            yield from _strings(v)
+
+
 def unsafe(obj):
     """外部內容存檔前的檢查：與提交前檢查用同一套規則，避免一筆異常內容擋下整天的資料。"""
-    return bool(scan_text("data/", json.dumps(obj, ensure_ascii=False)))
+    # JSON 會把引號轉義，和 queue.md 的原文不同，因此原始文字也要逐段檢查。
+    return any(scan_text("data/", s) for s in [json.dumps(obj, ensure_ascii=False), *_strings(obj)])
 
 
 def identity_problems():

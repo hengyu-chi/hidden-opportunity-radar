@@ -3,6 +3,7 @@
 只送出公開的機會文字；不參與分類、評分、風險與查證。任何失敗都保留英文原文。
 程式無法得知金鑰是否綁定帳單，因此金鑰必須來自沒有設定帳單的專用專案。
 """
+import http.client
 import json
 import os
 import re
@@ -113,7 +114,7 @@ def _call(texts, cfg, key):
         return "OK", {str(x["key"]): str(x["text"]) for x in rows}
     except urllib.error.HTTPError as e:
         return "HTTP_%d" % e.code, {}
-    except (OSError, urllib.error.URLError) as e:
+    except (OSError, urllib.error.URLError, http.client.HTTPException) as e:
         return ("TIMEOUT" if "timed out" in str(e) else "NETWORK_ERROR"), {}
     except (ValueError, KeyError, IndexError, TypeError, AttributeError):
         return "BAD_RESPONSE", {}

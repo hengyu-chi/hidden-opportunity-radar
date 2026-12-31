@@ -12,12 +12,15 @@ from .util import MAX_TEXT, TAG, clean, clean_url, now, parse_time
 A = "{http://www.w3.org/2005/Atom}"
 
 
+TWD_PER_USD = 32  # 只用來比較價值高低，不需要精確匯率
+
+
 class ParseError(Exception):
     pass
 
 
 def _xml(body):
-    if b"<!ENTITY" in body[:5000].upper():
+    if b"<!ENTITY" in body.replace(b"\0", b"").upper():  # 去除 NUL，UTF-16 也能檢查
         raise ParseError("UNSAFE_XML")
     try:
         return ET.fromstring(body)
@@ -76,16 +79,16 @@ def gamerpower(body, src):
     names = {"Game": "免費遊戲", "DLC": "遊戲內容／獎勵", "Early Access": "遊戲搶先測試資格"}
     out = []
     for i in _json(body):
-        if i.get("status") != "Active":
+        if i.get("status") != "Active" or i["title"] is None:  # 只略過空值；欄位消失仍視為格式改變
             continue
         worth = money_usd(i.get("worth"))
         label = names.get(i.get("type"), "遊戲福利")
         hay = "%s %s" % (i["title"], i.get("platforms", ""))
         store = next((n for n, rx in STORES if re.search(rx, hay, re.I)), "其他平台")
-        key = bool(re.search(r"\bkey\b", i["title"] + i.get("instructions", ""), re.I))
+        key = bool(re.search(r"\bkey\b", i["title"] + (i.get("instructions") or ""), re.I))
         name = re.sub(r"\s*(\([^)]*\))?\s*(Steam )?(Key )?Giveaway$", "", clean(i["title"], 200))
         # 來源沒有標示時區；以台北時間解讀會比較早到期，寧可提早提醒。
-        deadline = parse_time(i["end_date"] + "+08:00") if i.get("end_date", "N/A") != "N/A" else None
+        deadline = parse_time(i["end_date"] + "+08:00") if i.get("end_date") not in (None, "", "N/A") else None
         steps = clean(i.get("instructions"), 260)
         out.append({
             "title": name, "url": i["gamerpower_url"],
@@ -162,10 +165,11 @@ def culture(body, src):
         show = (i.get("showInfo") or [{}])[0]
         price = clean(show.get("price"), 40)
         fee_free = "免報名費" in desc + price or "免費" in price
-        prizes = [int(n) * 10000 for n in re.findall(r"(\d{1,3})\s*萬", desc)] + \
+        prizes = [int(n) * 10000 for n in re.findall(r"(\d{1,3})\s*萬(?!\s*[人次名件份張位])", desc)] + \
                  [int(n.replace(",", "")) for n in re.findall(r"(?:獎金|NT\$?|新台幣)[^\d]{0,8}(\d[\d,]{3,})", desc)]
         prize = max(prizes) if prizes else None
         end = parse_time((i.get("endDate") or "").replace("/", "-") + "T23:59:59+08:00") if i.get("endDate") else None
+        due = find_deadline(desc, now())  # 清單只列進行中的活動，因此以今天推算年份
         link = clean_url(i.get("sourceWebPromote") or i.get("webSales") or "")
         if not link:
             m = re.search(r"https?://[A-Za-z0-9./?=&_%#-]+", desc)
@@ -176,8 +180,8 @@ def culture(body, src):
             "benefit": "最高獎金約 NT$%s，需競爭取得" % format(prize, ",") if prize else "獎項內容請見簡章",
             "how_to": "開啟競賽官網，下載簡章並於截止前報名或投件",
             "published": parse_time((i.get("startDate") or "").replace("/", "-") + "T00:00:00+08:00") if i.get("startDate") else None,
-            "deadline": find_deadline(desc, end) if end and find_deadline(desc, end) and find_deadline(desc, end) <= end else end,
-            "value": value(round(prize / 32), "prize_pool", "NT$%s（最高單一獎項）" % format(prize, ",")) if prize else value(),
+            "deadline": due if end and due and due <= end else end,
+            "value": value(round(prize / TWD_PER_USD), "prize_pool", "NT$%s（最高單一獎項）" % format(prize, ",")) if prize else value(),
             "cost": FREE if fee_free else UNKNOWN_COST, "effort": "high", "platform": "文化部",
             "text": i["title"] + " " + desc, "evidence": "文化部開放資料公告"})
     return out
@@ -330,7 +334,7 @@ def ptt(body, src):
             r"(?:折|省|送|回饋|折抵|現抵)\s*\$?\s*(\d[\d,]{1,5})(?![\d萬折%％])|(?<![\d,])(\d[\d,]{1,5})\s*元?\s*(?:騎乘金|折價券|折扣碼|優惠券|購物金|抵用券|禮券|現金回饋)", hay)
             for n in n if n]
         bogo = re.search(r"買一送一|1\s*[+＋]\s*1|半價|五折|5折|第二件[^，。]{0,4}(?:0元|免費)", hay)
-        saving = max(amounts) if amounts and max(amounts) <= 20000 else None
+        saving = max((a for a in amounts if a <= 20000), default=None)  # 更大的多半是抽獎總額
         free = bool(re.search(r"免費", name) or re.search(r"免費(?:送|領|索取|兌換|入場|參觀|體驗|贈)|(?<!\d)0元|零元", hay)) and not re.search(r"滿\s*\$?\d+|消費滿", hay)
         out.append({
             "title": clean(name, 80), "url": url, "kind": "tw_free" if free else "tw_deal",
@@ -338,7 +342,7 @@ def ptt(body, src):
             "benefit": "免費取得（依網友分享）" if free else ("約可省 NT$%s" % format(saving, ",") if saving else "約半價優惠（%s）" % bogo.group(0) if bogo else "優惠內容見原文"),
             "how_to": "開啟原文確認條件，並到品牌官方管道核對後再參加",
             "published": pub, "deadline": find_deadline(hay, pub or now()),
-            "value": value(round(saving / 32, 2), "saving", "約 NT$%s" % format(saving, ",")) if saving else value(None, "free" if free else "half" if bogo else "unknown", "免費贈送" if free else "約半價" if bogo else "未標示金額"),
+            "value": value(round(saving / TWD_PER_USD, 2), "saving", "約 NT$%s" % format(saving, ",")) if saving else value(None, "free" if free else "half" if bogo else "unknown", "免費贈送" if free else "約半價" if bogo else "未標示金額"),
             "cost": FREE if free else {"amount_usd": None, "text": "可能需要消費，請看原文"},
             "effort": "low" if free else "medium", "platform": "台灣品牌活動", "text": hay,
             "evidence": "PTT 網友分享，非官方公告"})

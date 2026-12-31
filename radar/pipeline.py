@@ -117,11 +117,17 @@ def process(results, items, history, sources, settings, d, t):
             stats["over_time"] += 1
             return True
         return False
-    pool = items + history
+    pool, batch = items + history, Counter()
     known = {util.canonical_url(s["url"]) for o in pool for s in o["sources"]}
     for r in results:
+        batch.update((r["source"]["source_id"], c["kind"]) for c in r["items"] if util.canonical_url(c["url"]) not in known)
+
+    def frequency(o):
+        key = (o["source_id"], o["kind"])
+        return recent[key] + batch[key]
+
+    for r in results:
         src = r["source"]
-        batch = Counter(c["kind"] for c in r["items"] if util.canonical_url(c["url"]) not in known)
         for c in r["items"]:
             stats["candidates"] += 1
             if not util.canonical_url(c["url"]) or not c["title"]:
@@ -137,18 +143,17 @@ def process(results, items, history, sources, settings, d, t):
             if security.unsafe(o):
                 stats["unsafe"] += 1
                 continue
-            freq = recent[(src["source_id"], c["kind"])] + batch[c["kind"]]
             old = find(o, pool)
             if old:
                 stats["duplicate"] += 1
                 if old["status"] != "Expired":
                     added, changes = dedupe.merge(old, o, t)
                     if added or changes:
-                        analyze.finalize(old, freq, t)
+                        analyze.finalize(old, frequency(old), t)
                     if changes and old["notified_at"]:
                         updated.append((old, changes))
                 continue
-            candidates.append(analyze.finalize(o, freq, t))
+            candidates.append(analyze.finalize(o, frequency(o), t))
     # 同一批內跨來源合併，再依分數與各來源上限挑選。
     merged = []
     for o in candidates:
@@ -157,7 +162,7 @@ def process(results, items, history, sources, settings, d, t):
         twin = find(o, merged)
         if twin:
             dedupe.merge(twin, o, t)
-            analyze.finalize(twin, 1, t)
+            analyze.finalize(twin, frequency(twin), t)
             stats["duplicate"] += 1
         else:
             merged.append(o)
@@ -189,14 +194,18 @@ def run(force=False, dry_run=False):
     def report(code):
         """錯誤通知：先記錄狀態再發送，套用去重。"""
         if notify.track_error(status, code, t, settings["error_cooldown_hours"]):
-            log("Slack：" + notify.send(notify.alert(code, t, run_id, status["active_error"]["count"])))
+            result = notify.send(notify.alert(code, t, run_id, status["active_error"]["count"]))
+            log("Slack：" + result)
+            if result == "SENT":  # 沒送出就不算通知過，下次執行與 11:30 的檢查才會再提醒
+                status["active_error"]["last_notified_at"] = util.iso(t)
         util.write_json(status_path(), status)
 
     try:
         budget = bud.load_budget()
     except bud.BudgetExceeded as e:
         log("停止：%s" % e)
-        report("CONFIG_INVALID")
+        if not dry_run:
+            report("CONFIG_INVALID")
         return 3
     usage = bud.load_usage(t)
     try:
@@ -225,7 +234,10 @@ def _run(t, start, run_id, settings, status, budget, usage, report, dry_run, for
     sources = {s["source_id"]: s for s in all_sources}
     state = util.read_json(state_path()) or {}
     due = due_sources(all_sources, state, d["max_sources_per_run"], t, force)
-    deadline = start + budget["github_actions"]["soft_runtime_seconds"] - 30  # 保留處理與通知的時間
+    if not due:  # 什麼都沒抓不能算成功，否則會誤發恢復通知，也會讓未執行偵測失效
+        raise bud.BudgetExceeded("NOTHING_DUE", "目前沒有到期的來源")
+    soft_end = start + budget["github_actions"]["soft_runtime_seconds"]
+    deadline = soft_end - 30  # 保留處理與通知的時間
     with ThreadPoolExecutor(max_workers=5) as ex:
         results = list(ex.map(lambda s: collect(s, state.get(s["source_id"], {}), d, deadline), due))
     for r in results:
@@ -236,9 +248,9 @@ def _run(t, start, run_id, settings, status, budget, usage, report, dry_run, for
     requests = sum(r["requests"] for r in results)
     errors = ["%s:%s" % (r["source"]["source_id"], r["error"]) for r in results if r["error"]]
 
-    if due and len(failed) == len(due):
+    if len(failed) == len(due):
+        # 全部失敗通常是執行環境的問題。不保存各來源的失敗紀錄，備援排程才會真的重新抓取。
         if not dry_run:
-            util.write_json(state_path(), state)
             bud.record(usage, t, time.monotonic() - start, "error", requests, 0, errors)
             report("ALL_SOURCES_FAILED")
         return 3
@@ -268,18 +280,19 @@ def _run(t, start, run_id, settings, status, budget, usage, report, dry_run, for
     if status.get("last_summary_date") == today:
         log("Slack：今天已發送過摘要，不重複發送")
     else:
-        code = notify.send(summary)
+        code = notify.send(summary, max_seconds=soft_end - 5 - time.monotonic())
         log("Slack：" + code)
         if code == "SENT":
             sent += 1
             status["last_summary_date"] = today
             for o in picks:
                 o["notified_at"] = util.iso(t)
-    code = (status.pop("active_error", None) or {}).get("code")
-    if not code and watchdog.was_alerted(status, settings, t):
-        code = "NOT_EXECUTED"
+    missed = watchdog.was_alerted(status, settings, t)
+    err = status.pop("active_error", None) or {}
+    # 只在先前真的發過 ERROR 時通知恢復；預算用完是 WARNING，不發。
+    code = err["code"] if err.get("last_notified_at") and not err["code"].startswith("MONTHLY_") else "NOT_EXECUTED" if missed else None
     if code:
-        sent += notify.send(notify.recovered(code, t, run_id)) == "SENT"
+        sent += notify.send(notify.recovered(code, t, run_id), max_seconds=soft_end - 5 - time.monotonic()) == "SENT"
 
     keep = store.save(items, settings["archive_after_expired_days"], t)
     gemini.build_queue(keep, settings["gemini_queue_size"], t)

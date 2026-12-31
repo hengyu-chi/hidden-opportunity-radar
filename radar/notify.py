@@ -1,5 +1,6 @@
 """Slack 通知：遵循個人 App 的 Slack 通知規範（Block Kit、分級、去重、遮蔽）。"""
 import datetime as dt
+import http.client
 import json
 import os
 import time
@@ -7,13 +8,13 @@ import urllib.error
 import urllib.request
 from . import util
 from .analyze import CATEGORIES, RESTRICTED, UNKNOWN
-from .translate import localized
+from .translate import _opener, localized
 
 APP = "hidden-opportunity-radar"
 ICON = {"SUCCESS": "🟢", "INFO": "🔵", "WARNING": "🟡", "ERROR": "🔴"}
 # 只發送事先寫好的說明，不轉送原始例外內容。
 ERRORS = {
-    "ALL_SOURCES_FAILED": ("所有來源抓取失敗", "全部來源都沒有回應或格式改變，今天沒有新資料。", "多個網站同時失敗，可能是執行環境的網路異常", "查看執行紀錄；若只是網路異常，明天會自動再試"),
+    "ALL_SOURCES_FAILED": ("所有來源抓取失敗", "全部來源都沒有回應或格式改變，今天沒有新資料。", "多個網站同時失敗，可能是執行環境的網路異常", "查看執行紀錄；若只是網路異常，下次排程會自動再試"),
     "INTERNAL_ERROR": ("程式發生錯誤，今日未完成", "執行過程發生未預期的錯誤，任務已停止。", "原因不明", "從執行紀錄的錯誤類型查起，修正後手動執行一次"),
     "WORKFLOW_FAILED": ("執行流程失敗，資料可能未保存", "GitHub Actions 的某個步驟失敗，今天的資料可能沒有保存。", "可能是推送衝突、逾時或安全檢查未通過", "開啟執行紀錄查看失敗的步驟，再手動執行一次"),
     "NOT_EXECUTED": ("任務未執行或未完成", "已超過預定時間，每日任務仍未成功完成，資料沒有更新。", "排程沒有啟動、延遲過久，或執行中途失敗", "到 GitHub 的 Actions 查看 daily-radar，確認排程沒有被停用，再手動執行一次"),
@@ -139,18 +140,19 @@ def recovered(code, t, run_id):
 
 
 def track_error(status, code, t, cooldown_hours):
-    """更新錯誤狀態並回傳是否要發送。同一錯誤在冷卻時間內只累計次數。"""
+    """更新錯誤狀態並回傳是否要發送。同一錯誤在冷卻時間內只累計次數。
+
+    last_notified_at 由呼叫端在真的送出後才填入；還沒成功通知過的錯誤，下次一定再試。
+    """
     cur = status.get("active_error")
     if not cur or cur["code"] != code:
-        status["active_error"] = {"code": code, "count": 1, "first_at": util.iso(t), "last_notified_at": util.iso(t), "last_at": util.iso(t)}
+        status["active_error"] = {"code": code, "count": 1, "first_at": util.iso(t), "last_notified_at": None, "last_at": util.iso(t)}
         return True
     cur["count"] += 1
     cur["last_at"] = util.iso(t)
+    notified = util.parse_time(cur["last_notified_at"])
     # 每月額度用完只需要通知一次。
-    if not code.startswith("MONTHLY_") and t - util.parse_time(cur["last_notified_at"]) >= dt.timedelta(hours=cooldown_hours):
-        cur["last_notified_at"] = util.iso(t)
-        return True
-    return False
+    return notified is None or not code.startswith("MONTHLY_") and t - notified >= dt.timedelta(hours=cooldown_hours)
 
 
 def send(payload, retries=3, timeout=10, max_seconds=30):
@@ -162,16 +164,18 @@ def send(payload, retries=3, timeout=10, max_seconds=30):
         if not (os.environ.get("RADAR_TEST_WEBHOOK") == "1" and url.startswith("http://127.0.0.1:")):
             return "INVALID_WEBHOOK"
     data, start = json.dumps(payload).encode(), time.monotonic()
+    max_seconds = max(1, min(30, max_seconds))
+    timeout = min(timeout, max_seconds)
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=timeout):
+            with _opener.open(req, timeout=timeout):  # 不轉址：轉址後 Slack 沒收到，卻會被當成成功
                 return "SENT"
         except urllib.error.HTTPError as e:
             code = "HTTP_%d" % e.code
             if e.code != 429 and e.code < 500:
                 return code
-        except (OSError, ValueError):
+        except (OSError, ValueError, http.client.HTTPException):
             code = "NETWORK_ERROR"
         delay = 2 ** (attempt + 1)
         if attempt == retries or time.monotonic() - start + delay + timeout > max_seconds:

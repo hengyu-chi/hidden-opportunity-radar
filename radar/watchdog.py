@@ -24,11 +24,11 @@ def evaluate(status, settings, t):
         return "OK", last
     err = status.get("active_error")
     if err:
-        seen = util.parse_time(err.get("last_at") or err["last_notified_at"])
-        # 本月預算用完屬於預期的停止；當天已回報的錯誤也不再重複通知。
+        seen, notified = util.parse_time(err["last_at"]), util.parse_time(err.get("last_notified_at"))
+        # 本月預算用完屬於預期的停止；當天已成功通知的錯誤也不再重複。
         if err["code"].startswith("MONTHLY_") and (seen.year, seen.month) == (t.year, t.month):
             return "STOPPED_BY_BUDGET", last
-        if seen.date() == t.date():
+        if notified and notified.date() == t.date():
             return "ALREADY_REPORTED", last
     return "LATE", last
 
@@ -36,12 +36,14 @@ def evaluate(status, settings, t):
 def was_alerted(status, settings, t):
     """每日任務成功時判斷先前是否發過未執行通知，用來決定要不要發恢復通知。
 
-    檢查排程不保存狀態，因此改為推算：上次成功之後，最近一次 11:30 時，當天是否還沒有成功執行。
+    檢查排程不保存狀態，因此改為推算：用同一套規則，重算最近一次 11:30 的檢查結果。
     """
     last = util.parse_time(status.get("last_success_at"))
     if last is None or not str(status.get("last_run_id", "")).isdigit():
         return False  # 從未在 GitHub 上執行過（例如本機建立的初始資料）
-    return _late(last, _due_day(t, settings))
+    h, m = map(int, settings["watchdog_check_time"].split(":"))
+    check = dt.datetime.combine(_due_day(t, settings), dt.time(h, m), util.TPE)
+    return evaluate(status, settings, check)[0] == "LATE"
 
 
 def run():

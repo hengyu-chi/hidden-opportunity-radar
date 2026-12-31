@@ -1,5 +1,6 @@
 """公開發布前的安全強化：提交身分、解壓上限、清理速度、異常外部內容隔離、掃描規則。"""
 import gzip
+import http.client
 import json
 import os
 import random
@@ -12,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 from tests import base
 from tests.test_pipeline import active, giveaways, src
-from radar import dedupe, fetch, pipeline, security, util
+from radar import dedupe, fetch, notify, pipeline, security, translate, util
 
 SRV = base.Server()
 NOREPLY = "1+tester@users.noreply.github.com"
@@ -215,6 +216,68 @@ class Overload(unittest.TestCase):
         for name in (".clasp.json", ".clasprc.json"):
             self.assertTrue(security.FORBIDDEN_PATHS.search(name))
             self.assertEqual(subprocess.run(["git", "check-ignore", "-q", name], cwd=str(base.REAL)).returncode, 0)
+
+
+class BrokenNetwork(unittest.TestCase):
+    def setUp(self):
+        SRV.routes.clear(), SRV.hits.clear(), SRV.posts.clear()
+        os.environ["SLACK_WEBHOOK_URL"] = SRV.url + "/hook"
+        self.addCleanup(os.environ.pop, "SLACK_WEBHOOK_URL", None)
+
+    def test_http_exceptions_never_escape(self):
+        for exc in (http.client.IncompleteRead(b"x"), http.client.BadStatusLine("x"), http.client.LineTooLong("x")):
+            with mock.patch.object(translate._opener, "open", side_effect=exc):  # Slack 與翻譯共用
+                self.assertEqual(notify.send({"text": "x"}, retries=0), "NETWORK_ERROR")
+                self.assertEqual(translate._call({"k": "v"}, {"model": "m", "timeout_seconds": 1}, "k")[0], "NETWORK_ERROR")
+            with mock.patch.object(fetch._opener, "open", side_effect=exc), self.assertRaises(fetch.FetchError) as e:
+                fetch.fetch(SRV.url, {}, retries=0)
+            self.assertEqual((e.exception.code, e.exception.transient), ("NETWORK_ERROR", True))
+
+    def test_broken_gzip_is_retried(self):
+        good = gzip.compress(b"hello" * 999)
+        bodies = [good[:-12], good]
+        SRV.routes["/gz"] = lambda h: h.reply(200, bodies.pop(0), {"Content-Encoding": "gzip"})
+        r = fetch.fetch(SRV.url + "/gz", {}, retries=1, retry_delay=0)
+        self.assertEqual((r["requests"], r["body"][:5]), (2, b"hello"))
+
+    def test_slack_redirect_is_not_success(self):
+        SRV.routes["/hook"], SRV.routes["/other"] = (302, b"", {"Location": SRV.url + "/other"}), (200, b"ok", {})
+        self.assertEqual(notify.send({"text": "x"}, retries=0), "HTTP_302")
+        self.assertEqual(SRV.hits, [])
+
+    def test_source_redirects(self):
+        SRV.routes["/new"], SRV.routes["/old"] = (200, b"moved", {}), (308, b"", {"Location": SRV.url + "/new"})
+        self.assertEqual(fetch.fetch(SRV.url + "/old", {})["body"], b"moved")
+        req = fetch.urllib.request.Request("https://a.example/")
+        with self.assertRaises(fetch.FetchError) as e:
+            fetch._Redirect().redirect_request(req, None, 302, "", {}, "http://a.example/")
+        self.assertEqual(e.exception.code, "INSECURE_REDIRECT")
+
+
+class ReviewSecurity(unittest.TestCase):
+    def test_quoted_secret_is_skipped_before_queue(self):
+        title = 'Hackathon "secret": "%s" challenge' % ("x" * 12)
+        self.assertTrue(security.scan_text("data/gemini_queue/queue.md", "1. **%s**" % title))
+        self.assertTrue(security.unsafe({"a": [{"title": title}]}))
+        self.assertFalse(security.unsafe({"a": [{"title": 'The "secret" garden: "a tale"'}]}))
+
+    def test_paths(self):
+        for p in ("/Users/" + "Henry/a.txt", "/Users/" + "henry/a.txt", "/home/" + "henry/a.txt"):
+            self.assertTrue(security.scan_text("x", p), p)
+        for p in ("https://shop.example/home/" + "deals/1", "https://a.example/Users/" + "list/"):
+            self.assertEqual(security.scan_text("x", p), [], p)
+        for p in (".gemini/oauth.json", ".antigravity/x", ".claude/settings.json"):
+            self.assertTrue(security.FORBIDDEN_PATHS.search(p), p)
+
+    def test_unreadable_staged_file_stops_check(self):
+        with self.assertRaises(RuntimeError):
+            security.content("not-in-index.txt", True)
+
+    def test_failed_save_always_alerts(self):
+        s = (base.REAL / ".github/workflows/daily.yml").read_text(encoding="utf-8")
+        self.assertIn("id: save", s)
+        self.assertIn("steps.save.outcome == 'failure'", s)
+
 
 if __name__ == "__main__":
     unittest.main()

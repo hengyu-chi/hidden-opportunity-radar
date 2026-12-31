@@ -143,11 +143,15 @@ function card(o) {
     original(o), geminiBlock(mine.gemini[o.id]));
 }
 async function render() {
-  if (view === "history" && !data.archiveLoaded) {
-    data.archiveLoaded = true;
+  // 追蹤中的機會過期一段時間後會移到歸檔，因此「我的追蹤」也要載入。
+  if (["history", "mine"].includes(view) && !data.archiveLoaded) {
     const got = await Promise.all(data.archives.slice(-6).map(f => get("data/opportunities/" + f, true)));
     const ids = new Set(data.items.map(o => o.id));
     got.forEach(g => g && data.items.push(...g.items.filter(o => !ids.has(o.id))));
+    data.archiveLoaded = got.every(Boolean); // 有任何一份失敗，下次切換時會重試
+    const failed = "部分歷史資料載入失敗，切換檢視可以重試。";
+    if (!data.archiveLoaded) showError(failed);
+    else if ($("error").textContent === failed) $("error").hidden = true;
   }
   const rows = visible();
   $("count").textContent = rows.length ? `${rows.length} 筆` : "";

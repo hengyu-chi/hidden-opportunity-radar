@@ -61,7 +61,7 @@ git config core.hooksPath .githooks
 ### 4. 啟用 GitHub Pages
 
 **Settings → Pages → Source** 選 **GitHub Actions**，再到 **Actions → deploy-dashboard → Run workflow**。
-只有 `site/` 會被發布。每日資料由網頁直接讀取公開 Repository，所以不用每天部署。
+只有 `site/` 會被發布。每日資料由網頁直接讀取公開 Repository，所以不用每天部署。目前只支援 `<帳號>.github.io/<repo>/` 網址，不支援自訂網域。
 
 ### 5. 啟用每日排程
 
@@ -95,7 +95,7 @@ git config core.hooksPath .githooks
 
 1. 用個人 Google 帳號到 <https://script.google.com> 建立專案，貼上 `watchdog/apps_script.gs`，確認 `REPO` 是自己的 Repository。
 2. 到 **專案設定 → 指令碼屬性**，新增 `GH_DISPATCH_TOKEN`，值貼上 Token。不要寫進程式碼或貼到其他地方。
-3. 執行一次 `install` 並授權。這一步只檢查設定並建立觸發器，不會啟動每日任務。
+3. 執行一次 `install` 並授權。這一步只檢查設定並建立觸發器，不會啟動每日任務或寄信。
 
 - **不要共用這個 Apps Script 專案**，能編輯的人就可能讀到 Token。
 - **更換 Token：** 建立新的，更新指令碼屬性，再撤銷舊的。

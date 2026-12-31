@@ -17,7 +17,7 @@ global.PropertiesService = {getScriptProperties: () => ({getProperty: k => k in 
 global.Session = {getEffectiveUser: () => ({getEmail: () => "self"})};
 global.MailApp = {sendEmail: (to, subject, body) => out.mails.push({to, subject, body})};
 global.UrlFetchApp = {fetch(url, o) {
-  if (url.startsWith("https://raw.")) { out.rawHeaders = (o.headers || null); return {getResponseCode: () => 200, getContentText: () => JSON.stringify({last_success_at: c.last})}; }
+  if (url.startsWith("https://raw.")) { out.rawHeaders = (o.headers || null); return {getResponseCode: () => 200, getContentText: () => JSON.stringify({last_success_at: c.last, active_error: c.err})}; }
   out.calls.push({url, method: o.method, auth: o.headers.Authorization, follow: o.followRedirects, body: o.payload || null});
   const code = codes.length > 1 ? codes.shift() : codes[0];
   if (code === "THROW") throw new Error("failed " + o.headers.Authorization);
@@ -33,8 +33,8 @@ process.stdout.write(JSON.stringify(out));
 
 @unittest.skipUnless(shutil.which("node"), "需要 Node.js 才能模擬 Apps Script")
 class AppsScript(unittest.TestCase):
-    def go(self, fn, codes=(200,), last="2027-01-05T08:50:00+08:00", now="2027-01-05T11:30:00+08:00", props=None, triggers=()):
-        c = dict(file=str(GS), fn=fn, codes=list(codes), last=last, now=now, props={"GH_DISPATCH_TOKEN": TOKEN} if props is None else props, triggers=list(triggers))
+    def go(self, fn, codes=(200,), last="2027-01-05T08:50:00+08:00", now="2027-01-05T11:30:00+08:00", props=None, triggers=(), err=None):
+        c = dict(file=str(GS), fn=fn, codes=list(codes), last=last, now=now, props={"GH_DISPATCH_TOKEN": TOKEN} if props is None else props, triggers=list(triggers), err=err)
         r = subprocess.run(["node", "-e", HARNESS, json.dumps(c)], capture_output=True, check=True)
         out = json.loads(r.stdout)
         self.assertNotIn(TOKEN, json.dumps([out["mails"], out["logs"], out["error"]]))  # Token 不會出現在信件、紀錄或錯誤
@@ -66,6 +66,17 @@ class AppsScript(unittest.TestCase):
         self.assertEqual(sorted(out["triggers"]), ["check", "other", "trigger"])
         self.assertEqual([c["method"] for c in out["calls"]], ["get"])
         self.assertEqual(self.go("install", [401])["triggers"], [])
+        self.assertEqual(self.go("install", last=None)["mails"], [])  # 首次安裝還沒執行過，不誤寄警告
+
+    def test_check_budget_stop_and_bad_date(self):
+        def err(code, at):
+            return {"code": code, "last_at": at + "T09:00:00+08:00"}
+        old = "2026-12-20T09:00:00+08:00"
+        for e, mails in ((err("MONTHLY_RUNS_EXCEEDED", "2027-01-04"), 0), (err("MONTHLY_RUNS_EXCEEDED", "2026-12-31"), 1), (err("ALL_SOURCES_FAILED", "2027-01-05"), 1)):
+            self.assertEqual(len(self.go("check", last=old, err=e)["mails"]), mails, e)
+        out = self.go("check", last="invalid-date")
+        self.assertEqual((out["error"], len(out["mails"])), (None, 1))
+        self.assertIn("無法讀取", out["mails"][0]["body"])
 
     def test_check(self):
         for last, now, want in [("2027-01-04T09:31:00+08:00", "2027-01-05T11:30:00+08:00", "🔴"), ("2027-01-05T10:20:00+08:00", "2027-01-05T11:16:00+08:00", None),

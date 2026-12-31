@@ -12,9 +12,9 @@ const TZ = "Asia/Taipei";
 const APP = "hidden-opportunity-radar";
 const WORKFLOW_API = "https://api.github.com/repos/" + REPO + "/actions/workflows/daily.yml";
 const STATUS_URL = "https://raw.githubusercontent.com/" + REPO + "/main/data/status.json";
-const day = ms => Utilities.formatDate(new Date(ms), TZ, "yyyy-MM-dd");
+const day = ms => Number.isFinite(ms) ? Utilities.formatDate(new Date(ms), TZ, "yyyy-MM-dd") : ""; // 無效日期視為最早
 
-/** 只需手動執行一次；重複執行不會產生多餘的觸發器。不會啟動每日任務。 */
+/** 只需手動執行一次；重複執行不會產生多餘的觸發器。不會啟動每日任務，也不會寄信。 */
 function install() {
   const code = github("get", WORKFLOW_API);
   if (code !== 200) throw new Error("無法讀取 daily-radar（" + code + "）：" + advice(code));
@@ -22,7 +22,6 @@ function install() {
   const daily = (name, hour, minute) => ScriptApp.newTrigger(name).timeBased().atHour(hour).nearMinute(minute).everyDays(1).inTimezone(TZ).create();
   daily("trigger", 8, 47);
   daily("check", 11, 30);
-  check();
 }
 
 /** 啟動每日任務。重複觸發也安全：GitHub 端每天只會成功執行一次，且這裡固定不使用 force。 */
@@ -68,15 +67,19 @@ function mail(level, title, body) {
 
 function check() {
   const props = PropertiesService.getScriptProperties();
-  let last = null;
+  let status = {};
   try {
     const r = UrlFetchApp.fetch(STATUS_URL + "?t=" + Date.now(), {muteHttpExceptions: true});
-    if (r.getResponseCode() === 200) last = JSON.parse(r.getContentText()).last_success_at;
+    if (r.getResponseCode() === 200) status = JSON.parse(r.getContentText()) || {};
   } catch (e) {
     console.log("讀取狀態失敗"); // 視為異常，寧可多提醒
   }
   // 以日期判斷；上午 11 點前手動執行時，以昨天為準。
-  const late = !last || day(new Date(last).getTime()) < day(Date.now() - 11 * 3600 * 1000);
+  const lastDay = day(Date.parse(status.last_success_at)), last = lastDay ? status.last_success_at : null;
+  const late = lastDay < day(Date.now() - 11 * 3600 * 1000);
+  const err = status.active_error || {};
+  // 本月額度用完是預期的停止，GitHub 端已通知過。
+  if (late && String(err.code).startsWith("MONTHLY_") && day(Date.parse(err.last_at)).slice(0, 7) === day(Date.now()).slice(0, 7)) return;
   const alerted = Number(props.getProperty("alertedAt") || 0);
   if (late && Date.now() - alerted > 23 * 3600 * 1000) {
     mail("🔴 ERROR", "任務未執行或未完成",

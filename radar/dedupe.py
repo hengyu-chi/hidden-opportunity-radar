@@ -55,10 +55,11 @@ def merge(e, o, t):
     if new_source:
         e["verification_status"], e["verification_reason"] = verification([s["trust"] for s in e["sources"]])
     changes = []
-    same_source = o["source_id"] == e["source_id"]
-    if o["deadline"] and o["deadline"] != e["deadline"] and (same_source or not e["deadline"]):
+    # 只有同一個網址才算同一篇的更新；同來源的另一篇貼文不能覆蓋數值，否則會每天來回變動。
+    same_item = canonical_url(o["source_url"]) == canonical_url(e["source_url"])
+    if o["deadline"] and o["deadline"] != e["deadline"] and (same_item or not e["deadline"]):
         changes.append(("deadline", e["deadline"], o["deadline"]))
-    if same_source:
+    if same_item:
         for field in ("estimated_value", "required_cost"):
             if o[field] != e[field]:
                 changes.append((field, e[field]["text"], o[field]["text"]))

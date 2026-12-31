@@ -83,6 +83,23 @@ class Watchdog(unittest.TestCase):
         watchdog.run()
         self.assertEqual(len(SRV.posts), 2)
 
+    def test_unsent_error_is_not_treated_as_reported(self):
+        pipeline.run()
+        SRV.posts.clear()
+        base.set_sources([src("gamerpower", "/bad")])
+        SRV.routes["/hook"] = (400, b"", {})  # Slack 沒收到
+        self.at("2026-12-31T09:00")
+        self.assertEqual(pipeline.run(), 3)
+        self.assertIsNone(util.read_json(STATUS)["active_error"]["last_notified_at"])
+        del SRV.routes["/hook"]
+        SRV.posts.clear()
+        self.at("2026-12-31T11:30")
+        watchdog.run()
+        self.assertEqual(self.levels(), ["🔴 ERROR"])
+        self.at("2027-01-01T08:47")
+        pipeline.run()  # 還沒通知過，冷卻時間內也要再發
+        self.assertEqual(self.levels(), ["🔴 ERROR"] * 2)
+
     def test_budget_stop_is_expected(self):
         s = {"last_success_at": "2026-12-20T09:00:00+08:00", "active_error": {"code": "MONTHLY_RUNS_EXCEEDED", "last_at": "2026-12-21T09:00:00+08:00", "last_notified_at": "2026-12-21T09:00:00+08:00"}}
         cfg = util.read_json(base.TMP / "config/settings.json")

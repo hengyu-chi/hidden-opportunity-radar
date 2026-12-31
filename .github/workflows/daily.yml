@@ -48,6 +48,7 @@ jobs:
           exit "$code"
 
       - name: 安全檢查並保存資料
+        id: save
         if: ${{ !cancelled() && steps.radar.outcome != 'skipped' }}
         run: |
           git add data
@@ -63,7 +64,7 @@ jobs:
           exit 1
 
       - name: 流程失敗通知
-        if: ${{ failure() && steps.radar.outputs.alerted != 'true' }}
+        if: ${{ failure() && (steps.radar.outputs.alerted != 'true' || steps.save.outcome == 'failure') }}
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: python3 -m radar alert WORKFLOW_FAILED

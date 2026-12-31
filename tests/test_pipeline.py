@@ -1,11 +1,12 @@
 """主流程、預算、Slack、來源隔離與持久化（使用本機假伺服器）。"""
+import datetime as dt
 import json
 import os
 import time
 import unittest
 from tests import base
 from tests.test_rules import make
-from radar import budget as bud, fetch as fetch_mod, notify, pipeline, util
+from radar import budget as bud, fetch as fetch_mod, notify, pipeline, store, util
 
 SRV = base.Server()
 
@@ -72,9 +73,74 @@ class Pipeline(unittest.TestCase):
         SRV.routes["/ok"] = (404, b"", {})
         self.assertEqual(at("2026-12-31T09:02"), 3)
         SRV.routes["/ok"] = good
+        SRV.hits.clear()
         self.assertEqual(at("2026-12-31T10:17"), 0)  # 主要失敗：備援重試並恢復
+        self.assertEqual(len(SRV.hits), 1)  # 真的重新抓取，不是空跑
         self.assertEqual([p["text"].split("｜")[0] for p in SRV.posts[1:]], ["🔴 ERROR", "🔵 INFO", "🟢 SUCCESS"])
         self.assertEqual(usage()["runs"], 3)
+
+    def test_backup_still_failing_is_not_recovery(self):
+        base.set_sources([src("gamerpower", "/bad")])
+        for when in ("08:47", "10:17"):
+            os.environ["RADAR_NOW"] = "2026-12-31T%s:00+08:00" % when
+            SRV.hits.clear()
+            self.assertEqual(pipeline.run(), 3)
+            self.assertEqual(len(SRV.hits), 1)
+        self.assertEqual([p["text"].split("｜")[0] for p in SRV.posts], ["🔴 ERROR"])  # 同一錯誤只通知一次，沒有假恢復
+        self.assertNotIn("last_success_at", util.read_json(base.TMP / "data/status.json"))
+
+    def test_nothing_due_is_not_success(self):
+        pipeline.run()
+        before = util.read_json(base.TMP / "data/status.json"), usage()
+        os.environ["RADAR_NOW"] = "2026-12-31T00:30:00+08:00"  # 新的一天，但來源還沒到期
+        self.assertEqual(pipeline.run(), 0)
+        self.assertEqual((util.read_json(base.TMP / "data/status.json"), usage(), len(SRV.posts)), before + (1,))
+
+    def test_no_recovery_after_budget_stop(self):
+        base.reset(github_actions={"max_runs_per_month": 1})
+        base.set_sources([src("gamerpower", "/ok")])
+        os.environ["GITHUB_RUN_ID"] = "1"
+        self.addCleanup(os.environ.pop, "GITHUB_RUN_ID", None)
+        for day in ("2026-12-30", "2026-12-31", "2027-01-01"):
+            os.environ["RADAR_NOW"] = day + "T09:00:00+08:00"
+            self.assertEqual(pipeline.run(), 0)
+        self.assertEqual([p["text"].split("｜")[0] for p in SRV.posts], ["🔵 INFO", "🟡 WARNING", "🔵 INFO"])
+
+    def test_dry_run_with_bad_config_is_silent(self):
+        base.reset(external_paid_services={"allowed": True})
+        self.assertEqual(pipeline.run(dry_run=True), 3)
+        self.assertEqual((SRV.posts, (base.TMP / "data").exists()), ([], False))
+
+    def test_slack_wait_fits_remaining_time(self):
+        SRV.routes["/hook"] = lambda h: time.sleep(3)
+        base.reset(github_actions={"soft_runtime_seconds": 7})
+        base.set_sources([src("gamerpower", "/ok")])
+        begin = time.monotonic()
+        self.assertEqual(pipeline.run(), 0)
+        self.assertLess(time.monotonic() - begin, 3)
+        self.assertEqual(len(active()), 3)  # Slack 失敗仍保存資料
+
+    def test_merged_item_keeps_real_frequency(self):
+        names = ["Alpha", "Bravo", "Carbon", "Deltaforce", "Echo", "Foxtrot", "Golfing", "Hotel", "Indigo", "Juliet"]
+        rows = [dict(json.loads(giveaways(1))[0], title=n, gamerpower_url="https://g.example/" + n) for n in names]
+        a, b = dict(src("a", ""), daily_cap=99), src("b", "")
+        items = pipeline.PARSERS["gamerpower"](json.dumps(rows).encode(), a)
+        d = dict(util.read_json(base.TMP / "config/resource_budget.json")["discovery"], max_candidates_per_day=99)
+        out = []
+        pipeline.process([{"source": a, "items": items}, {"source": b, "items": [dict(items[0], url="https://b.example/1")]}],
+                         out, [], {"a": a, "b": b}, util.read_json(base.TMP / "config/settings.json"), d, util.now())
+        self.assertEqual({len(o["sources"]) for o in out}, {1, 2})
+        self.assertEqual({o["score_breakdown"]["rarity"][0] for o in out}, {4})
+
+    def test_archive_round_trip(self):
+        pipeline.run()
+        t = util.now()
+        items = active()
+        items[0].update(status="Expired", expired_at=util.iso(t - dt.timedelta(days=15)))
+        for _ in range(2):  # 重複歸檔不會產生重複資料
+            store.save([dict(o) for o in items], 14, t)
+        self.assertEqual((len(active()), [o["id"] for o in store.load_history()]), (2, [items[0]["id"]]))
+        self.assertEqual(util.read_json(base.TMP / "data/opportunities/index.json")["archives"], ["archive-2026-12.json"])
 
     def test_new_only_list_source(self):
         def md(names):

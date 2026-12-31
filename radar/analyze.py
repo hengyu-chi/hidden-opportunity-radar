@@ -14,6 +14,7 @@ RX_RESTRICT = re.compile(
     r"|\b(?:only|exclusively) (?:available |open )?(?:in|to|for) (?:the )?(?:us|u\.s\.|united states|uk|eu|europe|india|canada|japan)\b"
     r"|superteam (?:uk|india|germany|nigeria|ukraine|vietnam|turkey|brazil|japan)\b.*\b(?:intern|job|residents?)"
     r"|india'?s account aggregator|限(?:日本|美國|香港|中國|大陸)", re.I)
+RX_NEGATED = re.compile(r"(?:\bexclud(?:es?|ed|ing)|\bexcept(?: for)?|\bnot (?:open|available) (?:to|for)|\bnon-?|\boutside(?: of)?)\s*(?:the\s+)?$", re.I)
 RX_GLOBAL = re.compile(r"\b(?:worldwide|globally|open to (?:everyone|anyone|all countries)|all (?:aws )?(?:commercial )?regions|any country)\b|全球皆可|不限國籍", re.I)
 RX_TW = re.compile(r"\btaiwan\b|台灣|臺灣", re.I)
 RX_TW_FOREIGN = re.compile(r"淘寶|天貓|京東|日本亞馬遜|美國亞馬遜|海外限定|日本限定|humble|steam", re.I)
@@ -36,8 +37,10 @@ MEDIUM_RISK = [(r"(?<!no )credit card required|需綁定信用卡", "需要綁�
 
 def eligibility(c, src):
     text = c["text"]
-    if RX_RESTRICT.search(text):
-        return RESTRICTED, "原文限定其他地區：「%s」" % util.clean(RX_RESTRICT.search(text).group(0), 40)
+    for m in RX_RESTRICT.finditer(text):
+        # 「排除美國居民」不是「限美國居民」。
+        if not RX_NEGATED.search(text[max(0, m.start() - 30):m.start()]):
+            return RESTRICTED, "原文限定其他地區：「%s」" % util.clean(m.group(0), 40)
     if src["trust"] == "official" and src["source_id"].startswith("culture"):
         return TW, "文化部公告、在台灣舉辦的活動；身分限制仍以簡章為準"
     if src["parser"] == "ptt":
