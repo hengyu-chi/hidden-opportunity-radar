@@ -31,14 +31,17 @@ def status_path():
 
 
 def due_sources(sources, state, limit, t, force=False):
-    """挑出該更新的來源：沒抓過的優先，其次是逾期比例最高的；連續失敗 3 次以上暫停 3 天。"""
+    """挑出該更新的來源：沒抓過的優先，其次是逾期比例最高的；連續失敗 3 次以上暫停 3 天。
+
+    以日期判斷，不計算經過的小時：某天較晚才執行，隔天早上仍要照常更新。
+    """
     out = []
     for s in sources:
         st = state.get(s["source_id"], {})
         last = util.parse_time(st.get("last_attempt_at"))
         hours = (t - last).total_seconds() / 3600 if last else 1e9
         need = 68 if st.get("consecutive_failures", 0) >= 3 else 20 if st.get("consecutive_failures") else s["interval_hours"]
-        if s["enabled"] and (force or hours >= need):
+        if s["enabled"] and (force or not last or (t.date() - last.astimezone(util.TPE).date()).days >= (need + 23) // 24):
             out.append((-hours / s["interval_hours"] if last else -1e6 + s["priority"], s["priority"], s["source_id"], s))
     return [x[3] for x in sorted(out, key=lambda x: x[:3])[:limit]]
 

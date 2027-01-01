@@ -90,10 +90,24 @@ class Pipeline(unittest.TestCase):
         self.assertEqual([p["text"].split("｜")[0] for p in SRV.posts], ["🔴 ERROR"])  # 同一錯誤只通知一次，沒有假恢復
         self.assertNotIn("last_success_at", util.read_json(base.TMP / "data/status.json"))
 
+    def test_due_by_calendar_day(self):
+        s = [dict(src("a", "/ok"), interval_hours=h, source_id=str(h)) for h in (20, 44, 68)]
+        late, state = "2026-12-31T14:07:00+08:00", {}
+        for x in s:
+            state[x["source_id"]] = {"last_attempt_at": late}
+        due = lambda when, st=state: sorted(x["source_id"] for x in pipeline.due_sources(s, st, 9, util.parse_time(when + ":00+08:00")))
+        self.assertEqual(due("2026-12-31T23:59"), [])
+        self.assertEqual(due("2027-01-01T08:33"), ["20"])  # 前一天下午才執行，隔天早上仍要更新
+        self.assertEqual(due("2027-01-02T08:33"), ["20", "44"])
+        self.assertEqual(due("2027-01-03T08:33"), ["20", "44", "68"])
+        failing = {k: dict(v, consecutive_failures=3) for k, v in state.items()}
+        self.assertEqual((due("2027-01-02T08:33", failing), due("2027-01-03T08:33", failing)), ([], ["20", "44", "68"]))
+
     def test_nothing_due_is_not_success(self):
+        base.set_sources([dict(src("gamerpower", "/ok"), interval_hours=44)])
         pipeline.run()
         before = util.read_json(base.TMP / "data/status.json"), usage()
-        os.environ["RADAR_NOW"] = "2026-12-31T00:30:00+08:00"  # 新的一天，但來源還沒到期
+        os.environ["RADAR_NOW"] = "2026-12-31T09:00:00+08:00"  # 新的一天，但來源還沒到期
         self.assertEqual(pipeline.run(), 0)
         self.assertEqual((util.read_json(base.TMP / "data/status.json"), usage(), len(SRV.posts)), before + (1,))
 
