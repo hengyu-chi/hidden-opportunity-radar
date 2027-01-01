@@ -1,6 +1,941 @@
 {
  "items": [
   {
+   "benefit": "免費取得遊戲（原價 US$29.99）",
+   "category": "A",
+   "deadline": "2027-01-07T23:59:00+08:00",
+   "description": "Epic Games的限時免費遊戲。The heist is back on. PAYDAY 3 is free to keep on the Epic Games Store for a week, so grab your crew and claim it before January 7. Plan the job and pull off c…",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Epic Games 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "retail",
+    "text": "US$29.99（原價）",
+    "usd": 29.99
+   },
+   "evidence": [
+    "GamerPower 編輯整理，標示為進行中"
+   ],
+   "how_to_participate": "1. Open the PAYDAY 3 page on the Epic Games Store. 2. Sign in to your Epic account. 3. Then click \"Get\" and place the free order to add the game to your library. 4. Make sure to claim it before January 7!",
+   "id": "3d14d81171a8",
+   "is_online": true,
+   "kind": "game_free",
+   "notified_at": "2027-01-01T15:25:38+08:00",
+   "opportunity_score": 73,
+   "original_published_at": "2026-12-31T19:06:14+08:00",
+   "recommended_action": "可以直接領取，請留意截止時間",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     2,
+     10,
+     "近 30 天同來源、同類型約 33 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Epic Games 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "7 天內截止"
+    ],
+    "value": [
+     14,
+     30,
+     "遊戲原價，價值打六折計算，價值約 US$29.99"
+    ]
+   },
+   "source_id": "gamerpower",
+   "source_name": "GamerPower Giveaways API",
+   "source_url": "https://www.gamerpower.com/payday-3-epic-games-giveaway",
+   "sources": [
+    {
+     "name": "GamerPower Giveaways API",
+     "source_id": "gamerpower",
+     "trust": "curated",
+     "url": "https://www.gamerpower.com/payday-3-epic-games-giveaway"
+    }
+   ],
+   "status": "New",
+   "title": "PAYDAY 3",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；7 天內截止；Epic Games 在台灣提供服務，原文沒有地區限制"
+  },
+  {
+   "benefit": "免費取得（依網友分享）",
+   "category": "A",
+   "deadline": null,
+   "description": "foodpandapro會員輸入優惠碼：請你吃早餐 可享早餐店外帶自取-45元優惠 一年的第一天，就從一杯大冰奶開始",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Taiwan Eligible",
+   "eligibility_reason": "台灣社群分享的在地優惠；仍可能是分眾或限定會員",
+   "estimated_value": {
+    "basis": "free",
+    "text": "免費贈送",
+    "usd": null
+   },
+   "evidence": [
+    "PTT 網友分享，非官方公告"
+   ],
+   "how_to_participate": "開啟原文確認條件，並到品牌官方管道核對後再參加",
+   "id": "e2eeb95ecad5",
+   "is_online": false,
+   "kind": "tw_free",
+   "notified_at": "2027-01-01T15:25:38+08:00",
+   "opportunity_score": 72,
+   "original_published_at": "2027-01-01T01:06:17+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "網友分享，條件可能有誤"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     6,
+     10,
+     "可能需到場；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     10,
+     10,
+     "近 30 天同來源、同類型約 1 筆"
+    ],
+    "taiwan": [
+     15,
+     15,
+     "台灣社群分享的在地優惠；仍可能是分眾或限定會員"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     12,
+     30,
+     "免費贈送，沒有標示金額"
+    ]
+   },
+   "source_id": "ptt_lifeismoney",
+   "source_name": "PTT 省錢板",
+   "source_url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798736777.A.BEB.html",
+   "sources": [
+    {
+     "name": "PTT 省錢板",
+     "source_id": "ptt_lifeismoney",
+     "trust": "community",
+     "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798736777.A.BEB.html"
+    }
+   ],
+   "status": "New",
+   "title": "food熊貓會員 免費大冰奶",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有網友分享，未核對官方公告",
+   "verification_status": "unverified",
+   "why_notable": "步驟簡單，不需付費；台灣社群分享的在地優惠；仍可能是分眾或限定會員；近 30 天同來源、同類型約 1 筆"
+  },
+  {
+   "benefit": "免費取得遊戲（原價 US$19.99）",
+   "category": "A",
+   "deadline": "2027-01-07T23:59:00+08:00",
+   "description": "Epic Games的限時免費遊戲。Mark of the Deep is a hand-drawn isometric soulslike metroidvania, and the Mobile version is free on the Epic Games Store App right now. Claim it before Januar…",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Epic Games 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "retail",
+    "text": "US$19.99（原價）",
+    "usd": 19.99
+   },
+   "evidence": [
+    "GamerPower 編輯整理，標示為進行中"
+   ],
+   "how_to_participate": "1. Open the Mark of the Deep page on the Epic Games Store. 2. Sign in to your Epic account. 3. Then click \"Get\" and place the free order to add the game to your library. 4. Make sure to claim it before January 7!",
+   "id": "82ff3736efac",
+   "is_online": true,
+   "kind": "game_free",
+   "notified_at": null,
+   "opportunity_score": 70,
+   "original_published_at": "2026-12-31T19:35:48+08:00",
+   "recommended_action": "可以直接領取，請留意截止時間",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     2,
+     10,
+     "近 30 天同來源、同類型約 33 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Epic Games 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "7 天內截止"
+    ],
+    "value": [
+     11,
+     30,
+     "遊戲原價，價值打六折計算，價值約 US$19.99"
+    ]
+   },
+   "source_id": "gamerpower",
+   "source_name": "GamerPower Giveaways API",
+   "source_url": "https://www.gamerpower.com/mark-of-the-deep-mobile-epic-games-giveaway",
+   "sources": [
+    {
+     "name": "GamerPower Giveaways API",
+     "source_id": "gamerpower",
+     "trust": "curated",
+     "url": "https://www.gamerpower.com/mark-of-the-deep-mobile-epic-games-giveaway"
+    }
+   ],
+   "status": "New",
+   "title": "Mark of the Deep",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；7 天內截止；Epic Games 在台灣提供服務，原文沒有地區限制"
+  },
+  {
+   "benefit": "免費取得遊戲（原價 US$4.99）",
+   "category": "A",
+   "deadline": "2027-01-09T23:59:00+08:00",
+   "description": "Epic Games的限時免費遊戲。Claim PInlody Midnight Gold for free on Epic Games Store! PInlody Midnight Gold is a 2d pinball game.",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Epic Games 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "retail",
+    "text": "US$4.99（原價）",
+    "usd": 4.99
+   },
+   "evidence": [
+    "GamerPower 編輯整理，標示為進行中"
+   ],
+   "how_to_participate": "1. Click the button to visit the giveaway page. 2. Login into your Epic Games Store account. 3. Click the button to add the game to your library",
+   "id": "bedc6839f60c",
+   "is_online": true,
+   "kind": "game_free",
+   "notified_at": null,
+   "opportunity_score": 66,
+   "original_published_at": "2026-12-10T04:59:19+08:00",
+   "recommended_action": "可以直接領取，請留意截止時間",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     2,
+     10,
+     "近 30 天同來源、同類型約 33 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Epic Games 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "9 天內截止"
+    ],
+    "value": [
+     7,
+     30,
+     "遊戲原價，價值打六折計算，價值約 US$4.99"
+    ]
+   },
+   "source_id": "gamerpower",
+   "source_name": "GamerPower Giveaways API",
+   "source_url": "https://www.gamerpower.com/pinlody-midnight-gold-epic-games-giveaway",
+   "sources": [
+    {
+     "name": "GamerPower Giveaways API",
+     "source_id": "gamerpower",
+     "trust": "curated",
+     "url": "https://www.gamerpower.com/pinlody-midnight-gold-epic-games-giveaway"
+    }
+   ],
+   "status": "New",
+   "title": "PInlody Midnight Gold",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；9 天內截止；Epic Games 在台灣提供服務，原文沒有地區限制"
+  },
+  {
+   "benefit": "免費取得遊戲內容／獎勵（原價 US$6.99）",
+   "category": "A",
+   "deadline": "2027-01-04T23:59:00+08:00",
+   "description": "Steam的限時遊戲內容／獎勵。All aboard the tiny Christmas train! Train Simulator Classic - The Holiday Express (DLC) is free to keep on Steam until January 4, 2027, and the base game is n…",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Steam 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "retail",
+    "text": "US$6.99（原價）",
+    "usd": 6.99
+   },
+   "evidence": [
+    "GamerPower 編輯整理，標示為進行中"
+   ],
+   "how_to_participate": "1. Open The Holiday Express page on Steam. 2. Sign in to your Steam account. 3. Click \"Add to Library\" / claim it for free. 4. Make sure to claim it before January 4, 2027!",
+   "id": "a56d1075f507",
+   "is_online": true,
+   "kind": "game_loot",
+   "notified_at": null,
+   "opportunity_score": 66,
+   "original_published_at": "2026-12-17T21:51:53+08:00",
+   "recommended_action": "可以直接領取，請留意截止時間",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     2,
+     10,
+     "近 30 天同來源、同類型約 77 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Steam 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "4 天內截止"
+    ],
+    "value": [
+     7,
+     30,
+     "遊戲原價，價值打六折計算，價值約 US$6.99"
+    ]
+   },
+   "source_id": "gamerpower",
+   "source_name": "GamerPower Giveaways API",
+   "source_url": "https://www.gamerpower.com/train-simulator-classic-the-holiday-express-steam-dlc-giveaway",
+   "sources": [
+    {
+     "name": "GamerPower Giveaways API",
+     "source_id": "gamerpower",
+     "trust": "curated",
+     "url": "https://www.gamerpower.com/train-simulator-classic-the-holiday-express-steam-dlc-giveaway"
+    }
+   ],
+   "status": "New",
+   "title": "Train Simulator Classic: The Holiday Express (Steam) DLC",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，不需付費；4 天內截止；Steam 在台灣提供服務，原文沒有地區限制"
+  },
+  {
+   "benefit": "新服務的免費或優惠方案（原文提到「for free」）",
+   "category": "F",
+   "deadline": null,
+   "description": "UptimeWire monitors uptime, SSL certificates, domain registrations, DNS, email configuration, and scheduled jobs for every website you add. It alerts you when it confirms an outage and again when you…",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "launch",
+    "text": "未標示金額",
+    "usd": null
+   },
+   "evidence": [
+    "產品方自行發布的介紹"
+   ],
+   "how_to_participate": "開啟連結前往產品官網，確認方案內容後再註冊；建議使用獨立密碼",
+   "id": "c8ee694c63db",
+   "is_online": true,
+   "kind": "new_service",
+   "notified_at": null,
+   "opportunity_score": 59,
+   "original_published_at": "2027-01-01T10:50:00+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": 0,
+    "text": "免費"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "新服務，營運與隱私狀況未知；避免提供敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     20,
+     20,
+     "步驟簡單，不需付費"
+    ],
+    "rarity": [
+     7,
+     10,
+     "近 30 天同來源、同類型約 7 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     8,
+     30,
+     "新服務，價值尚未確認"
+    ]
+   },
+   "source_id": "betalist",
+   "source_name": "BetaList",
+   "source_url": "https://betalist.com/startups/uptimewire",
+   "sources": [
+    {
+     "name": "BetaList",
+     "source_id": "betalist",
+     "trust": "launch",
+     "url": "https://betalist.com/startups/uptimewire"
+    }
+   ],
+   "status": "New",
+   "title": "UptimeWire – Monitor your websites and get alerts when outages are confirmed",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有產品方自己的說法",
+   "verification_status": "unverified",
+   "why_notable": "步驟簡單，不需付費；近 30 天同來源、同類型約 7 筆；3 天內發布，沒有標示截止日"
+  },
+  {
+   "benefit": "搶先使用新服務（原文提到「private beta」）",
+   "category": "B",
+   "deadline": null,
+   "description": "RAS Methods is a structured, adaptable workspace that connects goals, tasks, people, and information. Designed to reduce initial setup, it provides a ready-to-use organizational framework that can ev…",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "launch",
+    "text": "未標示金額",
+    "usd": null
+   },
+   "evidence": [
+    "產品方自行發布的介紹"
+   ],
+   "how_to_participate": "開啟連結前往產品官網，確認方案內容後再註冊；建議使用獨立密碼",
+   "id": "c5aed4e07106",
+   "is_online": true,
+   "kind": "early_access",
+   "notified_at": null,
+   "opportunity_score": 58,
+   "original_published_at": "2026-12-31T21:15:00+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": null,
+    "text": "未知，請查看原始來源"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "新服務，營運與隱私狀況未知；避免提供敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     16,
+     20,
+     "步驟簡單，成本未知扣 4 分"
+    ],
+    "rarity": [
+     10,
+     10,
+     "近 30 天同來源、同類型約 1 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     8,
+     30,
+     "新服務，價值尚未確認"
+    ]
+   },
+   "source_id": "betalist",
+   "source_name": "BetaList",
+   "source_url": "https://betalist.com/startups/ras-methods",
+   "sources": [
+    {
+     "name": "BetaList",
+     "source_id": "betalist",
+     "trust": "launch",
+     "url": "https://betalist.com/startups/ras-methods"
+    }
+   ],
+   "status": "New",
+   "title": "RAS Methods – Organize goals, work, people, and information in one workspace",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有產品方自己的說法",
+   "verification_status": "unverified",
+   "why_notable": "近 30 天同來源、同類型約 1 筆；步驟簡單，成本未知扣 4 分；3 天內發布，沒有標示截止日"
+  },
+  {
+   "benefit": "約可省 NT$500",
+   "category": "C",
+   "deadline": null,
+   "description": "關西美妝最好用的是達某金額就免運 今天line好友省500日圓 ST500 或省488",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Taiwan Eligible",
+   "eligibility_reason": "台灣社群分享的在地優惠；仍可能是分眾或限定會員",
+   "estimated_value": {
+    "basis": "saving",
+    "text": "約 NT$500",
+    "usd": 15.62
+   },
+   "evidence": [
+    "PTT 網友分享，非官方公告"
+   ],
+   "how_to_participate": "開啟原文確認條件，並到品牌官方管道核對後再參加",
+   "id": "46c385fdfb77",
+   "is_online": false,
+   "kind": "tw_deal",
+   "notified_at": null,
+   "opportunity_score": 58,
+   "original_published_at": "2027-01-01T14:41:48+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": null,
+    "text": "可能需要消費，請看原文"
+   },
+   "required_effort": "medium",
+   "risk_level": "low",
+   "risk_reasons": [
+    "網友分享，條件可能有誤"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     3,
+     10,
+     "可能需到場；有參與步驟；需要投入時間"
+    ],
+    "low_barrier": [
+     9,
+     20,
+     "需要一些條件或步驟，成本未知扣 4 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 16 筆"
+    ],
+    "taiwan": [
+     15,
+     15,
+     "台灣社群分享的在地優惠；仍可能是分眾或限定會員"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     18,
+     30,
+     "原文標示的優惠金額，價值約 US$15.62"
+    ]
+   },
+   "source_id": "ptt_lifeismoney",
+   "source_name": "PTT 省錢板",
+   "source_url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798785708.A.A85.html",
+   "sources": [
+    {
+     "name": "PTT 省錢板",
+     "source_id": "ptt_lifeismoney",
+     "trust": "community",
+     "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798785708.A.A85.html"
+    }
+   ],
+   "status": "New",
+   "title": "關西美妝sugi的Line好友-500jpy",
+   "updates": [],
+   "validity": "unknown",
+   "validity_reason": "來源沒有寫截止日，參加前請先確認",
+   "verification_reason": "只有網友分享，未核對官方公告",
+   "verification_status": "unverified",
+   "why_notable": "台灣社群分享的在地優惠；仍可能是分眾或限定會員；原文標示的優惠金額，價值約 US$15.62；3 天內發布，沒有標示截止日"
+  },
+  {
+   "benefit": "省下 US$13.80（折扣 92%）",
+   "category": "C",
+   "deadline": null,
+   "description": "Steam上的高評價遊戲（Metacritic 87），由 US$14.99 降至 US$1.19。",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Global Eligible",
+   "eligibility_reason": "Steam 在台灣提供服務，原文沒有地區限制",
+   "estimated_value": {
+    "basis": "discount",
+    "text": "約省 US$13.80",
+    "usd": 13.8
+   },
+   "evidence": [
+    "CheapShark 價格資料：現價 US$1.19"
+   ],
+   "how_to_participate": "開啟連結前往商店，確認台灣區價格與啟用地區後再購買",
+   "id": "6e694063b7c2",
+   "is_online": true,
+   "kind": "game_deal",
+   "notified_at": null,
+   "opportunity_score": 54,
+   "original_published_at": "2026-12-18T04:38:08+08:00",
+   "recommended_action": "確認台灣區價格與啟用地區，有需要再購買",
+   "required_cost": {
+    "amount_usd": 1.19,
+    "text": "US$1.19"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     15,
+     20,
+     "步驟簡單，需付費扣 5 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 24 筆"
+    ],
+    "taiwan": [
+     12,
+     15,
+     "Steam 在台灣提供服務，原文沒有地區限制"
+    ],
+    "timeliness": [
+     6,
+     15,
+     "兩週內發布，沒有標示截止日"
+    ],
+    "value": [
+     7,
+     30,
+     "常態性折扣，價值打四折計算，價值約 US$13.80"
+    ]
+   },
+   "source_id": "cheapshark",
+   "source_name": "CheapShark 高評價遊戲低價",
+   "source_url": "https://www.cheapshark.com/redirect?dealID=Fs%2BQgmFZf9VVUIOJkAyGLakgSUq%2BFTHMuSGkS6qrs34%3D",
+   "sources": [
+    {
+     "name": "CheapShark 高評價遊戲低價",
+     "source_id": "cheapshark",
+     "trust": "curated",
+     "url": "https://www.cheapshark.com/redirect?dealID=Fs%2BQgmFZf9VVUIOJkAyGLakgSUq%2BFTHMuSGkS6qrs34%3D"
+    }
+   ],
+   "status": "New",
+   "title": "Super Meat Boy",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "發現當天來源仍標示為進行中，沒有截止日",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "Steam 在台灣提供服務，原文沒有地區限制；步驟簡單，需付費扣 5 分；兩週內發布，沒有標示截止日"
+  },
+  {
+   "benefit": "省下 US$37.07（折扣 92%）",
+   "category": "C",
+   "deadline": null,
+   "description": "授權商店上的高評價遊戲（Metacritic 80），由 US$39.99 降至 US$2.92。",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Eligibility Unknown",
+   "eligibility_reason": "來源沒有說明可參與的國家",
+   "estimated_value": {
+    "basis": "discount",
+    "text": "約省 US$37.07",
+    "usd": 37.07
+   },
+   "evidence": [
+    "CheapShark 價格資料：現價 US$2.92"
+   ],
+   "how_to_participate": "開啟連結前往商店，確認台灣區價格與啟用地區後再購買",
+   "id": "9fc3ffb01c2a",
+   "is_online": true,
+   "kind": "game_deal",
+   "notified_at": null,
+   "opportunity_score": 53,
+   "original_published_at": "2027-01-01T11:49:51+08:00",
+   "recommended_action": "先確認地區限制，符合再參加",
+   "required_cost": {
+    "amount_usd": 2.92,
+    "text": "US$2.92"
+   },
+   "required_effort": "low",
+   "risk_level": "low",
+   "risk_reasons": [
+    "來源沒有提到付款、綁卡或敏感資料"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     10,
+     10,
+     "可線上完成；有參與步驟；可立即完成"
+    ],
+    "low_barrier": [
+     15,
+     20,
+     "步驟簡單，需付費扣 5 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 24 筆"
+    ],
+    "taiwan": [
+     5,
+     15,
+     "來源沒有說明可參與的國家"
+    ],
+    "timeliness": [
+     9,
+     15,
+     "3 天內發布，沒有標示截止日"
+    ],
+    "value": [
+     10,
+     30,
+     "常態性折扣，價值打四折計算，價值約 US$37.07"
+    ]
+   },
+   "source_id": "cheapshark",
+   "source_name": "CheapShark 高評價遊戲低價",
+   "source_url": "https://www.cheapshark.com/redirect?dealID=8v8uFHQN%2F%2FkcQm10RNaXmzbChIN%2Fl%2BS0d7UTWpH%2BZqQ%3D",
+   "sources": [
+    {
+     "name": "CheapShark 高評價遊戲低價",
+     "source_id": "cheapshark",
+     "trust": "curated",
+     "url": "https://www.cheapshark.com/redirect?dealID=8v8uFHQN%2F%2FkcQm10RNaXmzbChIN%2Fl%2BS0d7UTWpH%2BZqQ%3D"
+    }
+   ],
+   "status": "New",
+   "title": "WRC 9 FIA World Rally Championship",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "發現當天來源仍標示為進行中，沒有截止日",
+   "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
+   "verification_status": "partially_verified",
+   "why_notable": "步驟簡單，需付費扣 5 分；3 天內發布，沒有標示截止日；近 30 天同來源、同類型約 24 筆"
+  },
+  {
+   "benefit": "優惠內容見原文",
+   "category": "C",
+   "deadline": "2027-01-07T23:59:59+08:00",
+   "description": "名稱：【迎新禮遇】指定會員禮專屬 100P 購物金 期限 2027/01/01~2027/01/07 感謝新年禮物！",
+   "discovered_at": "2027-01-01T15:25:38+08:00",
+   "eligibility": "Taiwan Eligible",
+   "eligibility_reason": "台灣社群分享的在地優惠；仍可能是分眾或限定會員",
+   "estimated_value": {
+    "basis": "unknown",
+    "text": "未標示金額",
+    "usd": null
+   },
+   "evidence": [
+    "PTT 網友分享，非官方公告"
+   ],
+   "how_to_participate": "開啟原文確認條件，並到品牌官方管道核對後再參加",
+   "id": "5d631a358398",
+   "is_online": false,
+   "kind": "tw_deal",
+   "notified_at": null,
+   "opportunity_score": 50,
+   "original_published_at": "2026-12-31T19:52:37+08:00",
+   "recommended_action": "先到官方管道核對內容，確認後再參加",
+   "required_cost": {
+    "amount_usd": null,
+    "text": "可能需要消費，請看原文"
+   },
+   "required_effort": "medium",
+   "risk_level": "low",
+   "risk_reasons": [
+    "網友分享，條件可能有誤"
+   ],
+   "score_breakdown": {
+    "convenience": [
+     3,
+     10,
+     "可能需到場；有參與步驟；需要投入時間"
+    ],
+    "low_barrier": [
+     9,
+     20,
+     "需要一些條件或步驟，成本未知扣 4 分"
+    ],
+    "rarity": [
+     4,
+     10,
+     "近 30 天同來源、同類型約 16 筆"
+    ],
+    "taiwan": [
+     15,
+     15,
+     "台灣社群分享的在地優惠；仍可能是分眾或限定會員"
+    ],
+    "timeliness": [
+     15,
+     15,
+     "7 天內截止"
+    ],
+    "value": [
+     4,
+     30,
+     "沒有可佐證的價值資訊"
+    ]
+   },
+   "source_id": "ptt_lifeismoney",
+   "source_name": "PTT 省錢板",
+   "source_url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798717957.A.501.html",
+   "sources": [
+    {
+     "name": "PTT 省錢板",
+     "source_id": "ptt_lifeismoney",
+     "trust": "community",
+     "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798717957.A.501.html"
+    }
+   ],
+   "status": "New",
+   "title": "PChome 100P",
+   "updates": [],
+   "validity": "active",
+   "validity_reason": "截止日尚未到",
+   "verification_reason": "只有網友分享，未核對官方公告",
+   "verification_status": "unverified",
+   "why_notable": "7 天內截止；台灣社群分享的在地優惠；仍可能是分眾或限定會員；需要一些條件或步驟，成本未知扣 4 分"
+  },
+  {
    "benefit": "免費取得遊戲（原價 US$19.99）",
    "category": "A",
    "deadline": "2027-01-02T23:59:00+08:00",
@@ -101,6 +1036,7 @@
    "evidence": [
     "GamerPower 編輯整理，標示為進行中"
    ],
+   "expired_at": "2027-01-01T15:25:38+08:00",
    "how_to_participate": "1. Open the Another Crab's Treasure page on the Epic Games Store. 2. Sign in to your Epic account. 3. Then click \"Get\" and place the free order to add the game to your library. 4. Make sure to claim it before December 31!",
    "id": "7eb9eb4758b8",
    "is_online": true,
@@ -161,11 +1097,11 @@
      "url": "https://www.gamerpower.com/another-crabs-treasure-epic-games-giveaway"
     }
    ],
-   "status": "New",
+   "status": "Expired",
    "title": "Another Crab's Treasure",
    "updates": [],
-   "validity": "active",
-   "validity_reason": "截止日尚未到",
+   "validity": "expired",
+   "validity_reason": "已超過截止日",
    "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
    "verification_status": "partially_verified",
    "why_notable": "步驟簡單，不需付費；Epic Games 在台灣提供服務，原文沒有地區限制；不到一天就截止，可能來不及"
@@ -445,7 +1381,7 @@
    "id": "60a6dfde4cbc",
    "is_online": true,
    "kind": "dev_free",
-   "notified_at": null,
+   "notified_at": "2027-01-01T15:25:38+08:00",
    "opportunity_score": 67,
    "original_published_at": "2026-12-28T03:25:57+08:00",
    "recommended_action": "先確認地區限制，符合再參加",
@@ -530,7 +1466,7 @@
    "id": "545e3e4ea061",
    "is_online": true,
    "kind": "dev_free",
-   "notified_at": null,
+   "notified_at": "2027-01-01T15:25:38+08:00",
    "opportunity_score": 67,
    "original_published_at": "2026-12-31T01:08:36+08:00",
    "recommended_action": "先確認地區限制，符合再參加",
@@ -951,6 +1887,7 @@
    "evidence": [
     "GamerPower 編輯整理，標示為進行中"
    ],
+   "expired_at": "2027-01-01T15:25:38+08:00",
    "how_to_participate": "1. Open the Epic Games Store app on Android or iOS, or the Epic mobile page. 2. Sign in to your Epic account. 3. Find Calico in the free games section and tap Get to add it to your library. 4. Make sure to claim it before December 31, 2026!",
    "id": "6e6eca10fc83",
    "is_online": true,
@@ -1011,11 +1948,11 @@
      "url": "https://www.gamerpower.com/calico-mobile-giveaway"
     }
    ],
-   "status": "New",
+   "status": "Expired",
    "title": "Calico",
    "updates": [],
-   "validity": "active",
-   "validity_reason": "截止日尚未到",
+   "validity": "expired",
+   "validity_reason": "已超過截止日",
    "verification_reason": "由人工或價格資料庫整理，尚未逐項核對官方頁面",
    "verification_status": "partially_verified",
    "why_notable": "步驟簡單，不需付費；Epic Games 在台灣提供服務，原文沒有地區限制；不到一天就截止，可能來不及"

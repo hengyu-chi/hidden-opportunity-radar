@@ -12,25 +12,25 @@
  },
  "betalist": {
   "consecutive_failures": 0,
-  "content_hash": "1d93c3a47fba407c",
+  "content_hash": "467895b60e583791",
   "etag": null,
-  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_attempt_at": "2027-01-01T15:25:38+08:00",
   "last_error": null,
-  "last_item_count": 5,
-  "last_modified": "Thu, 31 Dec 2026 04:37:54 GMT",
-  "last_success_at": "2026-12-31T14:07:54+08:00",
-  "reliability_score": 87
+  "last_item_count": 2,
+  "last_modified": "Fri, 1 Jan 2027 05:43:52 GMT",
+  "last_success_at": "2027-01-01T15:25:38+08:00",
+  "reliability_score": 89
  },
  "cheapshark": {
   "consecutive_failures": 0,
-  "content_hash": "45edeb9e9e10fc6b",
+  "content_hash": "8def2003d9441728",
   "etag": null,
-  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_attempt_at": "2027-01-01T15:25:38+08:00",
   "last_error": null,
   "last_item_count": 24,
-  "last_modified": "Thu, 31 Dec 2026 06:03:14 GMT",
-  "last_success_at": "2026-12-31T14:07:54+08:00",
-  "reliability_score": 87
+  "last_modified": "Fri, 01 Jan 2027 07:13:13 GMT",
+  "last_success_at": "2027-01-01T15:25:38+08:00",
+  "reliability_score": 89
  },
  "culture_contests": {
   "consecutive_failures": 0,
@@ -1515,14 +1515,14 @@
  },
  "gamerpower": {
   "consecutive_failures": 0,
-  "content_hash": "0a9e1e404ebe8d09",
+  "content_hash": "cd666a416f04e455",
   "etag": null,
-  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_attempt_at": "2027-01-01T15:25:38+08:00",
   "last_error": null,
-  "last_item_count": 120,
-  "last_modified": "Thu, 31 Dec 2026 05:46:27 GMT",
-  "last_success_at": "2026-12-31T14:07:54+08:00",
-  "reliability_score": 87
+  "last_item_count": 113,
+  "last_modified": "Fri, 01 Jan 2027 07:20:17 GMT",
+  "last_success_at": "2027-01-01T15:25:38+08:00",
+  "reliability_score": 89
  },
  "google_developers": {
   "consecutive_failures": 0,
@@ -1559,14 +1559,14 @@
  },
  "ptt_lifeismoney": {
   "consecutive_failures": 0,
-  "content_hash": "4a02a77f6dc2f366",
+  "content_hash": "ac180a4eed21c8b4",
   "etag": null,
-  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_attempt_at": "2027-01-01T15:25:38+08:00",
   "last_error": null,
-  "last_item_count": 12,
+  "last_item_count": 16,
   "last_modified": null,
-  "last_success_at": "2026-12-31T14:07:54+08:00",
-  "reliability_score": 87
+  "last_success_at": "2027-01-01T15:25:38+08:00",
+  "reliability_score": 89
  },
  "superteam": {
   "consecutive_failures": 0,
