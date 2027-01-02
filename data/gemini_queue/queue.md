@@ -38,7 +38,7 @@
    - ID：`10e62d99f564`
    - 來源：<https://superteam.fun/earn/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1>
    - 待確認：台灣使用者能否參加？ 官方頁面是否證實這項機會？
-10. **Nebius AI Builder Hackathon**（53 分）
-   - ID：`0c145b7f5eee`
-   - 來源：<https://nebiusaibuilderhackathon.devpost.com/>
+10. **InternetData：開發者免費方案**（64 分）
+   - ID：`15c87c321a39`
+   - 來源：<https://internetdata.io>
    - 待確認：台灣使用者能否參加？ 官方頁面是否證實這項機會？

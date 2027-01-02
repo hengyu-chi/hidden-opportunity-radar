@@ -12,25 +12,25 @@
  },
  "betalist": {
   "consecutive_failures": 0,
-  "content_hash": "467895b60e583791",
+  "content_hash": "3864b83a90bc886c",
   "etag": null,
-  "last_attempt_at": "2027-01-01T15:25:38+08:00",
+  "last_attempt_at": "2027-01-02T08:33:57+08:00",
   "last_error": null,
-  "last_item_count": 2,
-  "last_modified": "Fri, 1 Jan 2027 05:43:52 GMT",
-  "last_success_at": "2027-01-01T15:25:38+08:00",
-  "reliability_score": 89
+  "last_item_count": 5,
+  "last_modified": "Fri, 1 Jan 2027 23:20:30 GMT",
+  "last_success_at": "2027-01-02T08:33:57+08:00",
+  "reliability_score": 91
  },
  "cheapshark": {
   "consecutive_failures": 0,
-  "content_hash": "8def2003d9441728",
+  "content_hash": "6dd88ec391ea71d9",
   "etag": null,
-  "last_attempt_at": "2027-01-01T15:25:38+08:00",
+  "last_attempt_at": "2027-01-02T08:33:57+08:00",
   "last_error": null,
-  "last_item_count": 24,
-  "last_modified": "Fri, 01 Jan 2027 07:13:13 GMT",
-  "last_success_at": "2027-01-01T15:25:38+08:00",
-  "reliability_score": 89
+  "last_item_count": 23,
+  "last_modified": "Sat, 02 Jan 2027 00:33:58 GMT",
+  "last_success_at": "2027-01-02T08:33:57+08:00",
+  "reliability_score": 91
  },
  "culture_contests": {
   "consecutive_failures": 0,
@@ -45,14 +45,14 @@
  },
  "devpost": {
   "consecutive_failures": 0,
-  "content_hash": "c9e4dc7c0018e33f",
-  "etag": "W/\"c9e4dc7c0018e33fa748a30f46112d7c\"",
-  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "content_hash": "98de4ee6b1dd6d25",
+  "etag": "W/\"98de4ee6b1dd6d2564b7d59dd3f50a09\"",
+  "last_attempt_at": "2027-01-02T08:33:57+08:00",
   "last_error": null,
   "last_item_count": 9,
   "last_modified": null,
-  "last_success_at": "2026-12-31T14:07:54+08:00",
-  "reliability_score": 87
+  "last_success_at": "2027-01-02T08:33:57+08:00",
+  "reliability_score": 89
  },
  "devto_challenges": {
   "consecutive_failures": 0,
@@ -67,14 +67,14 @@
  },
  "free_for_dev": {
   "consecutive_failures": 0,
-  "content_hash": "aa6460102539cd32",
-  "etag": "W/\"cd5c5fb79331ddb7c95be94efb9f32b76ac8de30e4da57a6e72de92806b10b0e\"",
-  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "content_hash": "70bfbc2497ea6eaf",
+  "etag": "W/\"cfa835bd25750050eeb756aedd9359192d9085a002aae8e884a702335ad05c92\"",
+  "last_attempt_at": "2027-01-02T08:33:57+08:00",
   "last_error": null,
-  "last_item_count": 2,
+  "last_item_count": 4,
   "last_modified": null,
-  "last_success_at": "2026-12-31T14:07:54+08:00",
-  "reliability_score": 87,
+  "last_success_at": "2027-01-02T08:33:57+08:00",
+  "reliability_score": 89,
   "seen": [
    "001243b2",
    "00135844",
@@ -211,6 +211,7 @@
    "14eb2eaa",
    "15893e0f",
    "15c47d4c",
+   "15c87c32",
    "15e5de04",
    "1649bd06",
    "16587f4e",
@@ -562,6 +563,7 @@
    "55cc7dad",
    "55f5534e",
    "560ac952",
+   "56232526",
    "562527fd",
    "56261ef7",
    "5653ce81",
@@ -907,6 +909,7 @@
    "9272b04a",
    "927afa18",
    "92da4493",
+   "92daade0",
    "92ecfe92",
    "92febf6f",
    "9320748d",
@@ -1427,6 +1430,7 @@
    "f05b2ebd",
    "f0f00150",
    "f1403f35",
+   "f1551c6d",
    "f160391b",
    "f182a1cb",
    "f1c451a3",
@@ -1515,14 +1519,14 @@
  },
  "gamerpower": {
   "consecutive_failures": 0,
-  "content_hash": "cd666a416f04e455",
+  "content_hash": "ec4257fb4da2d318",
   "etag": null,
-  "last_attempt_at": "2027-01-01T15:25:38+08:00",
+  "last_attempt_at": "2027-01-02T08:33:57+08:00",
   "last_error": null,
-  "last_item_count": 113,
-  "last_modified": "Fri, 01 Jan 2027 07:20:17 GMT",
-  "last_success_at": "2027-01-01T15:25:38+08:00",
-  "reliability_score": 89
+  "last_item_count": 108,
+  "last_modified": "Sat, 02 Jan 2027 00:23:47 GMT",
+  "last_success_at": "2027-01-02T08:33:57+08:00",
+  "reliability_score": 91
  },
  "google_developers": {
   "consecutive_failures": 0,
@@ -1548,35 +1552,35 @@
  },
  "ptt_creditcard": {
   "consecutive_failures": 0,
-  "content_hash": "74885724213ff549",
+  "content_hash": "14e716408f6cbb16",
   "etag": null,
-  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_attempt_at": "2027-01-02T08:33:57+08:00",
   "last_error": null,
-  "last_item_count": 17,
+  "last_item_count": 11,
   "last_modified": null,
-  "last_success_at": "2026-12-31T14:07:54+08:00",
-  "reliability_score": 84
+  "last_success_at": "2027-01-02T08:33:57+08:00",
+  "reliability_score": 87
  },
  "ptt_lifeismoney": {
   "consecutive_failures": 0,
-  "content_hash": "ac180a4eed21c8b4",
+  "content_hash": "37616bcd097f7182",
   "etag": null,
-  "last_attempt_at": "2027-01-01T15:25:38+08:00",
+  "last_attempt_at": "2027-01-02T08:33:57+08:00",
   "last_error": null,
   "last_item_count": 16,
   "last_modified": null,
-  "last_success_at": "2027-01-01T15:25:38+08:00",
-  "reliability_score": 89
+  "last_success_at": "2027-01-02T08:33:57+08:00",
+  "reliability_score": 91
  },
  "superteam": {
   "consecutive_failures": 0,
-  "content_hash": "8572d4a05d351a9a",
+  "content_hash": "40751cf725834386",
   "etag": null,
-  "last_attempt_at": "2026-12-31T14:07:54+08:00",
+  "last_attempt_at": "2027-01-02T08:33:57+08:00",
   "last_error": null,
   "last_item_count": 5,
   "last_modified": null,
-  "last_success_at": "2026-12-31T14:07:54+08:00",
-  "reliability_score": 87
+  "last_success_at": "2027-01-02T08:33:57+08:00",
+  "reliability_score": 89
  }
 }

@@ -110,15 +110,15 @@
   },
   {
    "category": "D",
-   "deadline": "2027-03-11T23:59:59+08:00",
-   "id": "0c145b7f5eee",
-   "opportunity_score": 53,
+   "deadline": null,
+   "id": "15c87c321a39",
+   "opportunity_score": 64,
    "questions": [
     "台灣使用者能否參加？",
     "官方頁面是否證實這項機會？"
    ],
-   "source_url": "https://nebiusaibuilderhackathon.devpost.com/",
-   "title": "Nebius AI Builder Hackathon"
+   "source_url": "https://internetdata.io",
+   "title": "InternetData：開發者免費方案"
   }
  ]
 }
