@@ -44,7 +44,7 @@ def eligibility(c, src):
     if src["trust"] == "official" and src["source_id"].startswith("culture"):
         return TW, "文化部公告、在台灣舉辦的活動；身分限制仍以簡章為準"
     if src["parser"] == "ptt":
-        if RX_TW_FOREIGN.search(text):
+        if c.get("foreign") or RX_TW_FOREIGN.search(text):
             return UNKNOWN, "台灣網友分享，但涉及境外平台，資格未確認"
         return TW, "台灣社群分享的在地優惠；仍可能是分眾或限定會員"
     if RX_TW.search(text):

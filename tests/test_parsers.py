@@ -3,6 +3,7 @@ import json
 import os
 import time
 import unittest
+from unittest import mock
 from tests import base
 from radar import analyze, dates, parsers, pipeline, util
 
@@ -104,6 +105,65 @@ class Parsers(unittest.TestCase):
                            ("8大餐飲品牌優惠代碼", 1), ("輸入折扣碼 SAVE100 現折 100 元", 1), ("登錄發票序號 抽 10 組大獎", 1),
                            ("官方釋出 500 組免費序號，至官網領取", 1), ("每人限兌換 1 次，兌換碼請至官網領取", 1), ("限送好友，用完一張才會出現另一張", 1)):
             self.assertEqual(len(parsers.ptt(rss("[情報] 活動", text), base.SOURCES["ptt_lifeismoney"])), keep, text)
+
+    def ptt_built(self, title, text, kind="情報"):
+        s = base.SOURCES["ptt_lifeismoney"]
+        c = self.one("ptt_lifeismoney", rss("[%s] %s" % (kind, title), text))
+        return c, analyze.build(c, s, util.now())
+
+    def test_ptt_yen_is_not_twd(self):
+        c, o = self.ptt_built("關西美妝的Line好友-500jpy", "今天line好友省500日圓")
+        self.assertEqual(c["benefit"], "約可省 500 日圓（約 NT$105）")
+        self.assertAlmostEqual(c["value"]["usd"], 105 / 32, places=1)
+        self.assertEqual(o["eligibility"], analyze.UNKNOWN)
+        c, o = self.ptt_built("日本刷卡活動", "日本實體商店滿10000日圓享5%")  # 消費門檻不是折扣，台灣卡仍適用
+        self.assertEqual((c["benefit"], o["eligibility"]), ("優惠內容見原文", analyze.TW))
+
+    def test_ptt_skips_worse_terms(self):
+        for title, text, skip in (("上海卡 滿2000送200 改惡", "門檻調高", True), ("XX卡 回饋縮水", "上限調降", True),
+                                  ("XX卡 改惡但新戶加碼", "新戶首刷送500元", False), ("XX卡 新活動", "比去年縮水一點，滿2000送200", False)):
+            self.assertEqual("skip" in parsers.ptt(rss("[情報] " + title, text), base.SOURCES["ptt_lifeismoney"])[0], skip, title)
+
+    def test_ptt_lapsed_amount_is_ignored(self):
+        old = "今年下半年的兩次三通路5000送250刷卡金看起來沒有延續"
+        self.assertEqual(self.ptt_built("M卡權益", "上限不變\n%s\n月上限改成1200" % old)[0]["benefit"], "優惠內容見原文")
+        self.assertIn("NT$100", self.ptt_built("M卡權益", old + "\n新活動送100元")[0]["benefit"])
+
+    def test_ptt_conditional_discount_is_not_free(self):
+        c, _ = self.ptt_built("food熊貓會員 免費大冰奶", "foodpandapro會員輸入優惠碼：請你吃早餐 可享外帶自取-45元優惠")
+        self.assertEqual((c["kind"], c["benefit"]), ("tw_deal", "約可省 NT$45；需要付費會員"))
+        self.assertEqual(c["cost"], {"amount_usd": None, "text": "需要付費會員，請看原文"})
+        for text in ("加LINE官方帳號送咖啡，轉回APP兌換序號", "輸入優惠碼 免費兌換一杯"):
+            c, _ = self.ptt_built("免費咖啡一杯", text)
+            self.assertEqual((c["kind"], c["cost"]["amount_usd"]), ("tw_free", 0), text)
+
+        c, _ = self.ptt_built("免費咖啡", "foodpandapro會員免費兌換")
+        self.assertEqual((c["benefit"], c["cost"]["amount_usd"]), ("免費取得（依網友分享）；需要付費會員", None))
+        self.assertEqual(self.ptt_built("咖啡豆", "特價-99元")[0]["benefit"], "優惠內容見原文")
+
+    def test_ptt_points_are_not_money(self):
+        for title, want in (("PChome 100P", "可得 100P 點數"), ("萬家福10P", "可得 10P 點數"), ("登入領30點", "可得 30 點"),
+                            ("早上10點開搶 咖啡", "優惠內容見原文"), ("27Q1 1080P 螢幕", "優惠內容見原文")):
+            c, _ = self.ptt_built(title, "名稱：指定會員禮")
+            self.assertEqual((c["benefit"], c["value"]["usd"]), (want, None), title)
+
+    def test_quoted_examples_are_not_offers(self):
+        for text, n in (('Search UI like "paywall with a free trial timeline" today', 0), ("Search “free trial” screens", 0),
+                        ('Start a free trial of "Pro" today', 1)):
+            self.assertEqual(len(parsers.launch_feed(rss("yum", text), base.SOURCES["betalist"])), n, text)
+
+    def test_ptt_rules_stay_fast_on_long_text(self):
+        for text in ("我" * 90_000, "-" * 90_000, "1" * 90_000, "折 " * 45_000, '"a' * 45_000):
+            start = time.process_time()
+            parsers.ptt(rss("[情報] 活動", text), base.SOURCES["ptt_lifeismoney"])
+            parsers._launch("x", "https://x.example/", None, text, {})
+            self.assertLess(time.process_time() - start, 2, text[:4])
+
+    def test_skipped_posts_are_counted(self):
+        feed = rss("[情報] 上海卡 改惡", "門檻調高")
+        with mock.patch.object(pipeline, "fetch", return_value={"requests": 1, "body": feed, "etag": None, "last_modified": None, "content_hash": "x"}):
+            r = pipeline.collect(base.SOURCES["ptt_lifeismoney"], {}, {"request_timeout_seconds": 1, "max_retries": 0}, None)
+        self.assertEqual((r["error"], r["items"], r["skipped"]), (None, [], 1))
 
     def test_xml_entities_rejected_anywhere(self):
         evil = '<!DOCTYPE a [<!ENTITY b "c">]><rss/>'

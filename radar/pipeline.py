@@ -54,6 +54,8 @@ def collect(src, st, d, deadline):
         r["requests"], r["changed"] = res["requests"], res["body"] is not None
         if res["body"] is not None:
             r["items"] = PARSERS[src["parser"]](res["body"], src)
+            r["skipped"] = sum(1 for i in r["items"] if i.get("skip"))
+            r["items"] = [i for i in r["items"] if not i.get("skip")]
             if src.get("new_only"):
                 r["items"], r["seen"] = only_new(r["items"], st)
             if src["full_snapshot"]:  # 判斷下架要用完整清單，必須在限制筆數之前保存
@@ -247,7 +249,8 @@ def _run(t, start, run_id, settings, status, budget, usage, report, dry_run, for
         results = list(ex.map(lambda s: collect(s, state.get(s["source_id"], {}), d, deadline), due))
     for r in results:
         log("%-18s %s" % (r["source"]["source_id"], r["error"] or ("%d 筆" % len(r["items"]) if r["changed"] else "內容沒有變更")
-                                  + ("（另有 %d 筆超過上限，未處理）" % r["dropped"] if r.get("dropped") else "")))
+                                  + ("（另有 %d 筆超過上限，未處理）" % r["dropped"] if r.get("dropped") else "")
+            + ("（另略過 %d 筆權益變差的消息）" % r["skipped"] if r.get("skipped") else "")))
         update_state(state, r, t)
     failed = [r["source"]["source_id"] for r in results if r["error"]]
     requests = sum(r["requests"] for r in results)

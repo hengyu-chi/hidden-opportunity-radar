@@ -241,8 +241,11 @@ OFFER = re.compile(r"\b(free (?:tier|plan|beta|trial|credits?|forever|during)|(?
 ACCESS = re.compile(r"early access|beta|waitlist", re.I)
 
 
+QUOTED = re.compile(r'"[^"]{0,80}"|“[^”]{0,80}”')
+
+
 def _launch(title, url, pub, text, src):
-    m = OFFER.search(text)
+    m = OFFER.search(QUOTED.sub(" ", text))  # 引號內多半是舉例，不是這個服務的優惠
     if not m:
         return None
     phrase, access = m.group(0).lower(), bool(ACCESS.search(m.group(0)))
@@ -326,6 +329,18 @@ GIVEAWAY = re.compile(r"用不(?:完|到)[^。！\n]{0,12}(?:分享|送|給)|(?:
                       r"|(?:已|有)(?:使用|兌換|用|領)[^。！\n]{0,8}(?:推文|留言|回報|告知|說一聲)")
 
 
+# 權益變差的消息不是機會；同時有新優惠時保留。
+WORSE = re.compile(r"改惡|縮水")
+BETTER = re.compile(r"加碼|首刷|首綁|新戶")
+# 已失效的舊活動，金額不能採用。限制長度，避免異常長的句子拖慢比對。
+LAPSED = re.compile(r"[^。！？!?，,\n]{0,40}(?:沒有?延續|已(?:經)?(?:結束|取消|截止)|不再提供)")
+YEN = re.compile(r"(?:省|折|折抵|送|-)\s*(\d[\d,]{1,5})\s*(?:jpy|日圓|日幣|円)", re.I)
+CUT = re.compile(r"(?<![\d~～價-])-\s*(\d{2,5})\s*元|折\s*抵?\s*(\d{2,5})\s*元")
+POINTS = re.compile(r"(?<![\d.])(?!(?:720|1080|1440|2160)P)(\d{2,5})\s*(?:P幣|P(?![a-z0-9]))|(?:送|領|得|回饋)\s*(\d{2,5})\s*點|(?<![\d.])(\d{2,5})\s*點(?:數|紅包|購物金|回饋)", re.I)
+PAID_MEMBER = re.compile(r"\bfoodpanda\s*pro|pandapro|uber\s*one|付費會員|訂閱會員", re.I)
+TWD_PER_JPY = 0.21  # 只用來比較價值高低
+
+
 def ptt(body, src):
     out = []
     for title, url, pub, content in feed_entries(body):
@@ -339,20 +354,32 @@ def ptt(body, src):
         hay = name + " " + text
         if ONE_OFF_CODE.search(hay) and GIVEAWAY.search(hay):
             continue
+        if WORSE.search(name) and not BETTER.search(hay):
+            out.append({"skip": "權益變差", "url": url})
+            continue
+        hay_now = name + " " + clean(LAPSED.sub(" ", re.sub(r"https?://\S+", " ", raw)))
+        yen = max((int(n.replace(",", "")) for n in YEN.findall(hay_now)), default=None)
+        cut = max((int(a or b) for a, b in CUT.findall(hay_now)), default=None)
+        points = POINTS.search(name)
         amounts = [int(n.replace(",", "")) for n in re.findall(
-            r"(?:折|省|送|回饋|折抵|現抵)\s*\$?\s*(\d[\d,]{1,5})(?![\d萬折%％])|(?<![\d,])(\d[\d,]{1,5})\s*元?\s*(?:騎乘金|折價券|折扣碼|優惠券|購物金|抵用券|禮券|現金回饋)", hay)
+            r"(?:折|省|送|回饋|折抵|現抵)\s*\$?\s*(\d[\d,]{1,5})(?![\d萬折%％])|(?<![\d,])(\d[\d,]{1,5})\s*元?\s*(?:騎乘金|折價券|折扣碼|優惠券|購物金|抵用券|禮券|現金回饋)", hay_now)
             for n in n if n]
         bogo = re.search(r"買一送一|1\s*[+＋]\s*1|半價|五折|5折|第二件[^，。]{0,4}(?:0元|免費)", hay)
-        saving = max((a for a in amounts if a <= 20000), default=None)  # 更大的多半是抽獎總額
-        free = bool(re.search(r"免費", name) or re.search(r"免費(?:送|領|索取|兌換|入場|參觀|體驗|贈)|(?<!\d)0元|零元", hay)) and not re.search(r"滿\s*\$?\d+|消費滿", hay)
+        saving = max((a for a in amounts + [cut or 0] if 0 < a <= 20000), default=None)  # 更大的多半是抽獎總額
+        if yen:
+            saving = round(yen * TWD_PER_JPY)
+        free = bool(re.search(r"免費", name) or re.search(r"免費(?:送|領|索取|兌換|入場|參觀|體驗|贈)|(?<!\d)0元|零元", hay)) and not cut and not re.search(r"滿\s*\$?\d+|消費滿", hay)
+        note = "%s 日圓（約 NT$%s）" % (format(yen, ","), format(saving, ",")) if yen else "NT$%s" % format(saving, ",") if saving else ""
+        member = "；需要付費會員" if PAID_MEMBER.search(hay) else ""
+        got = "" if saving or not points else "%sP 點數" % points.group(1) if points.group(1) else "%s 點" % (points.group(2) or points.group(3))
         out.append({
             "title": clean(name, 80), "url": url, "kind": "tw_free" if free else "tw_deal",
             "summary": clean(text, 120) or "網友分享的優惠情報，內文以圖片為主。",
-            "benefit": "免費取得（依網友分享）" if free else ("約可省 NT$%s" % format(saving, ",") if saving else "約半價優惠（%s）" % bogo.group(0) if bogo else "優惠內容見原文"),
+            "benefit": ("免費取得（依網友分享）" if free else "約可省 " + note if saving else "約半價優惠（%s）" % bogo.group(0) if bogo else "可得 " + got if got else "優惠內容見原文") + member,
             "how_to": "開啟原文確認條件，並到品牌官方管道核對後再參加",
             "published": pub, "deadline": find_deadline(hay, pub or now()),
-            "value": value(round(saving / TWD_PER_USD, 2), "saving", "約 NT$%s" % format(saving, ",")) if saving else value(None, "free" if free else "half" if bogo else "unknown", "免費贈送" if free else "約半價" if bogo else "未標示金額"),
-            "cost": FREE if free else {"amount_usd": None, "text": "可能需要消費，請看原文"},
+            "value": value(round(saving / TWD_PER_USD, 2), "saving", "約 " + note) if saving else value(None, "free" if free else "half" if bogo else "unknown", "免費贈送" if free else "約半價" if bogo else got or "未標示金額"), "foreign": bool(yen),
+            "cost": FREE if free and not member else {"amount_usd": None, "text": "需要付費會員，請看原文" if member else "可能需要消費，請看原文"},
             "effort": "low" if free else "medium", "platform": "台灣品牌活動", "text": hay,
             "evidence": "PTT 網友分享，非官方公告"})
     return out
